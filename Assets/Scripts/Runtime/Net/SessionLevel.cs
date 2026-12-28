@@ -35,6 +35,8 @@ namespace Aralik
             InLevel = true;
             states.Clear();
             loose.Clear();
+            moved.Clear();
+            paint.Clear();
             logic?.Dispose();
             logic = null;
             run.players = Mathf.Max(1, ConnectedCount);
@@ -108,6 +110,13 @@ namespace Aralik
             }
         }
 
+        // things that are not entity states but still change the level for good
+        readonly Dictionary<int, (int yaw, Vector3 pos)> moved = new Dictionary<int, (int, Vector3)>();
+        readonly Queue<(byte owner, Vector3 pos, Vector3 normal)> paint = new Queue<(byte, Vector3, Vector3)>();
+
+        /// <summary>Client: the picture of the level has arrived. Until then single changes are skipped, the picture contains them.</summary>
+        bool synced;
+
         void SendStart(PlayerInfo info)
         {
             SendSnapshot(info);
@@ -134,10 +143,21 @@ namespace Aralik
                 WriteLoose(w, item);
             }
             ToPlayer(info, w);
+            foreach (KeyValuePair<int, (int yaw, Vector3 pos)> item in moved)
+            {
+                ToPlayer(info, Begin(Msg.Event).Byte((int)WorldEvent.Drift).Int(item.Key).Int(item.Value.yaw).Pos(item.Value.pos));
+            }
+            foreach ((byte owner, Vector3 pos, Vector3 normal) in paint)
+            {
+                ToPlayer(info, Begin(Msg.Mark).Byte(owner).Pos(pos).Unit(normal.x).Unit(normal.y).Unit(normal.z).Byte(1));
+            }
             logic?.Welcome(info);
             if (info.returned && info.bag != null)
             {
-                ToPlayer(info, Begin(Msg.Bag).Bool(info.bagLevel == levelSerial).UShort(info.bag.Length).Bytes(info.bag, 0, info.bag.Length));
+                bool same = info.bagLevel == levelSerial;
+                bool walks = same && !info.Has(PoseFlags.OnTrain) && info.pose.time > 0f;
+                ToPlayer(info, Begin(Msg.Bag).Bool(same).UShort(info.bag.Length).Bytes(info.bag, 0, info.bag.Length)
+                    .Byte(Mathf.RoundToInt(info.hp)).Byte(Mathf.RoundToInt(info.sanity)).Byte((int)info.status).Bool(walks).Pos(info.pose.pos).Angle(info.pose.yaw));
             }
             info.returned = false;
         }
@@ -192,6 +212,9 @@ namespace Aralik
 
         // ------------------------------------------------------------------ requests of the local player
 
+        int lastAsked = -1, lastArgument;
+        float askedAt;
+
         public void Interact(int entity, int arg = 0)
         {
             uint items = Game.I.player != null ? Game.I.player.bag.Mask : 0u;
@@ -201,6 +224,15 @@ namespace Aralik
             }
             else
             {
+                // the answer needs a round trip; a second press before it arrives would use the same fuse twice
+                float wait = Mathf.Clamp(Me.ping * 0.0013f, 0.15f, 0.9f);
+                if (entity == lastAsked && arg == lastArgument && Now - askedAt < wait && Now >= askedAt)
+                {
+                    return;
+                }
+                lastAsked = entity;
+                lastArgument = arg;
+                askedAt = Now;
                 ToHost(Begin(Msg.Interact).UShort(entity).Int(arg).UInt(items));
             }
         }
@@ -255,7 +287,7 @@ namespace Aralik
 
         void Pass(PlayerInfo from, byte target, Item item, int amount)
         {
-            if (players.TryGetValue(target, out PlayerInfo info) && info.connected)
+            if (players.TryGetValue(target, out PlayerInfo info) && info.connected && info.loaded)
             {
                 Give(info, item, amount);
                 Toast(info, "toast.received", from.name, "@" + ItemTable.Of(item).key);
@@ -315,10 +347,23 @@ namespace Aralik
             Changed();
         }
 
+        void Remember(byte owner, Vector3 position, Vector3 normal, int kind)
+        {
+            if (kind == 1)
+            {
+                paint.Enqueue((owner, position, normal));
+                if (paint.Count > 60)
+                {
+                    paint.Dequeue();        // the views keep sixty as well
+                }
+            }
+        }
+
         public void PlaceMark(Vector3 position, Vector3 normal, int kind)
         {
             if (Host)
             {
+                Remember(LocalId, position, normal, kind);
                 Broadcast(Begin(Msg.Mark).Byte(LocalId).Pos(position).Unit(normal.x).Unit(normal.y).Unit(normal.z).Byte(kind));
                 Game.I.ShowMark(Me, position, normal, kind);
             }
@@ -398,6 +443,10 @@ namespace Aralik
         /// <summary>Director events: blackouts, moving furniture, whispers. Meaning of a and b depends on the kind.</summary>
         public void Event(WorldEvent kind, int a, int b, Vector3 position)
         {
+            if (kind == WorldEvent.Drift)
+            {
+                moved[a] = (b, position);
+            }
             Broadcast(Begin(Msg.Event).Byte((int)kind).Int(a).Int(b).Pos(position));
             Game.I.WorldEvent(kind, a, b, position);
         }
@@ -420,9 +469,12 @@ namespace Aralik
 
         public void SetWater(int index)
         {
-            Broadcast(Begin(Msg.Water).Byte(index));
+            Broadcast(Begin(Msg.Water).Byte(index).Bool(false));
             LevelRuntime.Current?.water?.SetLevel(index, false);
         }
+
+        /// <summary>For somebody who arrives late: the water already stands there.</summary>
+        public void TellWater(PlayerInfo who, int index) => ToPlayer(who, Begin(Msg.Water).Byte(index).Bool(true));
 
         public void End(int ending)
         {
@@ -671,6 +723,7 @@ namespace Aralik
                     Vector3 position = r.Pos();
                     var normal = new Vector3(r.Unit(), r.Unit(), r.Unit());
                     int kind = r.Byte();
+                    Remember(from.id, position, normal, kind);
                     Broadcast(Begin(Msg.Mark).Byte(from.id).Pos(position).Unit(normal.x).Unit(normal.y).Unit(normal.z).Byte(kind));
                     Game.I.ShowMark(from, position, normal, kind);
                     break;
@@ -710,8 +763,24 @@ namespace Aralik
 
         // ------------------------------------------------------------------ messages from the host
 
+        static bool Waits(Msg type)
+        {
+            switch (type)
+            {
+                case Msg.State: case Msg.Cue: case Msg.LooseAdd: case Msg.LooseRemove: case Msg.Hurt: case Msg.Mark: case Msg.Creatures:
+                case Msg.CreatureCue: case Msg.Event: case Msg.Sound: case Msg.Water: case Msg.Train: case Msg.Poses: case Msg.Revived:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         void LevelFromHost(Msg type, NetReader r)
         {
+            if (!synced && Waits(type))
+            {
+                return;
+            }
             switch (type)
             {
                 case Msg.Load:
@@ -721,7 +790,10 @@ namespace Aralik
                     states.Clear();
                     loose.Clear();
                     lastPose.Clear();
+                    synced = false;
+                    Started = false;
                     InLevel = true;
+                    NetLog.Write("oturum", $"bölüm yükleniyor: {run.biome}, sıra {levelSerial}");
                     foreach (PlayerInfo info in players.Values)
                     {
                         info.atExit = false;
@@ -734,6 +806,11 @@ namespace Aralik
                 }
                 case Msg.Snapshot:
                 {
+                    if (!Me.loaded)
+                    {
+                        break;      // belongs to the level before
+                    }
+                    synced = true;
                     int count = r.UShort();
                     for (int i = 0; i < count; i++)
                     {
@@ -755,9 +832,10 @@ namespace Aralik
                     break;
                 }
                 case Msg.Start:
-                    if (r.Int() == levelSerial)
+                    if (r.Int() == levelSerial && synced)
                     {
                         Started = true;
+                        NetLog.Write("oturum", $"bölüm başladı, {states.Count} durum, {loose.Count} eşya");
                         Game.I.LevelStarted();
                     }
                     break;
@@ -909,8 +987,11 @@ namespace Aralik
                     break;
                 }
                 case Msg.Water:
-                    LevelRuntime.Current?.water?.SetLevel(r.Byte(), false);
+                {
+                    int index = r.Byte();
+                    LevelRuntime.Current?.water?.SetLevel(index, r.Bool());
                     break;
+                }
                 case Msg.Train:
                 {
                     float position = r.Float();
@@ -927,7 +1008,8 @@ namespace Aralik
                     {
                         bag[i] = r.Byte();
                     }
-                    Game.I.ReturnBag(bag, same);
+                    var back = new Game.Comeback { same = same, hp = r.Byte(), sanity = r.Byte(), status = (PlayerStatus)r.Byte(), placed = r.Bool(), pos = r.Pos(), yaw = r.Angle() };
+                    Game.I.ReturnBag(bag, back);
                     break;
                 }
                 case Msg.Ending:

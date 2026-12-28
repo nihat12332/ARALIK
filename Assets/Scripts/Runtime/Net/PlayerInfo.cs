@@ -54,6 +54,8 @@ namespace Aralik
         public Pose pose;
         public PlayerAvatar avatar;
         public float leftAt;
+        public string copy = "";         // which running copy of the game, see Session.instance
+        public bool mayReturn;          // host: the connection broke, he did not leave on purpose
         public byte[] bag;              // kept by the host for players who come back
         public int bagLevel = -1;       // level the bag has been reported from
         public bool returned;           // host: has come back and still needs the bag

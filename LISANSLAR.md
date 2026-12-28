@@ -322,6 +322,8 @@ Bant kayıtları, anonslar ve yaratık çağrıları Piper (MIT) ile sentezlendi
 |---|---|---|
 | Unity 6 motoru, URP, Input System, Transport, Burst, Collections, Mathematics | Unity Technologies | Unity Companion License |
 | Concentus 2.2.3 (Opus ses kodeği) | Logan Stromberg, Xiph.Org, Skype, CSIRO, Microsoft | BSD 3-Clause (metni aşağıda) |
+| Unity Gaming Services: Core, Authentication, Multiplayer (Relay), QoS, Wire, Deployment | Unity Technologies | Unity Terms of Service, https://unity.com/legal |
+| Newtonsoft.Json (Unity paketi 3.2.2) | James Newton-King, Unity Technologies | Unity Companion License (paket), MIT (kitaplık) |
 
 ## Ses kayıtları (153)
 

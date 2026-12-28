@@ -64,6 +64,7 @@ namespace Aralik
             Loc.Set(Settings.Data.language);
             Save.Load();
             Launch.Parse();
+            NetLog.Open();
             Controls.Init();
             PropTable.EnsureLoaded();
             Sfx.Init(transform);
@@ -99,6 +100,7 @@ namespace Aralik
             Save.Write();
             session?.Dispose();
             session = null;
+            NetLog.Close();
         }
 
         // ------------------------------------------------------------------ frame
@@ -241,7 +243,40 @@ namespace Aralik
 
         void OnClosed(string reason)
         {
-            ToMenu(reason);
+            if (Lobby.Recovering)
+            {
+                CloseSession();
+                if (!Lobby.RecoveryFailed(reason))
+                {
+                    RecoveryEnded(reason);
+                }
+                return;
+            }
+            bool comeback = session != null && !session.Host && session.Ready && Lobby.CanRecover(reason);
+            if (!comeback)
+            {
+                ToMenu(reason);
+                return;
+            }
+            ToMenu();
+            Lobby.BeginRecovery(reason);
+            ui.ShowRecovering();
+        }
+
+        /// <summary>The way back is closed. The menu says why and still offers the last room.</summary>
+        public void RecoveryEnded(string reason)
+        {
+            Lobby.StopRecovery();
+            CloseSession();
+            ui.ShowMain();
+            ui.Notice(reason);
+        }
+
+        public void CancelRecovery()
+        {
+            Lobby.StopRecovery();
+            CloseSession();
+            ui.ShowMain();
         }
 
         void CloseSession()
@@ -280,6 +315,7 @@ namespace Aralik
 
         public void BeginLevel(RunInfo run, int serial)
         {
+            comeback = null;
             StopBuilding();
             session.ResetStart();
             building = StartCoroutine(Build(run, serial));
@@ -422,17 +458,53 @@ namespace Aralik
             }
         }
 
+        /// <summary>How the host remembers somebody whose connection broke.</summary>
+        public sealed class Comeback
+        {
+            public bool same, placed;
+            public float hp, sanity, yaw;
+            public PlayerStatus status;
+            public Vector3 pos;
+        }
+
+        Comeback comeback;
+
         /// <summary>The host gives the bag back to somebody who has returned. Keys and fuses of an earlier level stay there.</summary>
-        public void ReturnBag(byte[] bag, bool sameLevel)
+        public void ReturnBag(byte[] bag, Comeback back)
         {
             if (player == null)
             {
                 return;
             }
             player.bag.Unpack(bag);
-            if (!sameLevel)
+            if (!back.same)
             {
                 player.bag.RemoveLevelItems();
+                return;
+            }
+            comeback = back;
+        }
+
+        /// <summary>Same place, same wounds. Losing the connection is neither a way out nor a punishment.</summary>
+        void Resume()
+        {
+            Comeback back = comeback;
+            comeback = null;
+            if (back == null)
+            {
+                return;
+            }
+            player.vitals.sanity = Mathf.Max(5f, back.sanity);
+            player.vitals.hp = Mathf.Max(10f, back.hp);
+            if (back.placed && Level.nav.Snap(back.pos, out Vector3 free, NavUse.Walk | NavUse.Swim, 4))
+            {
+                player.Teleport(free, back.yaw);
+            }
+            if (back.status == PlayerStatus.Dead)
+            {
+                player.vitals.hp = 0f;
+                player.vitals.status = PlayerStatus.Dead;
+                LocalStatusChanged();
             }
         }
 
@@ -453,6 +525,7 @@ namespace Aralik
             SaveRun();
             voice.InLevel(true);
             LevelAmbience.Play(Level);
+            Resume();
         }
 
         void SaveRun()
@@ -704,8 +777,7 @@ namespace Aralik
                     break;
                 case Aralik.WorldEvent.Drift:
                 {
-                    Vector3 eye = session.players.TryGetValue((byte)b, out PlayerInfo info) ? info.pose.pos : position;
-                    float yaw = Mathf.Atan2(eye.x - position.x, eye.z - position.z) * Mathf.Rad2Deg;
+                    float yaw = b * 0.1f;       // the host decides, so it stands the same way for everybody
                     Vector3 before = runtime.props.PositionOf(a);
                     runtime.props.Move(a, new Vector3(position.x, before.y, position.z), yaw);
                     Sfx.At("drag", position, 0.5f, 20f);

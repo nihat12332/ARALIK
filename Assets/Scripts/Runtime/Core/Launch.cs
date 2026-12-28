@@ -51,7 +51,7 @@ namespace Aralik
         /// <summary>Starts what the command line asks for. False means the normal menu.</summary>
         public static bool Run(Game game)
         {
-            if (Has("autotest") || Has("floors") || Has("benchmark") || Has("host") || Has("join") || Has("shots") || Has("uitour"))
+            if (Has("autotest") || Has("floors") || Has("benchmark") || Has("host") || Has("join") || Has("joinfail") || Has("shots") || Has("uitour"))
             {
                 Save.ReadOnly = true;
                 game.gameObject.AddComponent<TestDriver>();

@@ -183,6 +183,7 @@ namespace Aralik
             spectate = Text("", "spectate", hud);
             downText = Text("", "down", hud);
             collapse = Text("", "collapse", hud);
+            silence = Text("", "silence", hud);
             talk = Text("", "talk", hud);
             chatLog = Box("chat-log", hud);
             chatField = new TextField { maxLength = 160 };
@@ -444,6 +445,8 @@ namespace Aralik
             TickTeam();
             TickPings();
             TickCollapse();
+            float quiet = game.session != null && game.session.Online ? game.session.Silence : 0f;
+            silence.text = quiet > 4f ? Loc.T("hud.silence", Mathf.FloorToInt(quiet)) : "";
             VoiceChat voice = game.voice;
             talk.text = voice != null && voice.Sending ? Loc.T(voice.RadioKey ? "hud.radio" : "hud.talk") : "";
         }
@@ -588,6 +591,7 @@ namespace Aralik
 
         // ------------------------------------------------------------------ chat
 
+        Label silence;
         VisualElement chatLog;
         TextField chatField;
         Session listening;

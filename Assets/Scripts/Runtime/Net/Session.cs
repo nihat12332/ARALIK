@@ -8,13 +8,13 @@ namespace Aralik
     {
         Hello, Welcome, Refuse, Player, Left, Lobby, Chat, Load, Loaded, Start, Snapshot, Pose, Poses, Interact, State, Cue, Give, Take,
         Toast, LooseAdd, LooseRemove, DropItem, HandOver, Noise, Creatures, CreatureCue, Hurt, Vitals, Revive, Revived, AtExit, Mark, Voice,
-        Event, Sound, Ending, Ping, Pong, Ready, Bag, TakeLoose, GameOver, Leave, Water, Train, Clear,
+        Event, Sound, Ending, Ping, Pong, Ready, Bag, TakeLoose, GameOver, Leave, Water, Train, Clear, Where,
     }
 
     /// <summary>One game, alone or with others. The host owns the world, every player owns his own body.</summary>
     public sealed partial class Session : IDisposable
     {
-        public const int Version = 10;
+        public const int Version = 11;
         public const int MaxPlayers = 8;
 
         public readonly SortedDictionary<byte, PlayerInfo> players = new SortedDictionary<byte, PlayerInfo>();
@@ -56,6 +56,9 @@ namespace Aralik
         public float Now => (float)(localClock + clockOffset);
 
         // ------------------------------------------------------------------ opening and joining
+
+        /// <summary>Tells a player who comes back from a second copy of the game that shares his settings.</summary>
+        static readonly string instance = Guid.NewGuid().ToString("N").Substring(0, 12);
 
         public static Session Alone(RunInfo run)
         {
@@ -103,19 +106,39 @@ namespace Aralik
                 return;     // wait for the hello
             }
             NetWriter w = Begin(Msg.Hello);
-            w.Int(Version).Text(Settings.Data.playerName).Text(Settings.Data.playerId).Text(Password ?? "");
+            w.Int(Version + Launch.Int("fakeversion", 0)).Text(Settings.Data.playerName).Text(Settings.Data.playerId).Text(Password ?? "").Text(instance);
             ToHost(w);
+            greetedAt = heardAt = localClock;
+            NetLog.Write("katılım", "kurucuya ulaşıldı, karşılama bekleniyor");
+        }
+
+        double greetedAt = -1.0, heardAt;
+        readonly Dictionary<int, double> heardFrom = new Dictionary<int, double>();
+        readonly Dictionary<int, double> doomed = new Dictionary<int, double>();
+        readonly List<int> scrap = new List<int>();
+
+        /// <summary>Seconds since the host has been heard, for the warning on the screen.</summary>
+        public float Silence => Host || !Ready ? 0f : (float)(localClock - heardAt);
+
+        /// <summary>Lets the last message arrive before the connection is closed. Otherwise the player would only read that it broke.</summary>
+        void Doom(int peer)
+        {
+            doomed[peer] = localClock + 1.0;
         }
 
         void OnDisconnected(int peer, string reason)
         {
             if (!Host)
             {
+                NetLog.Write("oturum", $"bağlantı bitti: {Error ?? reason}, {localClock - heardAt:F1} sn önce son veri, gelen {bytesIn / 1024} KB, giden {bytesOut / 1024} KB");
                 Close(Error ?? reason);
                 return;
             }
             greeted.Remove(peer);
             outgoing.Remove(peer);
+            heardFrom.Remove(peer);
+            doomed.Remove(peer);
+            NetLog.Write("kurucu", $"bağlantı #{peer} bitti: {reason}");
             if (!peerToPlayer.TryGetValue(peer, out byte id))
             {
                 return;
@@ -127,6 +150,8 @@ namespace Aralik
             info.atExit = false;
             info.peer = -1;
             info.leftAt = Now;
+            info.mayReturn = Lobby.CanRecover(reason);
+            NetLog.Write("kurucu", $"oyuncu {info.id} \"{info.name}\" ayrıldı ({reason})");
             logic?.PlayerLeft(info);
             Broadcast(Begin(Msg.Left).Byte(id));
             ToastAll("toast.left", info.name);
@@ -257,6 +282,27 @@ namespace Aralik
             {
                 return;
             }
+            if (!Host && !Ready && greetedAt >= 0.0 && localClock - greetedAt > 12.0)
+            {
+                Close("net.nowelcome");
+                return;
+            }
+            if (doomed.Count > 0)
+            {
+                scrap.Clear();
+                foreach (KeyValuePair<int, double> item in doomed)
+                {
+                    if (localClock > item.Value)
+                    {
+                        scrap.Add(item.Key);
+                    }
+                }
+                foreach (int peer in scrap)
+                {
+                    link.Kick(peer);
+                    OnDisconnected(peer, "net.kicked");
+                }
+            }
             if (link != null)
             {
                 pingTimer -= delta;
@@ -283,6 +329,18 @@ namespace Aralik
         void OnReceived(int peer, byte[] data, int length)
         {
             bytesIn += length;
+            if (Host)
+            {
+                if (doomed.ContainsKey(peer))
+                {
+                    return;
+                }
+                heardFrom[peer] = localClock;
+            }
+            else
+            {
+                heardAt = localClock;
+            }
             var outer = new NetReader().Set(data, 0, length);
             while (outer.Left >= 3)
             {
@@ -293,14 +351,22 @@ namespace Aralik
                 }
                 int start = outer.Position;
                 outer.Skip(size);
+                var type = (Msg)255;
                 try
                 {
                     reader.Set(data, start, size);
-                    Handle(peer, (Msg)reader.Byte(), reader);
+                    type = (Msg)reader.Byte();
+                    Handle(peer, type, reader);
                 }
                 catch (IndexOutOfRangeException)
                 {
-                    Debug.LogWarning("malformed message from peer " + peer);
+                    NetLog.Write("oturum", $"bozuk mesaj {type} #{peer}, {size} bayt");
+                }
+                catch (Exception e)
+                {
+                    // one message that fails must not take the rest of the packet with it
+                    NetLog.Write("oturum", $"{type} işlenemedi #{peer}: {e}");
+                    Debug.LogException(e);
                 }
                 if (disposed)
                 {
@@ -335,29 +401,45 @@ namespace Aralik
         void OnHello(int peer, NetReader r)
         {
             int version = r.Int();
-            string name = r.Text();
-            string guid = r.Text();
-            string password = r.Text();
             if (!greeted.Add(peer))
             {
                 return;
             }
-            string refuse = null;
             if (version != Version)
             {
-                refuse = "net.version";
+                // older games only know the plain key
+                Refuse(peer, version < 11 ? "net.version" : $"net.version|{Version}|{version}");
+                return;
             }
-            else if (!string.IsNullOrEmpty(Password) && password != Password)
-            {
-                refuse = "net.password";
-            }
+            string name = r.Text();
+            string guid = r.Text();
+            string password = r.Text();
+            string copy = r.Text();
+            string refuse = !string.IsNullOrEmpty(Password) && password != Password ? "net.password" : null;
             PlayerInfo info = null;
+            PlayerInfo stale = null;
             foreach (PlayerInfo known in players.Values)
             {
-                if (known.guid == guid && !known.connected)
+                if (known.guid != guid || known.local)
+                {
+                    continue;
+                }
+                if (!known.connected)
                 {
                     info = known;       // somebody comes back
                 }
+                else if (known.copy == copy || (heardFrom.TryGetValue(known.peer, out double last) && localClock - last > 3.0))
+                {
+                    stale = known;      // he is back before his old connection has timed out
+                }
+            }
+            if (refuse == null && stale != null)
+            {
+                NetLog.Write("kurucu", $"oyuncu {stale.id} eski bağlantısı kapanmadan döndü");
+                int old = stale.peer;
+                link.Kick(old);
+                OnDisconnected(old, "net.lost");
+                info = stale;
             }
             int connected = 0;
             foreach (PlayerInfo known in players.Values)
@@ -366,7 +448,7 @@ namespace Aralik
             }
             if (refuse == null && connected >= Limit)
             {
-                refuse = "net.full";
+                refuse = $"net.full|{connected}|{Limit}";
             }
             byte free = 255;
             for (byte i = 0; i < MaxPlayers && info == null; i++)
@@ -389,7 +471,7 @@ namespace Aralik
                 }
                 if (info == null)
                 {
-                    refuse = "net.full";
+                    refuse = $"net.full|{connected}|{Limit}";
                 }
                 else
                 {
@@ -399,10 +481,7 @@ namespace Aralik
             }
             if (refuse != null)
             {
-                NetWriter no = Begin(Msg.Refuse).Text(refuse);
-                Queue(peer, no);
-                Flush();
-                link.Kick(peer);
+                Refuse(peer, refuse);
                 return;
             }
             bool back = info != null && info.guid == guid;
@@ -413,12 +492,15 @@ namespace Aralik
             }
             info.name = string.IsNullOrWhiteSpace(name) ? "Oyuncu " + (info.id + 1) : name.Substring(0, Mathf.Min(name.Length, 20));
             info.guid = guid;
+            info.copy = copy;
             info.returned = back;
             info.connected = true;
             info.loaded = false;
             info.peer = peer;
             info.ClearPoses();
             peerToPlayer[peer] = info.id;
+            lastPose.Remove(info.id);       // his counter starts again, old numbers would hide every new pose
+            NetLog.Write("kurucu", $"oyuncu {info.id} \"{info.name}\" {(back ? "geri döndü" : "katıldı")} (#{peer})");
             NetWriter w = Begin(Msg.Welcome).Byte(info.id).Text(LobbyName).Bool(InLevel);
             run.Write(w);
             ToPlayer(info, w);
@@ -437,12 +519,36 @@ namespace Aralik
                     }
                 }
             }
+            SendCodes(info);
+            logic?.PlayerBack();
             ToastAll(back ? "toast.back" : "toast.joined", info.name);
             if (InLevel)
             {
                 SendLoad(info);
             }
             Changed();
+        }
+
+        void Refuse(int peer, string reason)
+        {
+            NetLog.Write("kurucu", $"bağlantı #{peer} reddedildi: {reason}");
+            Queue(peer, Begin(Msg.Refuse).Text(reason));
+            Doom(peer);
+        }
+
+        void SendCodes(PlayerInfo info) => ToPlayer(info, Begin(Msg.Where).Text(Lobby.NetCode).Text(Lobby.LocalCode));
+
+        /// <summary>Host: everybody knows all ways in, so a lost player finds back even when the first one has closed.</summary>
+        public void ShareCodes()
+        {
+            if (!Host || link == null)
+            {
+                return;
+            }
+            foreach (PlayerInfo info in players.Values)
+            {
+                SendCodes(info);
+            }
         }
 
         static NetWriter WritePlayer(NetWriter w, PlayerInfo info) => w.Byte(info.id).Text(info.name).Color(info.color).Bool(info.ready)
@@ -508,12 +614,25 @@ namespace Aralik
                     run.Read(r);
                     AddLocal(id);
                     Ready = true;
+                    heardAt = localClock;
+                    NetLog.Write("katılım", $"odaya girildi, oyuncu {id}");
+                    Lobby.Recovered();
                     Changed();
                     break;
                 }
                 case Msg.Refuse:
-                    Close(r.Text());
+                {
+                    string reason = r.Text();
+                    NetLog.Write("katılım", "kurucu reddetti: " + reason);
+                    Close(reason);
                     break;
+                }
+                case Msg.Where:
+                {
+                    string net = r.Text();
+                    Lobby.Learn(net, r.Text());
+                    break;
+                }
                 case Msg.Ping:
                     ToHost(Begin(Msg.Pong).Float(r.Float()));
                     break;
@@ -660,11 +779,7 @@ namespace Aralik
         {
             if (Host && players.TryGetValue(id, out PlayerInfo info) && info.peer >= 0)
             {
-                int peer = info.peer;
-                Queue(peer, Begin(Msg.Refuse).Text("net.kicked"));
-                Flush();
-                link.Kick(peer);
-                OnDisconnected(peer, "net.kicked");
+                Refuse(info.peer, "net.kicked");
             }
         }
 

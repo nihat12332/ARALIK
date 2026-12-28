@@ -376,7 +376,8 @@ namespace Aralik
                 to = at;
             }
             // it faces the player when he comes back
-            logic.Session.Event(WorldEvent.Drift, index, near.id, to);
+            float yaw = Mathf.Atan2(near.pose.pos.x - to.x, near.pose.pos.z - to.z) * Mathf.Rad2Deg;
+                logic.Session.Event(WorldEvent.Drift, index, Mathf.RoundToInt(yaw * 10f), to);
             return true;
         }
     }

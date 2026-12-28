@@ -47,7 +47,9 @@ namespace Aralik
         public bool creaturesHearMe = true;
         public bool mimicVoices = true;
         public bool subtitles = true;
-        public bool routerMapping; // opt-in per host, off by default
+        public bool relay = true;           // host over Unity Relay as well
+        public bool routerMapping;          // ask the router to open the port, off by default
+        public string lastRoom = "";        // for coming back after a restart
 
         // controls and comfort
         public float sensitivity = 1f;

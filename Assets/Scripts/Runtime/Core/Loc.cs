@@ -22,8 +22,26 @@ namespace Aralik
             Read("Text/docs_" + Language, texts);
             Read("Text/en", fallback);
             Read("Text/docs_en", fallback);
+            if (!Online.Linked)
+            {
+                // a build without Unity services must not send anybody to the internet code
+                WithoutRelay(texts);
+                WithoutRelay(fallback);
+            }
             loaded = true;
             Changed?.Invoke();
+        }
+
+        /// <summary>Texts called "key@local" replace "key".</summary>
+        static void WithoutRelay(Dictionary<string, string> into)
+        {
+            foreach (string key in new List<string>(into.Keys))
+            {
+                if (key.EndsWith("@local"))
+                {
+                    into[key.Substring(0, key.Length - 6)] = into[key];
+                }
+            }
         }
 
         static void Read(string path, Dictionary<string, string> into)
@@ -83,6 +101,26 @@ namespace Aralik
                 return value;
             }
             return key;
+        }
+
+        /// <summary>Text of a reason: a key, followed by its arguments after '|'.</summary>
+        public static string Reason(string reason)
+        {
+            string[] parts = (reason ?? "").Split('|');
+            string text = T(parts[0]);
+            try
+            {
+                var values = new object[4];
+                for (int i = 0; i < values.Length; i++)
+                {
+                    values[i] = i + 1 < parts.Length ? parts[i + 1] : "?";
+                }
+                return string.Format(text, values);
+            }
+            catch (System.FormatException)
+            {
+                return text;
+            }
         }
 
         public static bool Has(string key) => texts.ContainsKey(key) || fallback.ContainsKey(key);

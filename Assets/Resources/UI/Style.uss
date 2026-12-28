@@ -148,11 +148,11 @@
 .found-note { font-size: 18px; color: rgba(233, 226, 207, 0.6); }
 .code-row { flex-direction: row; align-items: center; }
 .code { font-size: 50px; letter-spacing: 7px; -unity-font: resource("UI/Fonts/BarlowCondensed-SemiBold"); color: rgb(216, 177, 58); }
-.lobby-list { min-height: 200px; }
+.lobby-list { min-height: 120px; }
 .lobby-row { flex-direction: row; align-items: center; min-height: 44px; }
 .lobby-name { font-size: 25px; flex-grow: 1; }
 .lobby-state { font-size: 19px; color: rgb(216, 177, 58); }
-.lobby-chat { height: 170px; overflow: hidden; justify-content: flex-end; }
+.lobby-chat { height: 120px; overflow: hidden; justify-content: flex-end; }
 .say { width: 100%; }
 .settings { flex-grow: 1; margin: 110px 130px 70px 90px; }
 .settings > .unity-scroll-view__content-container { padding-right: 40px; }
@@ -226,3 +226,11 @@
 .bag-name { font-size: 27px; color: rgb(216, 177, 58); -unity-font: resource("UI/Fonts/BarlowCondensed-Medium"); }
 .bag-text { font-size: 20px; white-space: normal; color: rgba(233, 226, 207, 0.8); margin: 4px 0 8px 0; }
 .bag-actions { flex-direction: row; margin-left: -12px; }
+
+/* ------------------------------------------------------------ connection */
+.silence { position: absolute; left: 0; right: 0; top: 74px; -unity-text-align: middle-center; font-size: 26px; color: rgb(222, 120, 96); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+.code-small { font-size: 28px; letter-spacing: 3px; }
+.panel-gap-small { margin-top: 14px; }
+.notice-row { flex-direction: row; justify-content: center; }
+.button-plain { background-color: rgba(233, 226, 207, 0.12); color: rgb(233, 226, 207); margin-left: 14px; }
+.button-plain:hover { background-color: rgba(233, 226, 207, 0.24); }

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "Assets"
+ASSETS = ROOT / "Aralik" / "Assets"
 EXTRA = ROOT / "dl" / "extra"
 RECORDS = json.loads((ROOT / "dl" / "licenses.json").read_text(encoding="utf-8"))
 SOUNDS = json.loads((ROOT / "dl" / "sound" / "catalog.json").read_text(encoding="utf-8"))
@@ -21,7 +21,7 @@ VOICES = [
 
 def used_sounds():
     """Recordings that really went into the game: every name found in the two sound scripts."""
-    source = "".join((ROOT / "Tools" / name).read_text(encoding="utf-8") for name in ("sounds.py", "voice.py"))
+    source = "".join((ROOT / "tools" / name).read_text(encoding="utf-8") for name in ("sounds.py", "voice.py"))
     used = [stem for stem in SOUNDS if re.search(re.escape(stem) + r"\b", source)]
     for stem in SOUNDS:
         if stem.startswith("musicbox_") and stem not in used:
@@ -120,6 +120,8 @@ def build():
         table([
             ("Unity 6 motoru, URP, Input System, Transport, Burst, Collections, Mathematics", "Unity Technologies", "Unity Companion License"),
             ("Concentus 2.2.3 (Opus ses kodeği)", "Logan Stromberg, Xiph.Org, Skype, CSIRO, Microsoft", "BSD 3-Clause (metni aşağıda)"),
+            ("Unity Gaming Services: Core, Authentication, Multiplayer (Relay), QoS, Wire, Deployment", "Unity Technologies", "Unity Terms of Service, https://unity.com/legal"),
+            ("Newtonsoft.Json (Unity paketi 3.2.2)", "James Newton-King, Unity Technologies", "Unity Companion License (paket), MIT (kitaplık)"),
         ], ("Bileşen", "Yazar", "Lisans")),
         "",
         f"## Ses kayıtları ({len(sounds)})",

@@ -11,14 +11,14 @@ using UnityEngine;
 
 namespace Aralik
 {
-    /// <summary>Opening, finding and joining games: LAN beacon, invitation codes and automatic port forwarding.</summary>
+    /// <summary>Opening, finding and joining games: Unity Relay for the internet, direct addresses for LAN and VPN, and the way back after a lost connection.</summary>
     public static class Lobby
     {
         public const int BeaconPort = 27871;
 
         public sealed class Entry
         {
-            public string name, address;
+            public string name, address, room;
             public ushort port;
             public int players, limit;
             public bool locked, playing;
@@ -27,152 +27,544 @@ namespace Aralik
 
         public static readonly List<Entry> Found = new List<Entry>();
         public static event Action FoundChanged;
-        public static string PublicAddress = "";
-        public static string PortStatus = "";       // localisation key: net.port.*
-        public static string Code { get; private set; } = "";
-        public static ushort Port { get; private set; }
 
-        static UdpClient beacon, listener;
-        static float beaconTimer;
+        /// <summary>Works from any network, empty while the relay is not ready.</summary>
+        public static string NetCode { get; private set; } = "";
+        /// <summary>Holds the LAN and VPN addresses of this machine. Works in the same network, over a VPN or with a forwarded port.</summary>
+        public static string LocalCode { get; private set; } = "";
+        public static string Code => NetCode.Length > 0 ? NetCode : LocalCode;
+        /// <summary>State of the relay and of the forwarded port: localisation keys, arguments after '|'.</summary>
+        public static string NetStatus { get; private set; } = "";
+        public static string PortStatus { get; private set; } = "";
+        public static ushort Port { get; private set; }
+        public static readonly List<string> Addresses = new List<string>();
+
         static readonly ConcurrentQueue<(string, string)> heard = new ConcurrentQueue<(string, string)>();
         static readonly ConcurrentQueue<Action> main = new ConcurrentQueue<Action>();
+        static readonly List<(UdpClient client, IPAddress target)> beacons = new List<(UdpClient, IPAddress)>();
+        static UdpClient listener;
+        static float beaconTimer, adapterTimer;
+        static string room = "";
         static Upnp mapper;
 
         // ------------------------------------------------------------------ hosting
 
+        static MultiLink multi;
+        static UtpLink relay;
+        static bool relayWeb, relayBusy;
+        static float relaySince, relayAgain = -1f;
+        static int relayTries, guests;
+
         public static bool Host(RunInfo run, string name, string password, bool isPublic, int limit, out string error)
         {
             error = null;
-            UtpLink link = UtpLink.Host((ushort)Launch.Int("port", UtpLink.DefaultPort), out ushort bound);
-            if (link == null)
+            StopRecovery();
+            NetLog.Write("kurucu", $"oda kuruluyor: {(isPublic ? "herkese açık" : "davetle")}, en çok {limit}, parola {(string.IsNullOrEmpty(password) ? "yok" : "var")}");
+            UtpLink direct = UtpLink.Host((ushort)Launch.Int("port", UtpLink.DefaultPort), out ushort bound);
+            bool wantRelay = Settings.Data.relay && !Launch.Has("norelay");
+            if (direct == null && !(wantRelay && Online.Linked))
             {
                 error = "net.port.busy";
+                NetLog.Write("kurucu", "hiçbir UDP kapısı açılamadı");
                 return false;
+            }
+            var link = new MultiLink();
+            if (direct != null)
+            {
+                link.Add(direct);
             }
             Session session = Session.Open(run, Lag(link));
             session.LobbyName = string.IsNullOrWhiteSpace(name) ? Settings.Data.playerName : name;
             session.Password = password ?? "";
             session.IsPublic = isPublic;
             session.Limit = Mathf.Clamp(limit, 2, Session.MaxPlayers);
+            Game.I.Attach(session);         // closes what was open before
+            multi = link;
+            guests = session.Limit;         // one spare place for somebody who comes back before his old connection has ended
             Port = bound;
-            Game.I.Attach(session);
-            Code = Encode(UtpLink.LocalAddress(), bound);
-            PublicAddress = "";
-            PortStatus = "net.port.lan";
-            if (Settings.Data.routerMapping && !Launch.Has("autotest") && !Launch.Has("loopback") && !Launch.Has("uitour"))
+            room = Guid.NewGuid().ToString("N").Substring(0, 12);
+            RefreshAddresses();
+            PortStatus = "net.port.lan|" + bound;
+            relayTries = 0;
+            relayWeb = false;
+            relayAgain = -1f;
+            NetStatus = !wantRelay ? "net.relay.off" : Online.Linked ? "net.relay.starting" : "net.relay.unlinked";
+            if (wantRelay && Online.Linked)
             {
-                PortStatus = "net.port.trying";
-                mapper = new Upnp();
-                ushort wanted = bound;
-                Upnp current = mapper;
-                Task.Run(() => current.Open(wanted)).ContinueWith(result => main.Enqueue(() =>
-                {
-                    if (mapper != current)
-                    {
-                        return;
-                    }
-                    PublicAddress = current.External;
-                    bool good = result.Status == TaskStatus.RanToCompletion && result.Result;
-                    PortStatus = good ? "net.port.open" : "net.port.closed";
-                    if (good && !string.IsNullOrEmpty(PublicAddress))
-                    {
-                        Code = Encode(PublicAddress, wanted);
-                    }
-                    Game.I?.ui?.LobbyChanged();
-                }));
+                OpenRelay();
+            }
+            if (Settings.Data.routerMapping && direct != null && !Launch.Has("autotest") && !Launch.Has("loopback") && !Launch.Has("uitour"))
+            {
+                OpenRouter(bound);
             }
             return true;
+        }
+
+        static async void OpenRelay()
+        {
+            if (relayBusy)
+            {
+                return;
+            }
+            relayBusy = true;
+            MultiLink mine = multi;
+            relayTries++;
+            try
+            {
+                (UtpLink link, string code) = await Online.Host(guests, relayWeb);
+                if (mine != multi || mine == null || mine.Disposed)
+                {
+                    link.Dispose();
+                    return;
+                }
+                bool again = relay != null || relayTries > 1;
+                mine.Add(link);
+                relay = link;
+                relaySince = Time.unscaledTime;
+                NetCode = code;
+                NetStatus = "net.relay.ready";
+                NetLog.Write("kurucu", "internet davet kodu hazır");
+                Game.I.session?.ShareCodes();
+                if (again)
+                {
+                    Game.I.ui?.Toast("toast.relay.new", code);
+                }
+            }
+            catch (Exception e)
+            {
+                if (mine == multi && mine != null && !mine.Disposed)
+                {
+                    var fault = e as NetFault;
+                    NetStatus = fault?.Reason ?? "net.relay.service|" + e.GetType().Name;
+                    // the room stays open for LAN and VPN, the internet is tried again
+                    relayAgain = fault != null && fault.Final ? -1f : Time.unscaledTime + Mathf.Min(60f, 8f * relayTries);
+                    NetLog.Write("kurucu", "Relay açılamadı: " + NetStatus);
+                }
+            }
+            finally
+            {
+                relayBusy = false;
+                Game.I?.ui?.LobbyChanged();
+            }
+        }
+
+        static void TickRelay()
+        {
+            if (multi == null || multi.Disposed)
+            {
+                return;
+            }
+            if (relay != null && relay.RelayLost || relay != null && !relay.RelayUp && relaySince > 0f && Time.unscaledTime - relaySince > 9f)
+            {
+                bool never = !relay.RelayLost && relaySince > 0f;
+                NetLog.Write("kurucu", never ? "Relay sunucusu yanıt vermiyor" : "Relay yeri kapandı, yenisi alınıyor");
+                UtpLink old = relay;
+                relay = null;
+                NetCode = "";
+                NetStatus = "net.relay.starting";
+                multi.Remove(old, "net.relay.lost");
+                relayWeb = never ? !relayWeb : relayWeb;        // networks that block UDP usually let secure web traffic pass
+                relayAgain = Time.unscaledTime + (relayTries < 3 ? 0.1f : 10f);
+                Game.I?.ui?.LobbyChanged();
+            }
+            else if (relay != null && relay.RelayUp)
+            {
+                relaySince = 0f;
+            }
+            if (relayAgain > 0f && Time.unscaledTime > relayAgain && relay == null && !relayBusy)
+            {
+                relayAgain = -1f;
+                OpenRelay();
+            }
+        }
+
+        static void OpenRouter(ushort bound)
+        {
+            PortStatus = "net.port.trying|" + bound;
+            mapper = new Upnp();
+            Upnp current = mapper;
+            Task.Run(() => current.Open(bound)).ContinueWith(result => main.Enqueue(() =>
+            {
+                if (mapper != current)
+                {
+                    return;
+                }
+                bool good = result.Status == TaskStatus.RanToCompletion && result.Result;
+                PortStatus = (good ? "net.port.open|" : "net.port.closed|") + bound;
+                NetLog.Write("kurucu", good ? "UPnP kapıyı açtı" : "UPnP kapıyı açamadı");
+                if (good && IPAddress.TryParse(current.External, out IPAddress outside) && !Public(outside))
+                {
+                    // the provider shares one address between many homes, an open port in the own router does not help
+                    PortStatus = "net.port.shared|" + outside;
+                    NetLog.Write("kurucu", $"modemin dış adresi {outside} internete açık değil (CGNAT ya da çift modem)");
+                }
+                else if (good && IPAddress.TryParse(current.External, out outside))
+                {
+                    publicAddress = outside;
+                    RefreshAddresses();
+                }
+                Game.I?.ui?.LobbyChanged();
+            }));
+        }
+
+        static IPAddress publicAddress;
+
+        static bool Public(IPAddress address)
+        {
+            byte[] b = address.GetAddressBytes();
+            return b.Length == 4 && b[0] != 0 && b[0] != 10 && b[0] != 127 && !(b[0] == 172 && b[1] >= 16 && b[1] < 32)
+                && !(b[0] == 192 && b[1] == 168) && !(b[0] == 100 && b[1] >= 64 && b[1] < 128) && !(b[0] == 169 && b[1] == 254);
+        }
+
+        /// <summary>Adapters come and go while a room is open, a VPN for example.</summary>
+        static void RefreshAddresses()
+        {
+            if (Port == 0)
+            {
+                return;
+            }
+            var list = new List<IPAddress>();
+            var shown = new List<string>();
+            foreach (Adapters.Entry entry in Adapters.All())
+            {
+                if (list.Count < 3 && !list.Contains(entry.address))
+                {
+                    list.Add(entry.address);
+                    shown.Add($"{entry.name}: {entry.address}:{Port}");
+                }
+            }
+            if (publicAddress != null)
+            {
+                list.Remove(publicAddress);
+                list.Insert(0, publicAddress);
+                if (list.Count > 3)
+                {
+                    list.RemoveAt(3);
+                }
+            }
+            string code = Encode(list, Port);
+            if (code == LocalCode)
+            {
+                return;
+            }
+            LocalCode = code;
+            Addresses.Clear();
+            Addresses.AddRange(shown);
+            NetLog.Write("kurucu", "ulaşılabilir adresler: " + string.Join(" | ", shown));
+            Beacons();
+            Game.I?.session?.ShareCodes();
+            Game.I?.ui?.LobbyChanged();
         }
 
         static ILink Lag(ILink link)
         {
             float delay = Launch.Float("netlag", 0f) * 0.001f;
             float loss = Launch.Float("netloss", 0f) * 0.01f;
-            return delay > 0f || loss > 0f ? new LagLink(link, delay, delay * 0.35f, loss) : link;
+            return delay > 0f || loss > 0f || Launch.Has("netcut") ? new LagLink(link, delay, delay * 0.35f, loss) : link;
         }
 
-        /// <summary>Accepts an address, address:port or an invitation code.</summary>
+        // ------------------------------------------------------------------ joining
+
+        static JoinLink joining;
+        static string lastTarget = "", lastPassword = "";
+        static readonly List<string> otherWays = new List<string>();
+
+        public static string Status => joining != null ? joining.Status : "net.connecting";
+
+        /// <summary>Accepts an internet code, a local code, an address or a host name, each with or without a port.</summary>
         public static bool Join(string target, string password, out string error)
+        {
+            StopRecovery();
+            otherWays.Clear();
+            return Open(target, password, out error);
+        }
+
+        static bool Open(string target, string password, out string error)
         {
             error = null;
             target = (target ?? "").Trim();
-            string address = target;
-            ushort port = UtpLink.DefaultPort;
-            if (Decode(target, out string decoded, out ushort decodedPort))
+            var ways = new List<JoinLink.Way>();
+            if (!Ways(target, ways, out error))
             {
-                address = decoded;
-                port = decodedPort;
+                NetLog.Write("katılım", "hedef anlaşılamadı: " + error);
+                return false;
             }
-            else
+            var ignored = "";
+            foreach (string other in otherWays)
             {
-                int colon = target.LastIndexOf(':');
-                if (colon > 0 && ushort.TryParse(target.Substring(colon + 1), out ushort given))
+                if (other != target)
                 {
-                    address = target.Substring(0, colon);
-                    port = given;
+                    Ways(other, ways, out ignored);
                 }
             }
-            if (address.Length == 0)
-            {
-                error = "net.address";
-                return false;
-            }
-            UtpLink link = UtpLink.Join(address, port);
-            if (link == null)
-            {
-                error = "net.address";
-                return false;
-            }
-            Game.I.Attach(Session.Join(Lag(link), password));
+            lastTarget = target;
+            lastPassword = password ?? "";
+            var link = new JoinLink(ways);
+            Game.I.Attach(Session.Join(Lag(link), lastPassword));
+            joining = link;
             return true;
         }
 
+        static bool Ways(string target, List<JoinLink.Way> ways, out string error)
+        {
+            error = null;
+            string clean = Regex.Replace(target, "[\\s-]", "").ToUpperInvariant();
+            bool plain = target.Length > 0 && target.IndexOf('.') < 0 && target.IndexOf(':') < 0;
+            if (plain && Regex.IsMatch(clean, "^[0-9A-Z]{6,8}$") && clean != "LOCALHOST")
+            {
+                if (!Online.Linked)
+                {
+                    error = "net.relay.unlinked";
+                    return false;
+                }
+                ways.Add(new JoinLink.Way { status = "net.step.relay", open = () => Online.Join(clean, false) });
+                ways.Add(new JoinLink.Way { status = "net.step.web", open = () => Online.Join(clean, true) });
+                return true;
+            }
+            if (plain && Decode(target, out List<IPEndPoint> points))
+            {
+                ways.Add(new JoinLink.Way { status = "net.step.direct", open = () => Task.FromResult<ILink>(new RaceLink(points)) });
+                return true;
+            }
+            string address = target;
+            ushort port = UtpLink.DefaultPort;
+            int colon = target.LastIndexOf(':');
+            if (colon > 0)
+            {
+                if (!ushort.TryParse(target.Substring(colon + 1), out port) || port == 0)
+                {
+                    error = "net.address";
+                    return false;
+                }
+                address = target.Substring(0, colon);
+            }
+            if (!Regex.IsMatch(address, "^[A-Za-z0-9.-]+$") || (plain && !address.Equals("localhost", StringComparison.OrdinalIgnoreCase) && clean.Length >= 10))
+            {
+                error = target.Length == 0 ? "net.address.empty" : "net.address";
+                return false;
+            }
+            ways.Add(new JoinLink.Way { status = "net.step.direct", open = () => Direct(address, port) });
+            return true;
+        }
+
+        static async Task<ILink> Direct(string address, ushort port)
+        {
+            var points = new List<IPEndPoint>();
+            if (IPAddress.TryParse(address, out IPAddress literal))
+            {
+                points.Add(new IPEndPoint(literal, port));
+            }
+            else
+            {
+                IPAddress[] all;
+                try
+                {
+                    all = await Task.Run(() => Dns.GetHostAddresses(address));
+                }
+                catch (Exception e)
+                {
+                    throw new NetFault("net.dns|" + address, true, e.Message);
+                }
+                foreach (IPAddress ip in all)
+                {
+                    if (ip.AddressFamily == AddressFamily.InterNetwork && points.Count < 4)
+                    {
+                        points.Add(new IPEndPoint(ip, port));
+                    }
+                }
+                if (points.Count == 0)
+                {
+                    throw new NetFault("net.dns|" + address, true);
+                }
+            }
+            return new RaceLink(points);
+        }
+
+        // ------------------------------------------------------------------ coming back
+
+        /// <summary>The host tells how else he can be reached. Used when the first way does not work any more.</summary>
+        public static void Learn(string net, string local)
+        {
+            otherWays.Clear();
+            if (net.Length > 0)
+            {
+                otherWays.Add(net);
+            }
+            if (local.Length > 0)
+            {
+                otherWays.Add(local);
+            }
+        }
+
+        public const int RecoveryLimit = 8;
+        public static bool Recovering { get; private set; }
+        public static int RecoveryTry { get; private set; }
+        public static string RecoveryReason { get; private set; } = "";
+        static float recoveryAt;
+
+        /// <summary>The room this player was in last. Survives a restart of the game, the password does not.</summary>
+        public static string LastRoom => lastTarget.Length > 0 ? lastTarget : Settings.Data.lastRoom;
+
+        public static bool CanRecover(string reason) => !Is(reason, "net.closed", "net.kicked", "net.left", "net.version", "net.password", "net.full",
+            "net.address", "net.relay.unlinked", "net.relay.disabled");
+
+        static bool Is(string reason, params string[] keys)
+        {
+            string key = (reason ?? "").Split('|')[0];
+            return Array.IndexOf(keys, key) >= 0;
+        }
+
+        public static void BeginRecovery(string reason)
+        {
+            Recovering = true;
+            RecoveryTry = 0;
+            RecoveryReason = reason;
+            recoveryAt = Time.unscaledTime + 1f;
+            NetLog.Write("dönüş", "bağlantı kesildi, yeniden denenecek: " + reason);
+        }
+
+        /// <summary>True when another attempt follows.</summary>
+        public static bool RecoveryFailed(string reason)
+        {
+            NetLog.Write("dönüş", $"deneme {RecoveryTry} sonuçsuz: {reason}");
+            // a code that is not found may only mean that the host is still getting a new place
+            if (RecoveryTry >= RecoveryLimit || !CanRecover(reason))
+            {
+                Recovering = false;
+                return false;
+            }
+            RecoveryReason = reason;
+            recoveryAt = Time.unscaledTime + Mathf.Min(8f, 1.5f * RecoveryTry);
+            return true;
+        }
+
+        public static void Recovered()
+        {
+            if (Recovering)
+            {
+                NetLog.Write("dönüş", $"yeniden bağlandı, deneme {RecoveryTry}");
+            }
+            Recovering = false;
+            Settings.Data.lastRoom = lastTarget;
+            Settings.Save();
+        }
+
+        public static void StopRecovery() => Recovering = false;
+
+        public static bool Rejoin(out string error)
+        {
+            string target = LastRoom;
+            StopRecovery();
+            return Open(target, lastTarget == target ? lastPassword : "", out error);
+        }
+
+        static void TickRecovery()
+        {
+            if (!Recovering || Game.I.session != null || Time.unscaledTime < recoveryAt)
+            {
+                return;
+            }
+            RecoveryTry++;
+            NetLog.Write("dönüş", $"deneme {RecoveryTry} / {RecoveryLimit}");
+            if (!Open(lastTarget, lastPassword, out string error))
+            {
+                Game.I.RecoveryEnded(error);
+            }
+        }
+
+        /// <summary>Called whenever a session ends, whoever has started it.</summary>
         public static void Close()
         {
-            beacon?.Close();
-            beacon = null;
+            foreach ((UdpClient client, _) in beacons)
+            {
+                client.Close();
+            }
+            beacons.Clear();
             if (mapper != null)
             {
                 Upnp old = mapper;
                 mapper = null;
                 Task.Run(() => old.Close());
             }
-            Code = "";
-            PortStatus = "";
+            multi = null;
+            relay = null;
+            relayAgain = -1f;
+            joining = null;
+            publicAddress = null;
+            Port = 0;
+            NetCode = LocalCode = NetStatus = PortStatus = "";
+            Addresses.Clear();
         }
 
-        // ------------------------------------------------------------------ invitation codes
+        // ------------------------------------------------------------------ codes for direct connections
 
         const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        static readonly byte[] veil = { 0x5A, 0x3C, 0x96, 0xC3, 0x71, 0x2E, 0xD4, 0x8B, 0x1F, 0x67, 0xA9, 0x42, 0xE5, 0x38, 0xBC, 0x0D };
 
-        public static string Encode(string address, ushort port)
+        /// <summary>Up to three addresses, the port and a check byte in letters that cannot be confused.</summary>
+        public static string Encode(List<IPAddress> addresses, ushort port)
         {
-            if (!IPAddress.TryParse(address, out IPAddress ip) || ip.AddressFamily != AddressFamily.InterNetwork)
+            int count = Mathf.Min(3, addresses.Count);
+            if (count == 0 || port == 0)
             {
                 return "";
             }
-            byte[] b = ip.GetAddressBytes();
-            ulong value = ((ulong)b[0] << 40) | ((ulong)b[1] << 32) | ((ulong)b[2] << 24) | ((ulong)b[3] << 16) | port;
-            value ^= 0x5A3C96C35A3CUL;
-            var text = new StringBuilder();
-            for (int i = 0; i < 10; i++)
+            var data = new List<byte> { (byte)(0xA0 | count) };
+            for (int i = 0; i < count; i++)
             {
-                text.Insert(0, Alphabet[(int)(value & 31)]);
-                value >>= 5;
+                data.AddRange(addresses[i].GetAddressBytes());
             }
-            return text.Insert(5, '-').ToString();
+            data.Add((byte)(port >> 8));
+            data.Add((byte)port);
+            data.Add(Check(data, data.Count));
+            var text = new StringBuilder();
+            int bits = 0, held = 0;
+            for (int i = 0; i < data.Count; i++)
+            {
+                held = (held << 8) | (data[i] ^ veil[i]);
+                bits += 8;
+                while (bits >= 5)
+                {
+                    bits -= 5;
+                    text.Append(Alphabet[(held >> bits) & 31]);
+                }
+                held &= (1 << bits) - 1;
+            }
+            if (bits > 0)
+            {
+                text.Append(Alphabet[(held << (5 - bits)) & 31]);
+            }
+            for (int i = text.Length - 1; i > 0; i--)
+            {
+                if (i % 5 == 0)
+                {
+                    text.Insert(i, '-');
+                }
+            }
+            return text.ToString();
         }
 
-        public static bool Decode(string code, out string address, out ushort port)
+        static byte Check(List<byte> data, int count)
         {
-            address = "";
-            port = 0;
-            string clean = code.Replace("-", "").Replace(" ", "").ToUpperInvariant();
-            if (clean.Length != 10)
+            int sum = 0x3D;
+            for (int i = 0; i < count; i++)
+            {
+                sum = (sum * 31 + data[i]) & 0xFF;
+            }
+            return (byte)sum;
+        }
+
+        public static bool Decode(string code, out List<IPEndPoint> points)
+        {
+            points = new List<IPEndPoint>();
+            string clean = Regex.Replace(code, "[\\s-]", "").ToUpperInvariant();
+            int count = clean.Length == 13 ? 1 : clean.Length == 20 ? 2 : clean.Length == 26 ? 3 : 0;
+            if (count == 0)
             {
                 return false;
             }
-            ulong value = 0;
+            var data = new List<byte>();
+            int bits = 0, held = 0;
             foreach (char c in clean)
             {
                 int digit = Alphabet.IndexOf(c);
@@ -180,15 +572,32 @@ namespace Aralik
                 {
                     return false;
                 }
-                value = (value << 5) | (uint)digit;
+                held = (held << 5) | digit;
+                bits += 5;
+                if (bits >= 8)
+                {
+                    bits -= 8;
+                    if (data.Count < 4 + count * 4)
+                    {
+                        data.Add((byte)((held >> bits) ^ veil[data.Count]));
+                    }
+                    held &= (1 << bits) - 1;
+                }
             }
-            value ^= 0x5A3C96C35A3CUL;
-            address = $"{(value >> 40) & 255}.{(value >> 32) & 255}.{(value >> 24) & 255}.{(value >> 16) & 255}";
-            port = (ushort)(value & 0xFFFF);
+            int size = 4 + count * 4;
+            if (data.Count < size || data[0] != (0xA0 | count) || data[size - 1] != Check(data, size - 1))
+            {
+                return false;
+            }
+            int port = (data[size - 3] << 8) | data[size - 2];
+            for (int i = 0; i < count; i++)
+            {
+                points.Add(new IPEndPoint(new IPAddress(new[] { data[1 + i * 4], data[2 + i * 4], data[3 + i * 4], data[4 + i * 4] }), port));
+            }
             return port > 0;
         }
 
-        // ------------------------------------------------------------------ local network
+        // ------------------------------------------------------------------ rooms in the same network
 
         public static void Search()
         {
@@ -206,7 +615,7 @@ namespace Aralik
             }
             catch (SocketException e)
             {
-                Debug.LogWarning("LAN search: " + e.Message);
+                NetLog.Write("arama", "yerel oda araması açılamadı: " + e.Message);
                 listener = null;
             }
         }
@@ -240,11 +649,19 @@ namespace Aralik
             {
                 action();
             }
+            TickRelay();
+            TickRecovery();
             Session session = Game.I.session;
-            if (session != null && session.Host && session.Online && session.IsPublic && !Launch.Has("loopback"))
+            if (session != null && session.Host && session.Online)
             {
+                adapterTimer -= Time.unscaledDeltaTime;
+                if (adapterTimer <= 0f)
+                {
+                    adapterTimer = 8f;
+                    RefreshAddresses();
+                }
                 beaconTimer -= Time.unscaledDeltaTime;
-                if (beaconTimer <= 0f)
+                if (beaconTimer <= 0f && session.IsPublic && !Launch.Has("loopback"))
                 {
                     beaconTimer = 1f;
                     Shout(session);
@@ -254,15 +671,16 @@ namespace Aralik
             while (heard.TryDequeue(out (string address, string text) item))
             {
                 string[] parts = item.text.Split('|');
-                if (parts.Length < 8 || parts[0] != "ARALIK" || parts[1] != Session.Version.ToString())
+                if (parts.Length < 9 || parts[0] != "ARALIK" || parts[1] != Session.Version.ToString())
                 {
                     continue;
                 }
                 ushort.TryParse(parts[2], out ushort port);
-                Entry entry = Found.Find(e => e.address == item.address && e.port == port);
+                // the same room is heard once per network, the first address that arrives is kept
+                Entry entry = Found.Find(e => e.room == parts[8]);
                 if (entry == null)
                 {
-                    entry = new Entry { address = item.address, port = port };
+                    entry = new Entry { address = item.address, port = port, room = parts[8] };
                     Found.Add(entry);
                 }
                 entry.seen = Time.unscaledTime;
@@ -280,20 +698,46 @@ namespace Aralik
             }
         }
 
+        /// <summary>One socket per adapter. A single one would only be heard in the network with the default route, never in a VPN.</summary>
+        static void Beacons()
+        {
+            foreach ((UdpClient client, _) in beacons)
+            {
+                client.Close();
+            }
+            beacons.Clear();
+            if (Launch.Has("loopback"))
+            {
+                return;
+            }
+            foreach (Adapters.Entry entry in Adapters.All())
+            {
+                try
+                {
+                    beacons.Add((new UdpClient(new IPEndPoint(entry.address, 0)) { EnableBroadcast = true }, Adapters.Broadcast(entry)));
+                }
+                catch (SocketException e)
+                {
+                    NetLog.Write("arama", $"{entry.name} duyuru açılamadı: {e.Message}");
+                }
+            }
+        }
+
         static void Shout(Session session)
         {
-            try
+            string name = session.LobbyName.Replace('|', ' ');
+            byte[] data = Encoding.UTF8.GetBytes($"ARALIK|{Session.Version}|{Port}|{session.ConnectedCount}|{session.Limit}|"
+                + $"{(session.Password.Length > 0 ? 1 : 0)}|{(session.InLevel ? 1 : 0)}|{name}|{room}");
+            foreach ((UdpClient client, IPAddress target) in beacons)
             {
-                beacon ??= new UdpClient { EnableBroadcast = true };
-                string name = session.LobbyName.Replace('|', ' ');
-                byte[] data = Encoding.UTF8.GetBytes($"ARALIK|{Session.Version}|{Port}|{session.ConnectedCount}|{session.Limit}|"
-                    + $"{(session.Password.Length > 0 ? 1 : 0)}|{(session.InLevel ? 1 : 0)}|{name}");
-                beacon.Send(data, data.Length, new IPEndPoint(IPAddress.Broadcast, BeaconPort));
-                beacon.Send(data, data.Length, new IPEndPoint(IPAddress.Loopback, BeaconPort));
-            }
-            catch (SocketException)
-            {
-                // no network, the direct address may still work later
+                try
+                {
+                    client.Send(data, data.Length, new IPEndPoint(target, BeaconPort));
+                }
+                catch (Exception)
+                {
+                    // the adapter has gone, the next look at the adapters drops it
+                }
             }
         }
     }
@@ -318,7 +762,7 @@ namespace Aralik
                 External = Tag(Call("GetExternalIPAddress", ""), "NewExternalIPAddress");
                 string answer = Call("AddPortMapping",
                     $"<NewRemoteHost></NewRemoteHost><NewExternalPort>{port}</NewExternalPort><NewProtocol>UDP</NewProtocol>"
-                    + $"<NewInternalPort>{port}</NewInternalPort><NewInternalClient>{UtpLink.LocalAddress()}</NewInternalClient>"
+                    + $"<NewInternalPort>{port}</NewInternalPort><NewInternalClient>{Adapters.Primary()}</NewInternalClient>"
                     + "<NewEnabled>1</NewEnabled><NewPortMappingDescription>ARALIK</NewPortMappingDescription><NewLeaseDuration>14400</NewLeaseDuration>");
                 return answer.Contains("AddPortMappingResponse");
             }

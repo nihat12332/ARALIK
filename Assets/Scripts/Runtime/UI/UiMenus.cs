@@ -88,12 +88,29 @@ namespace Aralik
             }
             Option(list, "menu.alone", ShowAlone);
             Option(list, "menu.together", ShowTogether);
+            if (Lobby.LastRoom.Length > 0)
+            {
+                Option(list, "menu.rejoin", Rejoin);
+            }
             Option(list, "menu.endless", ShowEndless);
             Option(list, "menu.archive", ShowArchive);
             Option(list, "menu.settings", () => ShowSettings(ShowMain));
             Option(list, "menu.quit", Quit);
             Text(Loc.T("menu.warning"), "footnote", side);
             Text("v" + Application.version, "version", page);
+        }
+
+        void Rejoin()
+        {
+            joinTarget = Lobby.LastRoom;
+            if (Lobby.Rejoin(out string error))
+            {
+                ShowConnecting();
+            }
+            else
+            {
+                Notice(error);
+            }
         }
 
         static void Quit()
@@ -216,6 +233,14 @@ namespace Aralik
             Field(form, "form.lobby", hostName, v => hostName = v);
             Field(form, "form.password", hostPassword, v => hostPassword = v, true);
             Choice(form, "form.visibility", new[] { Loc.T("form.private"), Loc.T("form.public") }, hostPublic ? 1 : 0, i => hostPublic = i == 1);
+            if (Online.Linked)
+            {
+                Switch(form, "form.relay", Settings.Data.relay, v =>
+                {
+                    Settings.Data.relay = v;
+                    Settings.Save();
+                });
+            }
             Switch(form, "form.upnp", Settings.Data.routerMapping, v =>
             {
                 Settings.Data.routerMapping = v;
@@ -243,6 +268,7 @@ namespace Aralik
             Field(joinForm, "form.code", joinTarget, v => joinTarget = v);
             Field(joinForm, "form.password", joinPassword, v => joinPassword = v, true);
             Press(Loc.T("together.connect"), "button", () => Connect(joinTarget, joinPassword), panel);
+            Text(Loc.T("together.help"), "form-note", panel);
             Text(Loc.T("together.lan"), "panel-title panel-gap", panel);
             foundList = Box("found", panel);
             Lobby.Search();
@@ -265,15 +291,40 @@ namespace Aralik
         {
             OpenMenu("page page-center", () => Game.I.ToMenu(), ShowConnecting);
             Text(Loc.T("net.connecting"), "big-note", page);
+            Label step = Text(Loc.T(Lobby.Status), "form-note", page);
             Press(Loc.T("menu.cancel"), "button", () => Game.I.ToMenu(), page);
             Session session = Game.I.session;
             page.schedule.Execute(() =>
             {
+                step.text = Loc.T(Lobby.Status);
                 if (session != null && session == Game.I.session && session.Ready && Game.I.phase == Game.Phase.Menu)
                 {
                     ShowLobby();
                 }
             }).Every(100).Until(() => session == null || session != Game.I.session || session.Ready);
+        }
+
+        /// <summary>After a lost connection: why, what is being tried and a way to stop it.</summary>
+        public void ShowRecovering()
+        {
+            OpenMenu("page page-center", () => Game.I.CancelRecovery(), ShowRecovering);
+            Text(Loc.T("net.recover.title"), "side-title", page);
+            Text(Loc.Reason(Lobby.RecoveryReason), "big-note", page);
+            Label step = Text("", "form-note", page);
+            Press(Loc.T("menu.cancel"), "button", () => Game.I.CancelRecovery(), page);
+            VisualElement mine = page;
+            bool over = false;
+            page.schedule.Execute(() =>
+            {
+                Session session = Game.I.session;
+                if (session != null && session.Ready && Game.I.phase == Game.Phase.Menu)
+                {
+                    over = true;
+                    ShowLobby();
+                    return;
+                }
+                step.text = Loc.T("net.recover.try", Mathf.Max(1, Lobby.RecoveryTry), Lobby.RecoveryLimit) + (session != null ? "  \u2022  " + Loc.T(Lobby.Status) : "");
+            }).Every(150).Until(() => over || mine != page);
         }
 
         public void ShowLobby()
@@ -343,14 +394,19 @@ namespace Aralik
             var panel = Box("panel", page);
             if (session.Host)
             {
-                Text(Loc.T("lobby.code"), "panel-title", panel);
-                var codeRow = Box("code-row", panel);
-                codeLabel = Text(Lobby.Code, "code", codeRow);
-                Press(Loc.T("lobby.copy"), "button button-small", () =>
+                codeLabel = null;
+                if (Online.Linked)
                 {
-                    GUIUtility.systemCopyBuffer = Lobby.Code;
-                    Toast("toast.copied");
-                }, codeRow);
+                    Text(Loc.T("lobby.code.net"), "panel-title", panel);
+                    var codeRow = Box("code-row", panel);
+                    codeLabel = Text(Lobby.NetCode, "code", codeRow);
+                    copyNet = Press(Loc.T("lobby.copy"), "button button-small", () => CopyCode(Lobby.NetCode), codeRow);
+                    netLabel = Text("", "form-note", panel);
+                }
+                Text(Loc.T("lobby.code.local"), Online.Linked ? "panel-title panel-gap-small" : "panel-title", panel);
+                var localRow = Box("code-row", panel);
+                localLabel = Text(Lobby.LocalCode, "code code-small", localRow);
+                Press(Loc.T("lobby.copy"), "button button-small", () => CopyCode(Lobby.LocalCode), localRow);
                 portLabel = Text("", "form-note", panel);
             }
             Text(Loc.T("lobby.team"), "panel-title panel-gap", panel);
@@ -374,7 +430,14 @@ namespace Aralik
             LobbyChanged();
         }
 
-        Label codeLabel, portLabel;
+        Label codeLabel, portLabel, netLabel, localLabel;
+        Button copyNet;
+
+        void CopyCode(string code)
+        {
+            GUIUtility.systemCopyBuffer = code;
+            Toast("toast.copied");
+        }
 
         public void LobbyChanged()
         {
@@ -401,8 +464,14 @@ namespace Aralik
             }
             if (codeLabel != null)
             {
-                codeLabel.text = Lobby.Code;
-                portLabel.text = Loc.T(Lobby.PortStatus, Lobby.Port);
+                codeLabel.text = Lobby.NetCode.Length > 0 ? Lobby.NetCode : "\u2014";
+                copyNet.SetEnabled(Lobby.NetCode.Length > 0);
+                netLabel.text = Loc.Reason(Lobby.NetStatus);
+            }
+            if (localLabel != null)
+            {
+                localLabel.text = Lobby.LocalCode;
+                portLabel.text = string.Join("\n", Lobby.Addresses) + "\n" + Loc.Reason(Lobby.PortStatus);
             }
             lobbyList.Clear();
             foreach (PlayerInfo info in session.players.Values)
@@ -768,8 +837,13 @@ namespace Aralik
         public void Notice(string key)
         {
             OpenModal("notice");
-            Text(Loc.T(key), "notice-text", card);
-            Press("OK", "button", CloseModal, card);
+            Text(Loc.Reason(key), "notice-text", card);
+            var row = Box("notice-row", card);
+            Press("OK", "button", CloseModal, row);
+            if (key.StartsWith("net."))
+            {
+                Press(Loc.T("net.log"), "button button-plain", () => Application.OpenURL("file:///" + NetLog.Folder.Replace('\\', '/')), row);
+            }
         }
     }
 }

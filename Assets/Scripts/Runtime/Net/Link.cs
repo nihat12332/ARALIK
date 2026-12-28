@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Threading.Tasks;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Networking.Transport;
+using Unity.Networking.Transport.Error;
+using Unity.Networking.Transport.Relay;
 using Unity.Networking.Transport.Utilities;
 using UnityEngine;
 
@@ -24,7 +26,7 @@ namespace Aralik
         bool Failed { get; }
     }
 
-    /// <summary>Unity Transport over UDP: direct connections, LAN and forwarded ports.</summary>
+    /// <summary>Unity Transport: direct connections over UDP (LAN, VPN, address) or through Unity Relay.</summary>
     public sealed class UtpLink : ILink
     {
         public const ushort DefaultPort = 27870;
@@ -39,6 +41,7 @@ namespace Aralik
         readonly Dictionary<int, NetworkConnection> peers = new Dictionary<int, NetworkConnection>();
         readonly Dictionary<int, Queue<byte[]>> waiting = new Dictionary<int, Queue<byte[]>>();
         readonly List<int> dead = new List<int>();
+        readonly Dictionary<int, string> why = new Dictionary<int, string>();
         readonly List<int> polled = new List<int>();
         bool polling;
 
@@ -56,18 +59,32 @@ namespace Aralik
         public string Address { get; private set; } = "";
         public bool Failed { get; private set; }
 
-        UtpLink(bool server)
+        public bool Relay { get; }
+        /// <summary>The relay server has answered this machine.</summary>
+        public bool RelayUp => Relay && driver.IsCreated && driver.GetRelayConnectionStatus() == RelayConnectionStatus.Established;
+        /// <summary>The place on the relay server is gone, for example after a longer outage. A new one is needed.</summary>
+        public bool RelayLost => Relay && driver.IsCreated && driver.GetRelayConnectionStatus() == RelayConnectionStatus.AllocationInvalid;
+
+        UtpLink(bool server, RelayServerData? relay = null, bool web = false)
         {
             this.server = server;
+            Relay = relay.HasValue;
             var settings = new NetworkSettings();
-            settings.WithNetworkConfigParameters(connectTimeoutMS: 700, maxConnectAttempts: 14, disconnectTimeoutMS: 12000,
-                heartbeatTimeoutMS: 700);
+            settings.WithNetworkConfigParameters(connectTimeoutMS: 1000, maxConnectAttempts: 12, disconnectTimeoutMS: SilenceLimit, heartbeatTimeoutMS: 500);
             settings.WithReliableStageParameters(windowSize: 64);
             settings.WithFragmentationStageParameters(payloadCapacity: 96 * 1024);
-            driver = NetworkDriver.Create(settings);
+            if (relay.HasValue)
+            {
+                RelayServerData data = relay.Value;
+                settings.WithRelayParameters(ref data, relayConnectionTimeMS: 2500);
+            }
+            driver = web ? NetworkDriver.Create(new WebSocketNetworkInterface(), settings) : NetworkDriver.Create(settings);
             reliable = driver.CreatePipeline(typeof(FragmentationPipelineStage), typeof(ReliableSequencedPipelineStage));
             unreliable = driver.CreatePipeline(typeof(FragmentationPipelineStage), typeof(UnreliableSequencedPipelineStage));
         }
+
+        /// <summary>A slow disk or a short outage must not end the game, so the other side may be quiet this long (ms).</summary>
+        public const int SilenceLimit = 30000;
 
         public static UtpLink Host(ushort port, out ushort bound)
         {
@@ -78,77 +95,62 @@ namespace Aralik
                 NetworkEndpoint local = Launch.Has("loopback") ? NetworkEndpoint.LoopbackIpv4 : NetworkEndpoint.AnyIpv4;
                 if (link.driver.Bind(local.WithPort(bound)) == 0 && link.driver.Listen() == 0)
                 {
-                    link.Address = LocalAddress() + ":" + bound;
+                    link.Address = "*:" + bound;
+                    NetLog.Write("kurucu", $"UDP {bound} dinleniyor");
                     return link;
                 }
+                NetLog.Write("kurucu", $"UDP {bound} dolu, sonraki deneniyor");
             }
             link.Dispose();
             bound = 0;
             return null;
         }
 
-        public static UtpLink Join(string address, ushort port)
+        public static UtpLink HostRelay(RelayServerData data, bool web)
         {
-            var link = new UtpLink(false);
-            if (!NetworkEndpoint.TryParse(address, port, out NetworkEndpoint endpoint))
+            var link = new UtpLink(true, data, web) { Address = "relay" };
+            if (link.driver.Bind(NetworkEndpoint.AnyIpv4) == 0 && link.driver.Listen() == 0)
             {
-                try
-                {
-                    foreach (IPAddress ip in Dns.GetHostAddresses(address))
-                    {
-                        if (ip.AddressFamily == AddressFamily.InterNetwork && NetworkEndpoint.TryParse(ip.ToString(), port, out endpoint))
-                        {
-                            break;
-                        }
-                    }
-                }
-                catch (SocketException)
-                {
-                    // handled below, the endpoint stays invalid
-                }
+                return link;
             }
-            if (!endpoint.IsValid)
-            {
-                link.Dispose();
-                return null;
-            }
-            link.peers[0] = link.driver.Connect(endpoint);
-            link.Address = address + ":" + port;
+            link.Dispose();
+            return null;
+        }
+
+        public static UtpLink JoinRelay(RelayServerData data, bool web)
+        {
+            var link = new UtpLink(false, data, web) { Address = web ? "relay-wss" : "relay-dtls" };
+            link.driver.Bind(NetworkEndpoint.AnyIpv4);
+            link.peers[0] = link.driver.Connect();
             return link;
         }
 
-        /// <summary>Address other machines in the same network can use.</summary>
-        public static string LocalAddress()
+        public static UtpLink Join(IPEndPoint target)
         {
-            string fallback = "127.0.0.1";
-            try
+            if (!NetworkEndpoint.TryParse(target.Address.ToString(), (ushort)target.Port, out NetworkEndpoint endpoint))
             {
-                foreach (NetworkInterface adapter in NetworkInterface.GetAllNetworkInterfaces())
-                {
-                    if (adapter.OperationalStatus != OperationalStatus.Up || adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback)
-                    {
-                        continue;
-                    }
-                    IPInterfaceProperties properties = adapter.GetIPProperties();
-                    foreach (UnicastIPAddressInformation unicast in properties.UnicastAddresses)
-                    {
-                        if (unicast.Address.AddressFamily != AddressFamily.InterNetwork)
-                        {
-                            continue;
-                        }
-                        if (properties.GatewayAddresses.Count > 0)
-                        {
-                            return unicast.Address.ToString();
-                        }
-                        fallback = unicast.Address.ToString();
-                    }
-                }
+                return null;
             }
-            catch (Exception e)
+            var link = new UtpLink(false) { Address = target.ToString() };
+            link.peers[0] = link.driver.Connect(endpoint);
+            return link;
+        }
+
+        string Why(DisconnectReason reason)
+        {
+            if (RelayLost)
             {
-                Debug.LogWarning("network adapters: " + e.Message);
+                return "net.relay.lost";
             }
-            return fallback;
+            switch (reason)
+            {
+                case DisconnectReason.Timeout: return "net.silent|" + SilenceLimit / 1000;
+                case DisconnectReason.MaxConnectionAttempts: return Relay ? "net.relay.unreachable" : "net.unreachable|" + Address;
+                case DisconnectReason.ClosedByRemote: return "net.closed";
+                case DisconnectReason.AuthenticationFailure:
+                case DisconnectReason.ProtocolError: return "net.secure";
+                default: return "net.lost";
+            }
         }
 
         public void Poll() => PumpOnce();
@@ -167,6 +169,7 @@ namespace Aralik
                 {
                     int id = nextPeer++;
                     peers[id] = incoming;
+                    NetLog.Write("kurucu", $"yeni bağlantı #{id} {(Relay ? "relay" : driver.GetRemoteEndpoint(incoming).ToString())}");
                     Connected?.Invoke(id);
                 }
             }
@@ -195,6 +198,7 @@ namespace Aralik
                     }
                     else if (type == NetworkEvent.Type.Disconnect)
                     {
+                        why[id] = Why(reader.IsCreated && reader.Length > 0 ? (DisconnectReason)reader.ReadByte() : DisconnectReason.Default);
                         dead.Add(id);
                         break;
                     }
@@ -215,7 +219,7 @@ namespace Aralik
                 {
                     waiting.Remove(id);
                     Failed |= !server;
-                    Disconnected?.Invoke(id, "net.lost");
+                    Disconnected?.Invoke(id, why.TryGetValue(id, out string reason) ? reason : "net.lost");
                     if (!driver.IsCreated) return;
                 }
             }
@@ -313,6 +317,332 @@ namespace Aralik
         }
     }
 
+    /// <summary>The host listens in several places at once: directly on UDP and through the relay. Peers of all of them share one numbering.</summary>
+    public sealed class MultiLink : ILink
+    {
+        const int Span = 100000;
+
+        sealed class Part
+        {
+            public UtpLink link;
+            public int first;
+            public readonly HashSet<int> peers = new HashSet<int>();
+        }
+
+        readonly List<Part> parts = new List<Part>();
+        int made;
+        bool disposed;
+
+        public event Action<int> Connected;
+        public event Action<int, string> Disconnected;
+        public event Action<int, byte[], int> Received;
+        public string Address => parts.Count > 0 ? parts[0].link.Address : "";
+        public bool Failed => false;
+        public bool Disposed => disposed;
+
+        public void Add(UtpLink link)
+        {
+            var part = new Part { link = link, first = made++ * Span };
+            link.Connected += id =>
+            {
+                part.peers.Add(id);
+                Connected?.Invoke(part.first + id);
+            };
+            link.Disconnected += (id, reason) =>
+            {
+                part.peers.Remove(id);
+                Disconnected?.Invoke(part.first + id, reason);
+            };
+            link.Received += (id, data, length) => Received?.Invoke(part.first + id, data, length);
+            parts.Add(part);
+        }
+
+        /// <summary>Gives up one way in. Everybody who came through it counts as disconnected and may come back another way.</summary>
+        public void Remove(UtpLink link, string reason)
+        {
+            Part part = parts.Find(p => p.link == link);
+            if (part == null)
+            {
+                return;
+            }
+            parts.Remove(part);
+            link.Dispose();
+            foreach (int id in new List<int>(part.peers))
+            {
+                Disconnected?.Invoke(part.first + id, reason);
+            }
+        }
+
+        public void Poll()
+        {
+            for (int i = 0; i < parts.Count && !disposed; i++)
+            {
+                parts[i].link.Poll();
+            }
+        }
+
+        Part Of(int peer) => parts.Find(p => peer >= p.first && peer < p.first + Span);
+        public void Send(int peer, byte[] data, int length, bool reliable)
+        {
+            Part part = Of(peer);
+            part?.link.Send(peer - part.first, data, length, reliable);
+        }
+
+        public void Kick(int peer)
+        {
+            Part part = Of(peer);
+            if (part != null)
+            {
+                part.peers.Remove(peer - part.first);
+                part.link.Kick(peer - part.first);
+            }
+        }
+
+        public void Dispose()
+        {
+            disposed = true;
+            foreach (Part part in parts)
+            {
+                part.link.Dispose();
+            }
+            parts.Clear();
+        }
+    }
+
+    /// <summary>Tries several addresses of the same host at once. The first one that answers wins, so the wrong adapter cannot be chosen.</summary>
+    public sealed class RaceLink : ILink
+    {
+        readonly List<UtpLink> runners = new List<UtpLink>();
+        readonly string tried;
+        UtpLink winner;
+        bool disposed;
+
+        public event Action<int> Connected;
+        public event Action<int, string> Disconnected;
+        public event Action<int, byte[], int> Received;
+        public string Address => winner != null ? winner.Address : tried;
+        public bool Failed { get; private set; }
+
+        public RaceLink(List<IPEndPoint> targets)
+        {
+            tried = string.Join(", ", targets);
+            foreach (IPEndPoint target in targets)
+            {
+                UtpLink runner = UtpLink.Join(target);
+                if (runner == null)
+                {
+                    continue;
+                }
+                NetLog.Write("katılım", "deneniyor: " + target);
+                runner.Connected += id => Won(runner);
+                runner.Disconnected += (id, reason) => Lost(runner, reason);
+                runner.Received += (id, data, length) => Received?.Invoke(0, data, length);
+                runners.Add(runner);
+            }
+            if (runners.Count == 0)
+            {
+                throw new NetFault("net.address", true);
+            }
+        }
+
+        void Won(UtpLink runner)
+        {
+            if (winner != null)
+            {
+                return;
+            }
+            winner = runner;
+            NetLog.Write("katılım", "yanıt veren adres: " + runner.Address);
+            foreach (UtpLink other in runners)
+            {
+                if (other != runner)
+                {
+                    other.Dispose();
+                }
+            }
+            Connected?.Invoke(0);
+        }
+
+        void Lost(UtpLink runner, string reason)
+        {
+            NetLog.Write("katılım", $"{runner.Address}: {reason}");
+            if (winner == null)
+            {
+                runners.Remove(runner);
+                runner.Dispose();
+                if (runners.Count > 0)
+                {
+                    return;
+                }
+                reason = reason.StartsWith("net.unreachable") ? "net.unreachable|" + tried : reason;
+            }
+            Failed = true;
+            Disconnected?.Invoke(0, reason);
+        }
+
+        public void Poll()
+        {
+            if (winner != null)
+            {
+                winner.Poll();
+                return;
+            }
+            for (int i = runners.Count - 1; i >= 0 && winner == null && !disposed; i--)
+            {
+                if (i < runners.Count)
+                {
+                    runners[i].Poll();
+                }
+            }
+        }
+
+        public void Send(int peer, byte[] data, int length, bool reliable) => winner?.Send(0, data, length, reliable);
+        public void Kick(int peer) => winner?.Kick(0);
+
+        public void Dispose()
+        {
+            disposed = true;
+            foreach (UtpLink runner in runners)
+            {
+                runner.Dispose();
+            }
+        }
+    }
+
+    /// <summary>A connection that is still being looked for. Works through a list of ways to the host until one of them answers.</summary>
+    public sealed class JoinLink : ILink
+    {
+        public sealed class Way
+        {
+            public string status;
+            public Func<Task<ILink>> open;
+        }
+
+        readonly Queue<Way> ways;
+        Task<ILink> opening;
+        ILink inner;
+        bool up, disposed, over;
+        string first;           // the first reason is the most useful one
+
+        public event Action<int> Connected;
+        public event Action<int, string> Disconnected;
+        public event Action<int, byte[], int> Received;
+        public string Address => inner != null ? inner.Address : "";
+        public bool Failed => over;
+        /// <summary>Localisation key of what is being done right now.</summary>
+        public string Status { get; private set; } = "net.connecting";
+
+        public JoinLink(IEnumerable<Way> ways)
+        {
+            this.ways = new Queue<Way>(ways);
+        }
+
+        public void Poll()
+        {
+            if (disposed || over)
+            {
+                return;
+            }
+            if (inner == null && opening == null)
+            {
+                Next(null, false);
+                return;
+            }
+            if (opening != null)
+            {
+                if (!opening.IsCompleted)
+                {
+                    return;
+                }
+                Task<ILink> done = opening;
+                opening = null;
+                if (done.Status != TaskStatus.RanToCompletion || done.Result == null)
+                {
+                    var fault = done.Exception?.GetBaseException() as NetFault;
+                    if (fault == null && done.Exception != null)
+                    {
+                        NetLog.Write("katılım", "beklenmeyen hata: " + done.Exception.GetBaseException());
+                    }
+                    Next(fault?.Reason ?? "net.lost", fault != null && fault.Final);
+                    return;
+                }
+                Take(done.Result);
+            }
+            inner.Poll();
+        }
+
+        void Take(ILink link)
+        {
+            inner = link;
+            link.Connected += id =>
+            {
+                up = true;
+                NetLog.Write("katılım", "taşıma bağlantısı kuruldu: " + link.Address);
+                Connected?.Invoke(0);
+            };
+            link.Received += (id, data, length) => Received?.Invoke(0, data, length);
+            link.Disconnected += (id, reason) =>
+            {
+                if (inner != link || disposed)
+                {
+                    return;
+                }
+                if (up)
+                {
+                    over = true;
+                    Disconnected?.Invoke(0, reason);
+                    return;
+                }
+                inner = null;
+                link.Dispose();
+                Next(reason, false);
+            };
+        }
+
+        void Next(string reason, bool final)
+        {
+            if (reason != null)
+            {
+                NetLog.Write("katılım", $"yol kapandı: {reason}{(final ? " (kesin)" : "")}, kalan {ways.Count}");
+                first ??= reason;
+            }
+            if (ways.Count == 0)
+            {
+                over = true;
+                Disconnected?.Invoke(0, first ?? "net.lost");
+                return;
+            }
+            Way way = ways.Dequeue();
+            Status = way.status;
+            opening = way.open();
+        }
+
+        public void Send(int peer, byte[] data, int length, bool reliable) => inner?.Send(0, data, length, reliable);
+        public void Kick(int peer) => inner?.Kick(0);
+
+        public void Dispose()
+        {
+            disposed = true;
+            inner?.Dispose();
+            if (opening != null)
+            {
+                Forget(opening);
+            }
+        }
+
+        static async void Forget(Task<ILink> task)
+        {
+            try
+            {
+                (await task)?.Dispose();
+            }
+            catch (Exception)
+            {
+                // nobody waits for it any more
+            }
+        }
+    }
+
     /// <summary>Adds delay and loss for tests on one machine.</summary>
     public sealed class LagLink : ILink
     {
@@ -325,6 +655,9 @@ namespace Aralik
         public event Action<int> Connected { add => inner.Connected += value; remove => inner.Connected -= value; }
         public event Action<int, string> Disconnected { add => inner.Disconnected += value; remove => inner.Disconnected -= value; }
         public event Action<int, byte[], int> Received { add => inner.Received += value; remove => inner.Received -= value; }
+
+        /// <summary>Tests: nothing gets through while this is true, like a pulled cable.</summary>
+        public static bool Cut;
 
         public LagLink(ILink inner, float delay, float jitter, float loss)
         {
@@ -341,6 +674,10 @@ namespace Aralik
 
         public void Poll()
         {
+            if (Cut)
+            {
+                return;
+            }
             double now = Now;
             LinkedListNode<(double due, int peer, byte[] data, bool reliable)> node = queue.First;
             while (node != null)
@@ -358,6 +695,10 @@ namespace Aralik
 
         public void Send(int peer, byte[] data, int length, bool reliable)
         {
+            if (Cut)
+            {
+                return;
+            }
             if (!reliable && random.NextDouble() < loss)
             {
                 return;

@@ -241,7 +241,7 @@ namespace Aralik.EditorTools
         {
             PlayerSettings.companyName = "Esik Enstitusu";
             PlayerSettings.productName = "ARALIK";
-            PlayerSettings.bundleVersion = "0.9.0";
+            PlayerSettings.bundleVersion = "0.10.0";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.runInBackground = true;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;

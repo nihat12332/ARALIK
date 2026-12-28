@@ -1,5 +1,23 @@
 # ARALIK - İlerleme Kaydı
 
+> ## SONRAKİ OTURUMDA İLK İŞ: KULLANICIYA HATIRLAT
+> Kullanıcı istedi (28 Aralık 2026): *"bir dahaki açışımda bana bunu tekrar hatırlat"*. İnternet davet kodu (Unity Relay) için **Unity Proje Kimliği** gerekiyor.
+> 1. cloud.unity.com > New project (ARALIK) > Multiplayer > Relay'i etkinleştir. Player Authentication'da adsız giriş açık olmalı.
+> 2. Project settings'teki **Project ID** (8-4-4-4-12) alınır. Parola ya da gizli anahtar istenmez.
+> 3. Unity kapalıyken `ProjectSettings/ProjectSettings.asset`: `cloudProjectId`, `projectName`, `organizationId`, `cloudEnabled: 1`. Sonra yeniden derle.
+> 4. Sına: sunucu `-host 1 -wantrelay 1` kodu `relay_code.txt` dosyasına yazar, istemci `-join KOD`. Mümkünse iki ayrı internet ağında da dene.
+> Kimlik boşken menü internet kodunu göstermez, metinlerin `@local` sürümleri kullanılır (`Loc.WithoutRelay`).
+
+## Çok oyunculu yenileme, sürüm 0.10.0 (28 Aralık 2026, ağ sürümü 11)
+- [x] Davet kodu bütün uygun adaptörleri taşır (varsayılan rota, VPN, LAN); istemci hepsini aynı anda dener. Oda duyurusu her adaptörden yapılır.
+- [x] Red, zaman aşımı, sürüm farkı, dolu oda, yanlış parola, ulaşılamayan adres ayrı ayrı Türkçe/İngilizce gösterilir. Günlük: `baglanti-gunlukleri`.
+- [x] 30 sn sessizlik sınırı, kendiliğinden 8 deneme, aynı kimlik/çanta/can/konumla dönüş, "Son odaya dön".
+- [x] Eşitleme: yüklenirken gelen mesajlar, oynayan mobilya, sprey, su seviyesi, yer eşyaları, poz sayacı, çift basış.
+- [x] Çıkışta beklerken arkadaşın bağlantısı düşünce 45 sn boşuna bekleme düzeltildi (`LevelLogic.RecountExit`).
+- [x] Sınama (aynı makinede ayrı süreçler, 60 ms, %2 kayıp): 2, 4, 8 oyuncu; B1–B8; 8/40/75 sn gerçek UDP kesintisi (`Tools/udp_proxy.py`), istemci ve kurucu çökmesi; 192.168.x ve Radmin adresiyle katılma. Tek oyunculu B1–B8 robot turu geçti.
+- [x] Unity Relay + adsız giriş kodu yazıldı ve oyuna derlendi. **Gerçek Relay sunucusuyla hiç denenmedi** (proje kimliği yok).
+- [ ] Farklı bilgisayar, farklı internet ağı, UPnP, gerçek mikrofon ve yönetici onaylı `Guvenlik-Duvari-Izni.bat` denenmedi.
+
 Unity 6000.7.0f1, URP 17.7, C#. Proje: `.`
 Araçlar (Python): `Tools` (`helpers.py`: derleme, önizleme, test)
 

@@ -20,7 +20,7 @@ namespace Aralik
         public override void Welcome(PlayerInfo info)
         {
             base.Welcome(info);
-            S.SetWater(level);
+            S.TellWater(info, level);
         }
 
         public override void Tick(float delta)

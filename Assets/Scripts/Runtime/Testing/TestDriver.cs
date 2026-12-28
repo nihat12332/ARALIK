@@ -40,6 +40,10 @@ namespace Aralik
             {
                 StartCoroutine(Guard(Floors()));
             }
+            else if (Launch.Has("joinfail"))
+            {
+                StartCoroutine(Guard(Refused()));
+            }
             else if (Launch.Has("host") || Launch.Has("join"))
             {
                 StartCoroutine(Guard(Network()));
@@ -680,7 +684,13 @@ namespace Aralik
                     failed = true;
                     yield break;
                 }
-                Write("hosting on port " + Lobby.Port + " code " + Lobby.Code);
+                Write("hosting on port " + Lobby.Port + " code " + Lobby.LocalCode);
+                if (Launch.Has("wantrelay"))
+                {
+                    yield return WaitFor(() => Lobby.NetCode.Length > 0 || (Lobby.NetStatus != "net.relay.starting" && Lobby.NetStatus != "net.relay.ready"), 60f, "relay");
+                    Write($"RELAY code {Lobby.NetCode} status {Lobby.NetStatus} :: {Loc.Reason(Lobby.NetStatus)}");
+                    File.WriteAllText(Path.Combine(folder, "relay_code.txt"), Lobby.NetCode);
+                }
                 yield return WaitFor(() => Net.ConnectedCount >= expected, 90f, "players");
                 if (failed)
                 {
@@ -754,6 +764,7 @@ namespace Aralik
                     if (tick != last)
                     {
                         last = tick;
+                        Write(string.Format(CultureInfo.InvariantCulture, "WORLD {0} {1} {2}", Net.levelSerial, tick, Rest()));
                         var text = new StringBuilder(string.Format(CultureInfo.InvariantCulture, "SYNC {0} {1} {2} {3:F2} players {4}", Net.levelSerial, tick, hash, clock - changed, Net.ConnectedCount));
                         foreach (KeyValuePair<int, CreatureView> item in Game.I.creatures)
                         {
@@ -770,14 +781,129 @@ namespace Aralik
             }
         }
 
+        /// <summary>Everything besides entity states: loose things, moved furniture, water, places of the players and what they carry.</summary>
+        static string Rest()
+        {
+            LevelRuntime runtime = LevelRuntime.Current;
+            uint things = 17;
+            int count = 0;
+            foreach (Loose item in Net.loose.Values)
+            {
+                things = things * 31 + (uint)item.id * 7 + (uint)item.item * 3 + (uint)item.amount + (item.view != null ? 0u : 991u);
+                count++;
+            }
+            uint furniture = 17;
+            for (int i = 0; i < runtime.level.props.Count; i++)
+            {
+                Vector3 p = runtime.props.PositionOf(i);
+                furniture = furniture * 31 + (uint)Mathf.RoundToInt(p.x * 8f) * 5 + (uint)Mathf.RoundToInt(p.z * 8f) + (uint)Mathf.RoundToInt(Mathf.Repeat(runtime.props.YawOf(i), 360f) / 5f) % 72;
+            }
+            var text = new StringBuilder($"loose:{count}:{things:X8} props:{furniture:X8} water:{(runtime.water != null ? runtime.water.target.ToString("F2", CultureInfo.InvariantCulture) : "-")}");
+            foreach (PlayerInfo info in Net.players.Values)
+            {
+                if (!info.connected)
+                {
+                    continue;
+                }
+                byte[] bag = info.local ? Game.I.player.bag.Pack() : Net.Host ? info.bag : null;
+                uint sum = 17;
+                for (int i = 0; bag != null && i < bag.Length - 1; i++)
+                {
+                    sum = sum * 31 + bag[i];
+                }
+                Vector3 at = info.local ? Player.Feet : info.pose.pos;
+                bool train = info.local ? Player.onTrain : info.Has(PoseFlags.OnTrain);
+                text.Append(string.Format(CultureInfo.InvariantCulture, " p{0}:{1}:{2:F1}:{3:F1}:{4}:{5}", info.id, bag != null ? sum.ToString("X8") : "-", at.x, at.z, train ? 1 : 0, (int)info.status));
+            }
+            return text.ToString();
+        }
+
+        /// <summary>Joins once and writes the reason it does not work, the way the menu would show it.</summary>
+        IEnumerator Refused()
+        {
+            if (!Lobby.Join(Launch.Text("joinfail", ""), Launch.Text("password", ""), out string error))
+            {
+                Write($"REASON at once {error} :: {Loc.Reason(error)}");
+                yield break;
+            }
+            string reason = "";
+            Session mine = Net;
+            mine.Closed += r => reason = r;
+            float end = Time.realtimeSinceStartup + 45f;
+            float began = Time.realtimeSinceStartup;
+            while (reason.Length == 0 && !mine.Ready && Time.realtimeSinceStartup < end)
+            {
+                yield return null;
+            }
+            Write(mine.Ready ? "JOINED" : $"REASON after {Time.realtimeSinceStartup - began:F1} s {reason} :: {Loc.Reason(reason)}");
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        /// <summary>Pulls the cable for a while and expects the game to come back on its own.</summary>
+        IEnumerator Outage(float after, float length)
+        {
+            yield return new WaitForSecondsRealtime(after);
+            byte old = Net.LocalId;
+            Player.bag.Add(Item.Pills, 2);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Vector3 place = Player.Feet;
+            Write($"CUT for {length} s as player {old} at {place}, pills {Player.bag.Count(Item.Pills)}");
+            float began = Time.realtimeSinceStartup;
+            string file = Launch.Text("cutfile", "");      // an outside proxy drops the traffic while this file exists
+            if (file.Length > 0)
+            {
+                File.WriteAllText(file, "cut");
+            }
+            else
+            {
+                LagLink.Cut = true;
+            }
+            yield return new WaitForSecondsRealtime(length);
+            LagLink.Cut = false;
+            if (file.Length > 0)
+            {
+                File.Delete(file);
+            }
+            Write($"cable back, silence {Net?.Silence:F1}, recovering {Lobby.Recovering}, reason {Lobby.RecoveryReason}");
+            yield return WaitFor(() => Net != null && Net.Ready && Net.Started && Game.I.phase == Game.Phase.Playing && !Lobby.Recovering && Net.Silence < 2f, 120f, "coming back alone");
+            if (!failed)
+            {
+                Take(Player, true);
+                Write($"BACK after {Time.realtimeSinceStartup - began:F1} s as player {Net.LocalId}, moved {Creature.Flat(place, Player.Feet):F1} m, pills {Player.bag.Count(Item.Pills)}, tries {Lobby.RecoveryTry}");
+                failed |= Net.LocalId != old || Player.bag.Count(Item.Pills) < 2;
+            }
+            outage = false;
+        }
+
+        bool outage, cutDone;
+
         /// <summary>Guests stay close to the host, open cabinets on the way and come along to the exit.</summary>
         IEnumerator Follow(int serial, System.Random random)
         {
             float began = Time.time;
             float check = 0f;
             bool dropped = !Launch.Has("reconnect");
-            while (Net != null && Net.levelSerial == serial && Game.I.phase == Game.Phase.Playing && Time.time - began < 900f)
+            if (Launch.Has("netcut") && !cutDone)
             {
+                cutDone = true;
+                outage = true;
+                StartCoroutine(Outage(Launch.Float("cutafter", 12f), Launch.Float("netcut", 8f)));
+            }
+            while (outage || (Net != null && Net.levelSerial == serial && Game.I.phase == Game.Phase.Playing && Time.time - began < 900f))
+            {
+                if (outage)
+                {
+                    if (Player != null)
+                    {
+                        Player.botMove = Vector2.zero;
+                    }
+                    yield return null;
+                    if (!outage && Net != null)
+                    {
+                        serial = Net.levelSerial;
+                    }
+                    continue;
+                }
                 PlayerInfo leader = Net.players[0];
                 if (!dropped && Time.time - began > 14f)
                 {

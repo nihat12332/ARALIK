@@ -92,7 +92,18 @@ namespace Aralik
                     S.SetState(entity.id, 0);
                 }
             }
+            info.atExit = false;
             CheckLost();
+            RecountExit();
+        }
+
+        /// <summary>Those already waiting at the way out must not wait for somebody who is gone.</summary>
+        void RecountExit()
+        {
+            if (exitCountdown > 0f)
+            {
+                ExitChanged();
+            }
         }
 
         public void StatusChanged(PlayerInfo info, PlayerStatus before)
@@ -104,6 +115,7 @@ namespace Aralik
                 S.ToastAll(info.status == PlayerStatus.Down ? "toast.down" : "toast.dead", info.name);
             }
             CheckLost();
+            RecountExit();
         }
 
         float lostTimer = -1f;
@@ -111,13 +123,22 @@ namespace Aralik
         void CheckLost()
         {
             bool anyone = false;
+            bool away = false;
             foreach (PlayerInfo info in S.players.Values)
             {
                 bool canRise = info.status == PlayerStatus.Down;
                 anyone |= info.connected && (info.status == PlayerStatus.Alive || canRise);
+                away |= !info.connected && info.mayReturn && info.status == PlayerStatus.Alive;
             }
-            lostTimer = anyone ? -1f : 2.5f;
+            if (!anyone && away && lostTimer < 3f)
+            {
+                S.ToastAll("toast.waiting");
+            }
+            // the last one standing may only have lost his connection
+            lostTimer = anyone ? -1f : away ? 60f : 2.5f;
         }
+
+        public void PlayerBack() => CheckLost();
 
         // ------------------------------------------------------------------ endless mode
 
