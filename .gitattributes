@@ -1,0 +1,12 @@
+# Binary assets: stored as-is, no line-ending conversion or text diff
+*.png -text -diff
+*.jpg -text -diff
+*.jpeg -text -diff
+*.wav -text -diff
+*.ogg -text -diff
+*.fbx -text -diff
+*.ttf -text -diff
+*.otf -text -diff
+*.bytes -text -diff
+*.dll -text -diff
+*.exr -text -diff

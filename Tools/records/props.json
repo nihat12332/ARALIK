@@ -1,0 +1,1248 @@
+{
+ "fener": [
+  "ph",
+  "small_plastic_torch",
+  0.17,
+  2500,
+  512
+ ],
+ "projektor": [
+  "ph",
+  "pastic_torch_6v",
+  0.24,
+  3500,
+  512
+ ],
+ "pil": [
+  "bk",
+  "4fc3e36f",
+  0.06,
+  500,
+  256
+ ],
+ "ilkyardim": [
+  "ph",
+  "medical_box",
+  0.3,
+  2500,
+  512
+ ],
+ "bandaj": [
+  "ph",
+  "medical_tape",
+  0.08,
+  900,
+  256
+ ],
+ "hap": [
+  "bk",
+  "dc9425fd",
+  0.1,
+  1800,
+  512
+ ],
+ "telsiz": [
+  "bk",
+  "d192855d",
+  0.24,
+  3500,
+  1024
+ ],
+ "calar_saat": [
+  "ph",
+  "alarm_clock_01",
+  0.15,
+  3500,
+  512
+ ],
+ "levye": [
+  "ph",
+  "crowbar_01",
+  0.62,
+  1500,
+  512
+ ],
+ "makas": [
+  "ph",
+  "bolt_cutters_01",
+  0.62,
+  2600,
+  512
+ ],
+ "anahtar": [
+  "bk",
+  "0f4a5f6d",
+  0.1,
+  1200,
+  512
+ ],
+ "kaset": [
+  "bk",
+  "2171665f",
+  0.105,
+  900,
+  512
+ ],
+ "kasetcalar": [
+  "ph",
+  "cassette_player",
+  0.32,
+  4000,
+  1024
+ ],
+ "bidon": [
+  "ph",
+  "metal_jerrycan",
+  0.47,
+  2800,
+  512
+ ],
+ "boru_anahtari": [
+  "ph",
+  "pipe_wrench",
+  0.45,
+  2400,
+  512
+ ],
+ "termos": [
+  "ph",
+  "plastic_thermos",
+  0.28,
+  1800,
+  512
+ ],
+ "cakmak": [
+  "ph",
+  "vintage_lighter",
+  0.06,
+  1200,
+  256
+ ],
+ "sprey": [
+  "ph",
+  "spray_paint_bottles",
+  0.22,
+  2600,
+  512
+ ],
+ "klips": [
+  "ph",
+  "clipboard",
+  0.32,
+  1200,
+  512
+ ],
+ "klasor": [
+  "ph",
+  "binder_notebook",
+  0.32,
+  1800,
+  512
+ ],
+ "maske": [
+  "ph",
+  "old_gas_mask",
+  0.28,
+  6000,
+  1024
+ ],
+ "kamera_eski": [
+  "ph",
+  "vintage_video_camera",
+  0.35,
+  4500,
+  512
+ ],
+ "radyo": [
+  "ph",
+  "vintage_radio_transceiver",
+  0.45,
+  5000,
+  1024
+ ],
+ "masa": [
+  "ph",
+  "metal_office_desk",
+  1.6,
+  5000,
+  1024
+ ],
+ "sandalye": [
+  "bk",
+  "8730440a",
+  1.0,
+  6000,
+  1024
+ ],
+ "dosya_dolabi": [
+  "bk",
+  "c37c0980",
+  1.35,
+  2600,
+  1024
+ ],
+ "eski_dolap": [
+  "bk",
+  "577b2d52",
+  1.35,
+  4000,
+  1024
+ ],
+ "su_sebili": [
+  "bk",
+  "ec68551c",
+  null,
+  6000,
+  1024
+ ],
+ "bilgisayar": [
+  "bk",
+  "0d42296d",
+  0.62,
+  6000,
+  1024
+ ],
+ "fotokopi": [
+  "bk",
+  "614af318",
+  1.2,
+  3500,
+  1024
+ ],
+ "duvar_saati": [
+  "ph",
+  "wall_clock",
+  0.32,
+  2500,
+  512
+ ],
+ "telefon": [
+  "bk",
+  "2d645d23",
+  0.26,
+  4500,
+  512
+ ],
+ "koli": [
+  "ph",
+  "cardboard_box_01",
+  0.48,
+  900,
+  512
+ ],
+ "saksi": [
+  "ph",
+  "potted_plant_04",
+  0.75,
+  6500,
+  1024
+ ],
+ "cop_kovasi": [
+  "ph",
+  "metal_trash_can",
+  0.75,
+  3000,
+  512
+ ],
+ "cikis_levhasi": [
+  "bk",
+  "7784068b",
+  0.5,
+  900,
+  512
+ ],
+ "yangin_tupu": [
+  "ph",
+  "korean_fire_extinguisher_01",
+  0.55,
+  3000,
+  512
+ ],
+ "yangin_alarmi": [
+  "ph",
+  "fire_alarm",
+  0.16,
+  1500,
+  256
+ ],
+ "kaygan_zemin": [
+  "ph",
+  "WetFloorSign_01",
+  0.65,
+  900,
+  512
+ ],
+ "otomat": [
+  "bk",
+  "d25a1103",
+  1.85,
+  6000,
+  1024
+ ],
+ "guvenlik_kamerasi": [
+  "ph",
+  "security_camera_01",
+  0.35,
+  2800,
+  512
+ ],
+ "dolap_sira": [
+  "bk",
+  "f5cdd581",
+  1.95,
+  3000,
+  1024
+ ],
+ "dolap_tek": [
+  "bk",
+  "7f2dc08b",
+  1.95,
+  1800,
+  1024
+ ],
+ "kara_tahta": [
+  "ph",
+  "standing_chalkboard_01",
+  1.8,
+  3000,
+  1024
+ ],
+ "projeksiyon_perde": [
+  "ph",
+  "projector_screen",
+  2.0,
+  3000,
+  512
+ ],
+ "seminer_sandalye": [
+  "ph",
+  "SchoolChair_01",
+  0.82,
+  3000,
+  512
+ ],
+ "not_defterleri": [
+  "ph",
+  "office_notepads",
+  0.3,
+  1500,
+  512
+ ],
+ "ortulu_araba": [
+  "ph",
+  "covered_car",
+  4.5,
+  7000,
+  2048
+ ],
+ "sedan": [
+  "bk",
+  "b3f57a0a",
+  4.13,
+  13000,
+  2048
+ ],
+ "minibus": [
+  "bk",
+  "72e4a6ec",
+  4.9,
+  13000,
+  2048
+ ],
+ "bariyer": [
+  "ph",
+  "concrete_road_barrier",
+  2.0,
+  2200,
+  1024
+ ],
+ "koni": [
+  "bk",
+  "96bef692",
+  0.7,
+  900,
+  512
+ ],
+ "varil": [
+  "ph",
+  "barrel_03",
+  0.9,
+  2600,
+  1024
+ ],
+ "varil_mavi": [
+  "ph",
+  "Barrel_01",
+  0.9,
+  2600,
+  1024
+ ],
+ "celik_raf": [
+  "ph",
+  "steel_frame_shelves_01",
+  2.0,
+  4000,
+  1024
+ ],
+ "celik_raf2": [
+  "ph",
+  "steel_frame_shelves_03",
+  2.0,
+  4000,
+  1024
+ ],
+ "ahsap_kasa": [
+  "ph",
+  "wooden_crate_02",
+  0.9,
+  2200,
+  1024
+ ],
+ "askeri_kasa": [
+  "ph",
+  "old_military_crate",
+  1.0,
+  3000,
+  1024
+ ],
+ "palet": [
+  "bk",
+  "0bd13f44",
+  1.2,
+  1200,
+  1024
+ ],
+ "jenerator": [
+  "bk",
+  "550c0821",
+  0.95,
+  9000,
+  1024
+ ],
+ "elektrik_panosu": [
+  "bk",
+  "fa42f7b6",
+  1.0,
+  1600,
+  1024
+ ],
+ "pano_gri": [
+  "bk",
+  "149bda81",
+  0.6,
+  1500,
+  512
+ ],
+ "salter_kutusu": [
+  "ph",
+  "power_box_01",
+  0.95,
+  4000,
+  1024
+ ],
+ "saha_dolabi": [
+  "ph",
+  "utility_box_01",
+  1.3,
+  3500,
+  1024
+ ],
+ "takim_dolabi": [
+  "ph",
+  "metal_tool_chest",
+  1.0,
+  4000,
+  1024
+ ],
+ "el_arabasi": [
+  "ph",
+  "hand_truck",
+  1.25,
+  3000,
+  512
+ ],
+ "lastik": [
+  "ph",
+  "old_tyre",
+  0.62,
+  2400,
+  1024
+ ],
+ "merdiven": [
+  "ph",
+  "ladder_sectioned_01",
+  2.3,
+  3000,
+  512
+ ],
+ "kepenk": [
+  "ph",
+  "rollershutter_door",
+  null,
+  4000,
+  1024
+ ],
+ "floresan": [
+  "ph",
+  "mounted_fluorescent_lights",
+  null,
+  2500,
+  512
+ ],
+ "asma_lamba": [
+  "ph",
+  "hanging_industrial_lamp",
+  null,
+  3000,
+  512
+ ],
+ "projektor_ayakli": [
+  "ph",
+  "flood_lights",
+  1.7,
+  5000,
+  1024
+ ],
+ "cop_torbasi": [
+  "ph",
+  "trashbag",
+  0.7,
+  2200,
+  1024
+ ],
+ "asansor_kapisi": [
+  "bk",
+  "9f9033b9",
+  2.5,
+  9000,
+  2048
+ ],
+ "kompresor": [
+  "ph",
+  "old_military_compressor",
+  1.5,
+  8000,
+  1024
+ ],
+ "borular": [
+  "ph",
+  "modular_industrial_pipes_01",
+  null,
+  9000,
+  1024
+ ],
+ "kanal_kare": [
+  "ph",
+  "modular_airduct_rectangular_01",
+  null,
+  6000,
+  1024
+ ],
+ "gosterge": [
+  "bk",
+  "c7ed8186",
+  0.26,
+  1800,
+  512
+ ],
+ "flans": [
+  "bk",
+  "e9f45876",
+  1.4,
+  6000,
+  1024
+ ],
+ "boru_lambasi": [
+  "ph",
+  "industrial_pipe_lamp",
+  null,
+  3500,
+  512
+ ],
+ "kafes_lamba": [
+  "ph",
+  "caged_hanging_light",
+  null,
+  3500,
+  512
+ ],
+ "kafes_aplik": [
+  "ph",
+  "industrial_caged_sconce",
+  null,
+  3000,
+  512
+ ],
+ "tanklar": [
+  "bk",
+  "89ea795e",
+  2.4,
+  4500,
+  1024
+ ],
+ "pompa": [
+  "bk",
+  "f293b3ba",
+  1.8,
+  12000,
+  2048
+ ],
+ "kazan": [
+  "bk",
+  "2ffc2ae2",
+  2.2,
+  9000,
+  1024
+ ],
+ "izgara": [
+  "bk",
+  "b7c14e44",
+  0.8,
+  1200,
+  512
+ ],
+ "matkap_tezgahi": [
+  "ph",
+  "drill_press_01",
+  1.8,
+  5000,
+  1024
+ ],
+ "tup": [
+  "ph",
+  "propane_tank",
+  0.6,
+  2000,
+  512
+ ],
+ "arac_gerec": [
+  "ph",
+  "tool_cart",
+  0.95,
+  4000,
+  1024
+ ],
+ "mengene": [
+  "ph",
+  "bench_vice_01",
+  0.35,
+  2500,
+  512
+ ],
+ "havuz_merdiveni": [
+  "bk",
+  "586be1ec",
+  1.7,
+  3500,
+  512
+ ],
+ "can_simidi": [
+  "ph",
+  "lifebuoy",
+  0.72,
+  1800,
+  512
+ ],
+ "can_yelegi": [
+  "ph",
+  "life_jacket",
+  0.6,
+  3000,
+  512
+ ],
+ "ordek": [
+  "ph",
+  "rubber_duck_toy",
+  0.16,
+  1800,
+  512
+ ],
+ "plastik_sandalye": [
+  "ph",
+  "plastic_monobloc_chair_01",
+  0.82,
+  2600,
+  512
+ ],
+ "sezlong": [
+  "bk",
+  "3b796a4c",
+  1.95,
+  5000,
+  1024
+ ],
+ "flamingo": [
+  "bk",
+  "ab59b47d",
+  1.3,
+  3500,
+  512
+ ],
+ "bust": [
+  "ph",
+  "marble_bust_01",
+  0.75,
+  6000,
+  1024
+ ],
+ "gotik_yatak": [
+  "ph",
+  "GothicBed_01",
+  2.3,
+  8000,
+  2048
+ ],
+ "eski_yatak": [
+  "ph",
+  "old_bed_frame",
+  2.0,
+  5000,
+  1024
+ ],
+ "komodin": [
+  "ph",
+  "ClassicNightstand_01",
+  0.65,
+  3000,
+  1024
+ ],
+ "abajur": [
+  "bk",
+  "b709a919",
+  0.6,
+  2600,
+  512
+ ],
+ "gardirop": [
+  "ph",
+  "GothicCabinet_01",
+  2.2,
+  7000,
+  2048
+ ],
+ "boyali_dolap": [
+  "ph",
+  "painted_wooden_cabinet",
+  1.9,
+  4500,
+  1024
+ ],
+ "ayna": [
+  "ph",
+  "ornate_mirror_01",
+  1.2,
+  5000,
+  1024
+ ],
+ "cerceve1": [
+  "ph",
+  "fancy_picture_frame_01",
+  1.0,
+  3500,
+  1024
+ ],
+ "cerceve2": [
+  "ph",
+  "hanging_picture_frame_01",
+  0.7,
+  1800,
+  512
+ ],
+ "sarkacli_saat": [
+  "ph",
+  "vintage_grandfather_clock_01",
+  2.2,
+  8000,
+  2048
+ ],
+ "somine_saati": [
+  "ph",
+  "mantel_clock_01",
+  0.45,
+  4000,
+  1024
+ ],
+ "eski_telefon": [
+  "bk",
+  "8243208f",
+  0.26,
+  4500,
+  1024
+ ],
+ "koltuk": [
+  "ph",
+  "ArmChair_01",
+  1.0,
+  5000,
+  1024
+ ],
+ "kanepe": [
+  "ph",
+  "Sofa_01",
+  2.0,
+  6000,
+  1024
+ ],
+ "yuvarlak_masa": [
+  "ph",
+  "round_wooden_table_01",
+  0.95,
+  2500,
+  1024
+ ],
+ "sehpa": [
+  "ph",
+  "CoffeeTable_01",
+  1.2,
+  2500,
+  1024
+ ],
+ "avize": [
+  "ph",
+  "Chandelier_01",
+  1.0,
+  8000,
+  1024
+ ],
+ "avize2": [
+  "ph",
+  "Chandelier_03",
+  0.9,
+  7000,
+  1024
+ ],
+ "kitaplik": [
+  "ph",
+  "wooden_bookshelf_worn",
+  2.1,
+  4500,
+  1024
+ ],
+ "kitaplar": [
+  "ph",
+  "book_encyclopedia_set_01",
+  0.6,
+  2500,
+  1024
+ ],
+ "resepsiyon_zili": [
+  "bk",
+  "568fd8b6",
+  0.1,
+  1800,
+  512
+ ],
+ "bagaj_arabasi": [
+  "bk",
+  "0bf0ab33",
+  1.8,
+  6000,
+  1024
+ ],
+ "bavul": [
+  "ph",
+  "vintage_suitcase",
+  0.62,
+  2600,
+  1024
+ ],
+ "vazo": [
+  "ph",
+  "antique_ceramic_vase_01",
+  0.5,
+  3000,
+  1024
+ ],
+ "kuvet": [
+  "bk",
+  "afd3a7ea",
+  1.7,
+  3500,
+  512
+ ],
+ "klozet": [
+  "bk",
+  "323120aa",
+  0.78,
+  3000,
+  512
+ ],
+ "lavabo": [
+  "bk",
+  "f12eb8ca",
+  0.88,
+  1800,
+  512
+ ],
+ "piyano": [
+  "bk",
+  "981dcc57",
+  1.55,
+  6500,
+  1024
+ ],
+ "samdan": [
+  "ph",
+  "brass_candleholders",
+  0.4,
+  3500,
+  512
+ ],
+ "radyator": [
+  "bk",
+  "8e95efea",
+  0.95,
+  3500,
+  512
+ ],
+ "tekerlekli_sandalye": [
+  "ph",
+  "wheelchair_01",
+  1.05,
+  7000,
+  1024
+ ],
+ "asansor": [
+  "bk",
+  "afacb08d",
+  null,
+  6000,
+  1024
+ ],
+ "kapi_ahsap": [
+  "bk",
+  "68fdd19e",
+  2.12,
+  3500,
+  1024
+ ],
+ "kapi_metal": [
+  "bk",
+  "d9c981e3",
+  2.12,
+  1800,
+  1024
+ ],
+ "konsol": [
+  "ph",
+  "ClassicConsole_01",
+  1.2,
+  4000,
+  1024
+ ],
+ "komodin2": [
+  "ph",
+  "painted_wooden_nightstand",
+  0.65,
+  2500,
+  1024
+ ],
+ "sallanan": [
+  "ph",
+  "Rockingchair_01",
+  1.1,
+  4500,
+  1024
+ ],
+ "market_rafi": [
+  "bk",
+  "95b5aef4",
+  null,
+  5000,
+  1024
+ ],
+ "market_arabasi": [
+  "bk",
+  "e9b0245a",
+  1.05,
+  9000,
+  1024
+ ],
+ "sepet": [
+  "bk",
+  "4e7929c4",
+  0.45,
+  2600,
+  512
+ ],
+ "yazarkasa": [
+  "ph",
+  "CashRegister_01",
+  0.5,
+  4500,
+  1024
+ ],
+ "kasa_bankosu": [
+  "bk",
+  "a004b66f",
+  2.6,
+  9000,
+  1024
+ ],
+ "temizleyici1": [
+  "ph",
+  "all_purpose_cleaner",
+  0.28,
+  1300,
+  512
+ ],
+ "temizleyici2": [
+  "ph",
+  "bleach_bottle",
+  0.28,
+  1300,
+  512
+ ],
+ "konserve_eski": [
+  "ph",
+  "russian_food_cans_01",
+  0.35,
+  2500,
+  512
+ ],
+ "manken": [
+  "bk",
+  "f77ac46d",
+  1.65,
+  6000,
+  1024
+ ],
+ "hoparlor": [
+  "bk",
+  "c2858d46",
+  0.35,
+  1800,
+  512
+ ],
+ "muz": [
+  "ph",
+  "bananas",
+  0.25,
+  1200,
+  512
+ ],
+ "elma": [
+  "ph",
+  "food_apple_01",
+  0.085,
+  500,
+  256
+ ],
+ "plastik_kasa": [
+  "ph",
+  "plastic_crate_01",
+  0.6,
+  2200,
+  512
+ ],
+ "turnike": [
+  "bk",
+  "36ec3219",
+  1.05,
+  2600,
+  1024
+ ],
+ "bilet_kiosku": [
+  "bk",
+  "8aa57a1f",
+  1.9,
+  5000,
+  1024
+ ],
+ "bank_metal": [
+  "bk",
+  "17208e80",
+  1.6,
+  2200,
+  512
+ ],
+ "ankesor": [
+  "ph",
+  "korean_public_payphone_01",
+  null,
+  5000,
+  1024
+ ],
+ "metro_saati": [
+  "bk",
+  "c83e8eb1",
+  0.7,
+  2600,
+  512
+ ],
+ "sokak_lambasi": [
+  "ph",
+  "street_lamp_01",
+  null,
+  4500,
+  1024
+ ],
+ "cuce": [
+  "ph",
+  "garden_gnome",
+  0.4,
+  3500,
+  1024
+ ],
+ "agac": [
+  "ph",
+  "tree_small_02",
+  null,
+  14000,
+  1024
+ ],
+ "cali": [
+  "ph",
+  "shrub_02",
+  null,
+  6000,
+  1024
+ ],
+ "posta_kutusu": [
+  "bk",
+  "5d2dc097",
+  0.4,
+  900,
+  512
+ ],
+ "cit": [
+  "bk",
+  "5d5e0129",
+  null,
+  1500,
+  512
+ ],
+ "piknik_masasi": [
+  "ph",
+  "wooden_picnic_table",
+  1.8,
+  3000,
+  1024
+ ],
+ "ocak": [
+  "ph",
+  "electric_stove",
+  0.95,
+  4000,
+  1024
+ ],
+ "buzdolabi": [
+  "bk",
+  "d5047edc",
+  1.6,
+  2500,
+  1024
+ ],
+ "televizyon": [
+  "ph",
+  "Television_01",
+  0.6,
+  4000,
+  1024
+ ],
+ "modern_kanepe": [
+  "ph",
+  "sofa_02",
+  2.1,
+  5000,
+  1024
+ ],
+ "yemek_masasi": [
+  "ph",
+  "dining_table",
+  1.8,
+  3500,
+  1024
+ ],
+ "yemek_sandalyesi": [
+  "ph",
+  "dining_chair_02",
+  0.95,
+  3500,
+  1024
+ ],
+ "mutfak_dolabi": [
+  "bk",
+  "b47245aa",
+  0.9,
+  2200,
+  512
+ ],
+ "tavan_lambasi": [
+  "ph",
+  "modern_ceiling_lamp_01",
+  null,
+  2000,
+  512
+ ],
+ "yangin_muslugu": [
+  "ph",
+  "fire_hydrant",
+  0.85,
+  3500,
+  1024
+ ],
+ "hortum": [
+  "ph",
+  "garden_hose_wall_mounted_01",
+  null,
+  3500,
+  512
+ ],
+ "bilgisayar_dolabi": [
+  "bk",
+  "bb993e69",
+  2.0,
+  5000,
+  1024
+ ],
+ "makarali_teyp": [
+  "bk",
+  "58164013",
+  0.5,
+  5000,
+  1024
+ ],
+ "sivi_tanki": [
+  "bk",
+  "85f55ce1",
+  2.4,
+  9000,
+  1024
+ ],
+ "sedye": [
+  "bk",
+  "bcd8529e",
+  2.0,
+  6000,
+  1024
+ ],
+ "mikroskop": [
+  "ph",
+  "vintage_microscope",
+  0.35,
+  4000,
+  512
+ ],
+ "kimya": [
+  "ph",
+  "chemistry_set",
+  0.5,
+  5000,
+  512
+ ],
+ "gosterge_paneli": [
+  "ph",
+  "vintage_spacecraft_instrument",
+  0.4,
+  4500,
+  1024
+ ],
+ "lab_masasi": [
+  "bk",
+  "0ab00d3f",
+  1.6,
+  3000,
+  1024
+ ]
+}

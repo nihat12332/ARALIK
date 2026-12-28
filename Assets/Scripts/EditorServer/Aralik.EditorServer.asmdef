@@ -1,0 +1,8 @@
+{
+  "name": "Aralik.EditorServer",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

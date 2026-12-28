@@ -1,0 +1,187 @@
+{
+ "ofis_duvar": [
+  "ac",
+  "Wallpaper001C",
+  "2K"
+ ],
+ "leke": [
+  "ac",
+  "Wallpaper002C",
+  "1K"
+ ],
+ "ofis_hali": [
+  "ac",
+  "Carpet016",
+  "2K"
+ ],
+ "ofis_tavan": [
+  "ac",
+  "OfficeCeiling001",
+  "2K"
+ ],
+ "beton_duvar": [
+  "ph",
+  "concrete_wall_008",
+  "2k"
+ ],
+ "beton_panel": [
+  "ph",
+  "concrete_wall_001",
+  "2k"
+ ],
+ "garaj_zemin": [
+  "ph",
+  "concrete_floor_worn_001",
+  "2k"
+ ],
+ "beton_kirli": [
+  "ph",
+  "dirty_concrete",
+  "2k"
+ ],
+ "beton_koyu": [
+  "ph",
+  "concrete_wall_006",
+  "2k"
+ ],
+ "siva": [
+  "ac",
+  "PaintedPlaster017",
+  "2K"
+ ],
+ "siva_dokuk": [
+  "ac",
+  "PaintedPlaster015",
+  "2K"
+ ],
+ "asfalt": [
+  "ph",
+  "asphalt_02",
+  "2k"
+ ],
+ "pas": [
+  "ph",
+  "rusty_metal_02",
+  "1k"
+ ],
+ "metal_boyali": [
+  "ac",
+  "PaintedMetal006",
+  "1K"
+ ],
+ "metal_eski": [
+  "ac",
+  "Metal025",
+  "1K"
+ ],
+ "baklava_sac": [
+  "ph",
+  "metal_plate",
+  "2k"
+ ],
+ "tugla": [
+  "ac",
+  "Bricks105",
+  "1K"
+ ],
+ "fayans": [
+  "ac",
+  "Tiles133A",
+  "2K"
+ ],
+ "fayans_kirli": [
+  "ac",
+  "Tiles133C",
+  "2K"
+ ],
+ "fayans_buyuk": [
+  "ac",
+  "Tiles107",
+  "1K"
+ ],
+ "otel_duvar": [
+  "ac",
+  "Wallpaper001A",
+  "1K"
+ ],
+ "koyu_ahsap": [
+  "ac",
+  "Wood027",
+  "2K"
+ ],
+ "otel_hali": [
+  "ph",
+  "dirty_carpet",
+  "2k"
+ ],
+ "parke": [
+  "ac",
+  "WoodFloor070",
+  "2K"
+ ],
+ "parke_acik": [
+  "ac",
+  "WoodFloor062",
+  "2K"
+ ],
+ "market_zemin": [
+  "ac",
+  "Tiles040",
+  "2K"
+ ],
+ "metro_fayans": [
+  "ac",
+  "Tiles136A",
+  "2K"
+ ],
+ "mozaik": [
+  "ac",
+  "Terrazzo005",
+  "2K"
+ ],
+ "balast": [
+  "ph",
+  "gray_rocks",
+  "2k"
+ ],
+ "kaldirim": [
+  "ph",
+  "concrete_pavement",
+  "2k"
+ ],
+ "cim": [
+  "ac",
+  "Grass004",
+  "2K"
+ ],
+ "cephe": [
+  "ac",
+  "WoodSiding009",
+  "2K"
+ ],
+ "cati": [
+  "ph",
+  "grey_roof_tiles_02",
+  "1k"
+ ],
+ "ic_duvar": [
+  "ph",
+  "beige_wall_001",
+  "1k"
+ ],
+ "deri": [
+  "ac",
+  "Leather035D",
+  "1K"
+ ],
+ "cuval": [
+  "ph",
+  "hessian_230",
+  "1k"
+ ],
+ "kadife": [
+  "ph",
+  "velour_velvet",
+  "1k"
+ ]
+}

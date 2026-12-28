@@ -1,0 +1,1304 @@
+{
+ "aircon_1471": {
+  "page": "https://bigsoundbank.com/s1471.html",
+  "title": "Air-conditioner",
+  "description": "Small mobile air conditioner.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "aircon_3597": {
+  "page": "https://bigsoundbank.com/s3597.html",
+  "title": "Refrigeration unit",
+  "description": "Sound of the electric motor of a refrigeration unit at the back of a shop. Possibly a refrigerator or an air conditioning unit.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "alarm_1153": {
+  "page": "https://bigsoundbank.com/s1153.html",
+  "title": "Smoke Detector Alarm #3",
+  "description": "Alarm of a house smoke detector.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "alarm_2249": {
+  "page": "https://bigsoundbank.com/s2249.html",
+  "title": "Fire Alarm: Communities #3",
+  "description": "Alarme d'incendie que l'on retrouve généralement dans les collectivités (Lycées, collèges, centres, etc.). Same sound as #0268 and #2250, but longer. Difficult to loop.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "alarm_3411": {
+  "page": "https://bigsoundbank.com/s3411.html",
+  "title": "Evacuation Alarm #1",
+  "description": "Sound of the evacuation siren in a concert hall, triggered by an electrical issue. Each such sequence is normally interspersed with a message in French and English, urging people to leave the building, but I have removed it.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "alarmclock_2814": {
+  "page": "https://bigsoundbank.com/s2814.html",
+  "title": "Mechanical Alarm Clock, Ringtone #11",
+  "description": "Mechanical ringing of a old alarm clock. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "arc_0134": {
+  "page": "https://bigsoundbank.com/s134.html",
+  "title": "Electric shock",
+  "description": "Electrical shock that emits a speaker when plugged into the same circuit as other equipment that turns and turns off. Hears back, very light breath of the speaker itself.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "arc_0950": {
+  "page": "https://bigsoundbank.com/s950.html",
+  "title": "Long Welding #1",
+  "description": "Long welding carried with a welding machine \"Mig Mag\" by Stanley.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "arc_0952": {
+  "page": "https://bigsoundbank.com/s952.html",
+  "title": "Short welds",
+  "description": "Short welds carried with a welding machine \"Mig Mag\" by Stanley.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "beep_1616": {
+  "page": "https://bigsoundbank.com/s1616.html",
+  "title": "Answering Machine Beep",
+  "description": "Telephone beep of an answering machine. This is a sound wave of 825 Hz sinusoidal frequency. This sound is easy to loop. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, ",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "beep_2380": {
+  "page": "https://bigsoundbank.com/s2380.html",
+  "title": "Aerospace communication beep #1",
+  "description": "Beep that is emitted after a space conversation (Nasa, SpaceX, etc.). 2,527 Hz sine wave. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, waveform shape, etc.). If you’r",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bodyfall_2452": {
+  "page": "https://bigsoundbank.com/s2452.html",
+  "title": "Body Fall #1",
+  "description": "A man falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bodyfall_2453": {
+  "page": "https://bigsoundbank.com/s2453.html",
+  "title": "Body Fall #2",
+  "description": "A human falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "breath_1103": {
+  "page": "https://bigsoundbank.com/s1103.html",
+  "title": "Breathless Man",
+  "description": "A man out of breath after a few sports exercises. Can be looped.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "breath_1345": {
+  "page": "https://bigsoundbank.com/s1345.html",
+  "title": "Breathless Woman",
+  "description": "A woman breathless after a short ride.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "breath_2195": {
+  "page": "https://bigsoundbank.com/s2195.html",
+  "title": "Man Breathing",
+  "description": "A man who breathes slowly through his nose. Do not put too much.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bubbles_0150": {
+  "page": "https://bigsoundbank.com/s150.html",
+  "title": "Water bubbles",
+  "description": "Water bubbles made with a straw in a mug. Means the rim of the mug slightly.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bubbles_1074": {
+  "page": "https://bigsoundbank.com/s1074.html",
+  "title": "Bubbles Burst",
+  "description": "31 bubbles bursting. Sound effect made with the mouth.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bulb_2143": {
+  "page": "https://bigsoundbank.com/s2143.html",
+  "title": "Flashing light bulb #1",
+  "description": "Sound of a defective filament bulb flashing.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bulb_2144": {
+  "page": "https://bigsoundbank.com/s2144.html",
+  "title": "Flashing light bulb #2",
+  "description": "Sound of a defective filament bulb flashing.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "bulb_2146": {
+  "page": "https://bigsoundbank.com/s2146.html",
+  "title": "Flashing Light Bulb #4",
+  "description": "Sound of a defective filament bulb flashing.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_0565": {
+  "page": "https://bigsoundbank.com/s565.html",
+  "title": "Cassette Player: Play",
+  "description": "Sound of a cassette player. Play and Stop. Twice. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_0566": {
+  "page": "https://bigsoundbank.com/s566.html",
+  "title": "Cassette Player: Rewind and Stop",
+  "description": "Cassette Player: rewind and Stop. Twice. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_0570": {
+  "page": "https://bigsoundbank.com/s570.html",
+  "title": "Cassette Player: Play and Pause",
+  "description": "Sound of a cassette player. Reading, and 3 manual breaks, and stop. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_0571": {
+  "page": "https://bigsoundbank.com/s571.html",
+  "title": "Cassette Player: Cassette",
+  "description": "Sound of a cassette player. Opening the door, noise cassette, closing the door, opening the door, noise cassette trapdoor. Twice. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_2174": {
+  "page": "https://bigsoundbank.com/s2174.html",
+  "title": "Audio Cassette: Back Music #8",
+  "description": "Rewinding an audio cassette while playing a music recording. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cassette_2690": {
+  "page": "https://bigsoundbank.com/s2690.html",
+  "title": "VCR: Cassette Insertion",
+  "description": "VCR sound: inserting the VHS cassette into the player. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cave_2135": {
+  "page": "https://bigsoundbank.com/s2135.html",
+  "title": "Cave #1",
+  "description": "Sound atmosphere of a cave. Created on computer, with sounds from LaSonotheque: Rain, drops of water and reverberation. Easy to loop.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cave_2136": {
+  "page": "https://bigsoundbank.com/s2136.html",
+  "title": "Cave #2",
+  "description": "Sound atmosphere of a cave. Created on computer, with sounds from LaSonotheque: Rain, drops of water and reverberation. Easy to loop.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "chain_0359": {
+  "page": "https://bigsoundbank.com/s359.html",
+  "title": "Heavy chain",
+  "description": "Sound of a heavy chain that is moving.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "chain_0619": {
+  "page": "https://bigsoundbank.com/s619.html",
+  "title": "Medium chain",
+  "description": "Manipulation of a medium chain.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "clock_0007": {
+  "page": "https://bigsoundbank.com/s7.html",
+  "title": "Clock",
+  "description": "Clock: tick and tack (x9).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "clock_2655": {
+  "page": "https://bigsoundbank.com/s2655.html",
+  "title": "Tic Tac Mechanical Alarm Clock #2",
+  "description": "Tic tac sound of a little mechanical alarm clock . Easy to loop. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "clock_2816": {
+  "page": "https://bigsoundbank.com/s2816.html",
+  "title": "Tic Tac Mechanical Alarm Clock #5",
+  "description": "Tic tac sound of a mechanical alarm clock . Easy to loop. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "compressor_1487": {
+  "page": "https://bigsoundbank.com/s1487.html",
+  "title": "Air compressor",
+  "description": "Loading of a small electric air compressor.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cupboard_0046": {
+  "page": "https://bigsoundbank.com/s46.html",
+  "title": "Cupboard",
+  "description": "Opening and closing of a cupboard door (x2). Learn how to make a squeaking sound effects: https://www.libertivi.com/lelabodubruiteur_46",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "cupboard_0787": {
+  "page": "https://bigsoundbank.com/s787.html",
+  "title": "Closet door",
+  "description": "Closing a wooden door of cupboard.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "curtain_0399": {
+  "page": "https://bigsoundbank.com/s399.html",
+  "title": "Tent or curtain shower",
+  "description": "Noise made by the friction of a shower curtain with your fingers. It is also the noise of a tent when rubbed in the same way.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "deskbell_2531": {
+  "page": "https://bigsoundbank.com/s2531.html",
+  "title": "Counter Bell #3",
+  "description": "An all-metal counter bell ringing, such as one finds in hotels or bars.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "dog_0112": {
+  "page": "https://bigsoundbank.com/s112.html",
+  "title": "Barking Dog Inside",
+  "description": "German shepherd barking in a house. Recording indoors.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "dog_0682": {
+  "page": "https://bigsoundbank.com/s682.html",
+  "title": "Barking of a Spitz",
+  "description": "Growling and barking of a small dog.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "dog_3537": {
+  "page": "https://bigsoundbank.com/s3537.html",
+  "title": "Small Dog Barking Behind Door",
+  "description": "Small dog barking behind an apartment door, recorded from the hallway.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_creak_0306": {
+  "page": "https://bigsoundbank.com/s306.html",
+  "title": "Long creaking door",
+  "description": "Learn how to make a squeaking sound effects: https://www.libertivi.com/lelabodubruiteur_46",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_creak_0616": {
+  "page": "https://bigsoundbank.com/s616.html",
+  "title": "Creaking metallic door",
+  "description": "Much gnashing of metal door.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_creak_3205": {
+  "page": "https://bigsoundbank.com/s3205.html",
+  "title": "Creaking Door #2",
+  "description": "Creaking sound of a door being opened.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_creak_3207": {
+  "page": "https://bigsoundbank.com/s3207.html",
+  "title": "Creaking Door #4",
+  "description": "Creaking of a door being closed.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_creak_3211": {
+  "page": "https://bigsoundbank.com/s3211.html",
+  "title": "Creaking Door #8",
+  "description": "Creaking of a door being closed.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_metal_0303": {
+  "page": "https://bigsoundbank.com/s303.html",
+  "title": "Grinding Metal Gate #1",
+  "description": "Sound of a metal door creaking (type gate). Learn how to make a squeaking sound effects metal: https://www.libertivi.com/lelabodubruiteur_107",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_metal_0304": {
+  "page": "https://bigsoundbank.com/s304.html",
+  "title": "Grinding metal gate #2",
+  "description": "Sound of a metal door creaking (type gate). Learn how to make a squeaking sound effects metal: https://www.libertivi.com/lelabodubruiteur_107",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_open_1702": {
+  "page": "https://bigsoundbank.com/s1702.html",
+  "title": "Apartment Door, Opening #1",
+  "description": "Opening of a Parisian apartment door. Grinding.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_open_1703": {
+  "page": "https://bigsoundbank.com/s1703.html",
+  "title": "Apartment Door, Opening #2",
+  "description": "Opening of a Parisian apartment door. Grinding.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_open_1704": {
+  "page": "https://bigsoundbank.com/s1704.html",
+  "title": "Apartment Door, Closing #1",
+  "description": "Closing of a Parisian apartment door. Grinding.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_slam_0103": {
+  "page": "https://bigsoundbank.com/s103.html",
+  "title": "Door Slamming #1",
+  "description": "Door slamming.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_slam_1339": {
+  "page": "https://bigsoundbank.com/s1339.html",
+  "title": "Door Slamming #3",
+  "description": "Interior door slamming with a draft.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "door_slam_1501": {
+  "page": "https://bigsoundbank.com/s1501.html",
+  "title": "Door Slamming #4",
+  "description": "Interior door slamming with a draft.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drain_0182": {
+  "page": "https://bigsoundbank.com/s182.html",
+  "title": "Filling bathtub #2",
+  "description": "Filling a bathtub. This one is already full.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drain_0439": {
+  "page": "https://bigsoundbank.com/s439.html",
+  "title": "Draining a bathtub",
+  "description": "Sound of a bathtub being drained. The plug is removed, the water flows for 40 seconds, then the plug is put back in. The recording was made about 10 cm from the drain, underneath the bathtub. You can slightly hear that the bathtub is boxed ",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drain_1028": {
+  "page": "https://bigsoundbank.com/s1028.html",
+  "title": "Gurgling sink #3",
+  "description": "Flow of a tap, stop and gurgling.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drawer_0773": {
+  "page": "https://bigsoundbank.com/s773.html",
+  "title": "Metal filing cabinet",
+  "description": "Opening and closing of a metal filing cabinet.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drawer_0792": {
+  "page": "https://bigsoundbank.com/s792.html",
+  "title": "Metal drawer #1",
+  "description": "Metal drawer, openning and closing.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drawer_0793": {
+  "page": "https://bigsoundbank.com/s793.html",
+  "title": "Metal drawer #2",
+  "description": "Metal drawer, openning and closing.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drawer_1499": {
+  "page": "https://bigsoundbank.com/s1499.html",
+  "title": "Wooden drawer, opening",
+  "description": "Openings of a wooden drawer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drawer_1500": {
+  "page": "https://bigsoundbank.com/s1500.html",
+  "title": "Wooden drawer, closing",
+  "description": "Closing of a wooden drawer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drip_1382": {
+  "page": "https://bigsoundbank.com/s1382.html",
+  "title": "Drops, metal pan",
+  "description": "Many drops of water in a metal pan.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drip_1384": {
+  "page": "https://bigsoundbank.com/s1384.html",
+  "title": "Drops of water #1",
+  "description": "Many drops of water.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drip_1385": {
+  "page": "https://bigsoundbank.com/s1385.html",
+  "title": "Drops of water #2",
+  "description": "Many drops of water.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drip_1386": {
+  "page": "https://bigsoundbank.com/s1386.html",
+  "title": "Drops of Water #3",
+  "description": "Many drops of water.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drip_1387": {
+  "page": "https://bigsoundbank.com/s1387.html",
+  "title": "Drops of water #4",
+  "description": "Many drops of water.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3545": {
+  "page": "https://bigsoundbank.com/s3545.html",
+  "title": "Drone #1",
+  "description": "Sound of a small DJI quadrotor drone. Start-up, take-off, then flying away into the distance.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3546": {
+  "page": "https://bigsoundbank.com/s3546.html",
+  "title": "Drone #2",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3547": {
+  "page": "https://bigsoundbank.com/s3547.html",
+  "title": "Drone #3",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3548": {
+  "page": "https://bigsoundbank.com/s3548.html",
+  "title": "Drone #4",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3549": {
+  "page": "https://bigsoundbank.com/s3549.html",
+  "title": "Drone #5",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3550": {
+  "page": "https://bigsoundbank.com/s3550.html",
+  "title": "Drone #6",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3551": {
+  "page": "https://bigsoundbank.com/s3551.html",
+  "title": "Drone #7",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "drone_3552": {
+  "page": "https://bigsoundbank.com/s3552.html",
+  "title": "Drone #8",
+  "description": "Sound of a small DJI quadrotor drone.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "elevator_1711": {
+  "page": "https://bigsoundbank.com/s1711.html",
+  "title": "Elevator, 3 floors",
+  "description": "3 floors in a small elevator in a Parisian building.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "elevator_1712": {
+  "page": "https://bigsoundbank.com/s1712.html",
+  "title": "Elevator, 6 floors",
+  "description": "6 floors in a small elevator in a Parisian building.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "fridge_0034": {
+  "page": "https://bigsoundbank.com/s34.html",
+  "title": "Refrigerator",
+  "description": "Refrigerator running.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "fridge_1157": {
+  "page": "https://bigsoundbank.com/s1157.html",
+  "title": "Fridge",
+  "description": "Noise from the engine of a refrigerator.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "fridge_1158": {
+  "page": "https://bigsoundbank.com/s1158.html",
+  "title": "Fridge door",
+  "description": "5 openings and closing of a refrigerator door. Noise of the engine.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "generator_0761": {
+  "page": "https://bigsoundbank.com/s761.html",
+  "title": "Generator: Attempts to start",
+  "description": "3 attempts to start a generator 1kW.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "generator_0967": {
+  "page": "https://bigsoundbank.com/s967.html",
+  "title": "Big diesel engine",
+  "description": "Start and extinction of a Kia Carnival diesel engine 2,9 liter.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "ghost_2047": {
+  "page": "https://bigsoundbank.com/s2047.html",
+  "title": "Ghost #2",
+  "description": "Cry of a ghost. Hooouuuu!",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "ghost_2051": {
+  "page": "https://bigsoundbank.com/s2051.html",
+  "title": "Ghost #6",
+  "description": "Cry of a ghost. Hooouuuu!",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "ghost_2054": {
+  "page": "https://bigsoundbank.com/s2054.html",
+  "title": "Ghost on the Flute #1",
+  "description": "Cry of a ghost made with a slide (or piston) flute. Hooouuuu!",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "glass_0148": {
+  "page": "https://bigsoundbank.com/s148.html",
+  "title": "Glass Burst",
+  "description": "A glass exploding on the floor. The sound saturates slightly.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "glass_0771": {
+  "page": "https://bigsoundbank.com/s771.html",
+  "title": "Broken glass",
+  "description": "Broken glass. Foley made with this technique cinema sound effects: https://www.libertivi.com/lelabodubruiteur_135",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "growl_0486": {
+  "page": "https://bigsoundbank.com/s486.html",
+  "title": "Grunts",
+  "description": "Low growls of an imaginary animal. Made by mouth, then abused on computer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "heart_0218": {
+  "page": "https://bigsoundbank.com/s218.html",
+  "title": "Heart Beat",
+  "description": "Beating heart (x10). There is a slight background noise",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "heart_1929": {
+  "page": "https://bigsoundbank.com/s1929.html",
+  "title": "Heart Beat #4",
+  "description": "Slow beating heart.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "heart_1930": {
+  "page": "https://bigsoundbank.com/s1930.html",
+  "title": "Heart Beat #5",
+  "description": "Fast beating heart.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "keys_0445": {
+  "page": "https://bigsoundbank.com/s445.html",
+  "title": "Keys in a hand",
+  "description": "Various key sounds in someone’s hand.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "knock_0095": {
+  "page": "https://bigsoundbank.com/s95.html",
+  "title": "Door Knock",
+  "description": "Door Knock entry home (metal Vs metal).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "knock_0320": {
+  "page": "https://bigsoundbank.com/s320.html",
+  "title": "Knock on a Glass Door #2",
+  "description": "5 knocks on the glass door.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "knock_0374": {
+  "page": "https://bigsoundbank.com/s374.html",
+  "title": "Knock on a light door",
+  "description": "“Three, two, one,” then three knocks on a lightweight door using a door knocker.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "laugh_0475": {
+  "page": "https://bigsoundbank.com/s475.html",
+  "title": "Horrible Laugh #1",
+  "description": "Laugh of a man.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "laugh_0490": {
+  "page": "https://bigsoundbank.com/s490.html",
+  "title": "Laughter",
+  "description": "Laughter of a man or an ogre for example. 3 times.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "laugh_2093": {
+  "page": "https://bigsoundbank.com/s2093.html",
+  "title": "Delirious Laughter #3",
+  "description": "A horrible delirious laugh. This sound has no effect, but reverberation would make it terrible.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lighter_0049": {
+  "page": "https://bigsoundbank.com/s49.html",
+  "title": "Lighter",
+  "description": "Lighter (x2).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lighter_2131": {
+  "page": "https://bigsoundbank.com/s2131.html",
+  "title": "Cigarette, Ignition",
+  "description": "A cigarette lit with a lighter.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lock_0037": {
+  "page": "https://bigsoundbank.com/s37.html",
+  "title": "Interior door lock",
+  "description": "Locking a lightweight door with a key.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lock_0191": {
+  "page": "https://bigsoundbank.com/s191.html",
+  "title": "Lock",
+  "description": "Sound of a key unlocking then locking a bolt. The key is large and on a keyring.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lock_0378": {
+  "page": "https://bigsoundbank.com/s378.html",
+  "title": "Lock and big key",
+  "description": "7 Opening and closing a lock with a big key type \"old gate\". The lock on a wooden door.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "lock_1540": {
+  "page": "https://bigsoundbank.com/s1540.html",
+  "title": "Barn lock, locking",
+  "description": "Noise from a barn door lock that is locked.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "market_0578": {
+  "page": "https://bigsoundbank.com/s578.html",
+  "title": "Supermarket",
+  "description": "Supermarket atmosphere. The sound is stereo, but very unbalanced. Cash registers are left.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "market_0579": {
+  "page": "https://bigsoundbank.com/s579.html",
+  "title": "Supermarket cash registers",
+  "description": "Supermarket atmosphere. Faced with cash registers .",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "market_1417": {
+  "page": "https://bigsoundbank.com/s1417.html",
+  "title": "Beep of a Cash Register #1",
+  "description": "Classic supermarket checkout beep, like the barcode scanner sound at a cash register. Very short electronic beep based on an 860 Hz square wave, clean and free of background noise, perfect for illustrating an item being scanned, a POS / pay",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "market_3527": {
+  "page": "https://bigsoundbank.com/s3527.html",
+  "title": "Beep of a Cash Register #2",
+  "description": "Typical supermarket checkout beep, like the barcode scanner at a cash register. A 0.1-second electronic sound effect based on a 1,000 Hz triangle wave, with no background noise. Ideal for adding sound to an item scan, a payment interface, a",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_0092": {
+  "page": "https://bigsoundbank.com/s92.html",
+  "title": "Metro, Paris #2",
+  "description": "Rolling, slow and stop.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_2153": {
+  "page": "https://bigsoundbank.com/s2153.html",
+  "title": "Subway Door Bell #1",
+  "description": "The sound of the alarm of a metropolitan that will soon be closing its doors. These are 3 sawtooth waves, 315, 325 and 960 Hz. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, le",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_3039": {
+  "page": "https://bigsoundbank.com/s3039.html",
+  "title": "Metro: Stopping and starting #1",
+  "description": "An old metropolitan from Paris arrives, stops, then leaves. Recording from the station platform.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_3040": {
+  "page": "https://bigsoundbank.com/s3040.html",
+  "title": "Old metro, interior",
+  "description": "Old Parisian metropolitan wagon. Recording from inside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_3041": {
+  "page": "https://bigsoundbank.com/s3041.html",
+  "title": "Metro: Stopping and starting #2",
+  "description": "An old metropolitan from Paris arrives, stops, then leaves. Recording from the station platform.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_3042": {
+  "page": "https://bigsoundbank.com/s3042.html",
+  "title": "Recent metro, interior",
+  "description": "Recent Parisian metropolitan wagon. Recording from inside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "metro_3043": {
+  "page": "https://bigsoundbank.com/s3043.html",
+  "title": "Metro: Stopping and Leaving",
+  "description": "An old metro from Paris arrives, stops, I get in, then leaves. Check-in from the platform, then from inside a train car.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "musicbox_0465": {
+  "page": "https://bigsoundbank.com/s465.html",
+  "title": "\"White Christmas\" Music Box",
+  "description": "Little music from a Christmas music box. This is the music \"White Christmas\".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "musicbox_1867": {
+  "page": "https://bigsoundbank.com/s1867.html",
+  "title": "Music box, C #1",
+  "description": "The \"do\" of a music box.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "musicbox_1868": {
+  "page": "https://bigsoundbank.com/s1868.html",
+  "title": "Music box, C# #1",
+  "description": "The \"do#\" of a music box.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "musicbox_1869": {
+  "page": "https://bigsoundbank.com/s1869.html",
+  "title": "Music box, D# #1",
+  "description": "The \"ré#\" of a music box.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "musicbox_1870": {
+  "page": "https://bigsoundbank.com/s1870.html",
+  "title": "Music box, F #1",
+  "description": "The \"fa\" of a music box.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "neon_2118": {
+  "page": "https://bigsoundbank.com/s2118.html",
+  "title": "Neon or transformer #1",
+  "description": "Electric buzz from a neon or a transformer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "neon_2119": {
+  "page": "https://bigsoundbank.com/s2119.html",
+  "title": "Neon or transformer #2",
+  "description": "Electric buzz from a neon or a transformer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "neon_2120": {
+  "page": "https://bigsoundbank.com/s2120.html",
+  "title": "Neon or transformer #3",
+  "description": "Electric buzz from a neon or a transformer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "night_0110": {
+  "page": "https://bigsoundbank.com/s110.html",
+  "title": "Campaign at night #1",
+  "description": "Road in the distance, insects, no wind, bat passage from time to time.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "night_0114": {
+  "page": "https://bigsoundbank.com/s114.html",
+  "title": "Campaign at night #2",
+  "description": "Road in the distance, insects, no wind, bat passage from time to time.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "night_0425": {
+  "page": "https://bigsoundbank.com/s425.html",
+  "title": "Nocturnal insect #2",
+  "description": "Song of a field cricket. Same insect as sound 426. Recorded very close, about 10 cm. The high-pitched sound is accompanied by a lower, more “mechanical” noise.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "night_1469": {
+  "page": "https://bigsoundbank.com/s1469.html",
+  "title": "Campaign at night #3",
+  "description": "Nocturnal insects. Wind in a hedge. Harvesters and roads in the distance. At 1 am on July 30, 2019 in France.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "noise_0432": {
+  "page": "https://bigsoundbank.com/s432.html",
+  "title": "Pink Noise",
+  "description": "Pink noise or 1/ƒ noise (sometimes also called flicker noise) is a signal or process with a frequency spectrum such that the power spectral density (energy or power per Hz) is inversely proportional to the frequency: https://en.wikipedia.or",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "noise_1037": {
+  "page": "https://bigsoundbank.com/s1037.html",
+  "title": "White Noise",
+  "description": "In signal processing, white noise is a random signal having equal intensity at different frequencies, giving it a constant power spectral density ( https://en.wikipedia.org/wiki/White_noise ). A sound to use only wav, aiff or flac formats, ",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "owl_0429": {
+  "page": "https://bigsoundbank.com/s429.html",
+  "title": "Tawny Owls",
+  "description": "Two Tawny Owls or Brown Owls (Strix aluco) that answer each other. A male who hoots and a female who screams. To learn more, go to Wiki: https://en.wikipedia.org/wiki/Tawny_owl",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "owl_0936": {
+  "page": "https://bigsoundbank.com/s936.html",
+  "title": "Long-Eared Owl #1",
+  "description": "Song of the Long-eared owl ( Asio otus ). To learn more, go to Wiki: https://en.wikipedia.org/wiki/Long-eared_owl",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "paper_0164": {
+  "page": "https://bigsoundbank.com/s164.html",
+  "title": "Turned Page",
+  "description": "Page of a book being turned.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "paper_0785": {
+  "page": "https://bigsoundbank.com/s785.html",
+  "title": "Paper",
+  "description": "Handling a paper.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "paper_2212": {
+  "page": "https://bigsoundbank.com/s2212.html",
+  "title": "Pages that Turn #5",
+  "description": "Turning page of a small paperback book.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "pool_1210": {
+  "page": "https://bigsoundbank.com/s1210.html",
+  "title": "Indoor pool #1",
+  "description": "Atmosphere in the pool of Chartres. Very few people. The jets of water are lit and are very noisy.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "pool_1211": {
+  "page": "https://bigsoundbank.com/s1211.html",
+  "title": "Indoor pool #2",
+  "description": "Atmosphere in the pool of Chartres. Very few people. The jets of water are lit and are very noisy.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "punch_2459": {
+  "page": "https://bigsoundbank.com/s2459.html",
+  "title": "Punch #4",
+  "description": "Punch. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "punch_2460": {
+  "page": "https://bigsoundbank.com/s2460.html",
+  "title": "Punch #5",
+  "description": "Punch. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "punch_2461": {
+  "page": "https://bigsoundbank.com/s2461.html",
+  "title": "Punch #6",
+  "description": "Punch. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "punch_2462": {
+  "page": "https://bigsoundbank.com/s2462.html",
+  "title": "Punch #7",
+  "description": "Punch. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "punch_2463": {
+  "page": "https://bigsoundbank.com/s2463.html",
+  "title": "Punch #8",
+  "description": "Punch. Thanks to Kellian F. and Yoann B.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_0310": {
+  "page": "https://bigsoundbank.com/s310.html",
+  "title": "Radio Interference #1",
+  "description": "Interference on a radio. Short passages on two radio channels.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_0312": {
+  "page": "https://bigsoundbank.com/s312.html",
+  "title": "Crackling Radio #1",
+  "description": "Crackling by radio. When switching from one radio channel to another.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_0313": {
+  "page": "https://bigsoundbank.com/s313.html",
+  "title": "Crackling Radio #2",
+  "description": "Crackling by radio. When switching from one radio channel to another.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_0589": {
+  "page": "https://bigsoundbank.com/s589.html",
+  "title": "Walkie talkie: Start",
+  "description": "Starting a walkie talkie Midland G7. 6x.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2510": {
+  "page": "https://bigsoundbank.com/s2510.html",
+  "title": "Radio interference #1",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2511": {
+  "page": "https://bigsoundbank.com/s2511.html",
+  "title": "Radio interference #2",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2512": {
+  "page": "https://bigsoundbank.com/s2512.html",
+  "title": "Radio interference #3",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2513": {
+  "page": "https://bigsoundbank.com/s2513.html",
+  "title": "Radio interference #4",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2514": {
+  "page": "https://bigsoundbank.com/s2514.html",
+  "title": "Radio interference #5",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "radio_2515": {
+  "page": "https://bigsoundbank.com/s2515.html",
+  "title": "Radio interference #6",
+  "description": "Interference between two wireless audio systems (HF).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2469": {
+  "page": "https://bigsoundbank.com/s2469.html",
+  "title": "Manual roller shutter, opening int.",
+  "description": "Opening of a crank roller shutter. From the inside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2470": {
+  "page": "https://bigsoundbank.com/s2470.html",
+  "title": "Manual roller shutter, opening out. #1",
+  "description": "Opening of a crank roller shutter. From the outside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2471": {
+  "page": "https://bigsoundbank.com/s2471.html",
+  "title": "Manual roller shutter, opening out. #2",
+  "description": "Opening of a crank roller shutter. From the outside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2472": {
+  "page": "https://bigsoundbank.com/s2472.html",
+  "title": "Manual roller shutter, closing in. #1",
+  "description": "Closing of a crank roller shutter. From the inside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2473": {
+  "page": "https://bigsoundbank.com/s2473.html",
+  "title": "Manual roller shutter, closing in. #2",
+  "description": "Closing of a crank roller shutter. Quickly, with one hand. From the inside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2474": {
+  "page": "https://bigsoundbank.com/s2474.html",
+  "title": "Manual roller shutter, closing out. #1",
+  "description": "Closing of a crank roller shutter. From the outside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "shutter_2475": {
+  "page": "https://bigsoundbank.com/s2475.html",
+  "title": "Manual roller shutter, closing out. #2",
+  "description": "Closing of a crank roller shutter. Quickly, with one hand. From the outside.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "sonar_1920": {
+  "page": "https://bigsoundbank.com/s1920.html",
+  "title": "Sonar #2",
+  "description": "Several beeps of an active sonar. This is a low frequency sonar (long range but low definition). It is a sine wave of 1040 Hz frequency easy to put in loop. In reality, a military submarine usually has passive sonar, more sonar info: https:",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1519": {
+  "page": "https://bigsoundbank.com/s1519.html",
+  "title": "Splash, Big #1",
+  "description": "Big \"splash\" of a big stone thrown in a big water tank.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1520": {
+  "page": "https://bigsoundbank.com/s1520.html",
+  "title": "Splash, big #2",
+  "description": "Big \"splash\" of a big stone thrown in a big water tank.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1521": {
+  "page": "https://bigsoundbank.com/s1521.html",
+  "title": "Splash, Big #3",
+  "description": "Big \"splash\" of a big stone thrown in a big water tank.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1529": {
+  "page": "https://bigsoundbank.com/s1529.html",
+  "title": "Splash, Small #1",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1530": {
+  "page": "https://bigsoundbank.com/s1530.html",
+  "title": "Splash, small #2",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1531": {
+  "page": "https://bigsoundbank.com/s1531.html",
+  "title": "Splash, small #3",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1532": {
+  "page": "https://bigsoundbank.com/s1532.html",
+  "title": "Splash, small #4",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1533": {
+  "page": "https://bigsoundbank.com/s1533.html",
+  "title": "Splash, small #5",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "splash_1534": {
+  "page": "https://bigsoundbank.com/s1534.html",
+  "title": "Splash, small #6",
+  "description": "Small \"splash\" of a small stone thrown into a pond.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "spray_0043": {
+  "page": "https://bigsoundbank.com/s43.html",
+  "title": "Long spray",
+  "description": "Long spray (x4).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "spray_0044": {
+  "page": "https://bigsoundbank.com/s44.html",
+  "title": "Short spray",
+  "description": "Short spray (x3).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "spray_0048": {
+  "page": "https://bigsoundbank.com/s48.html",
+  "title": "Spray",
+  "description": "Spray (x4).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "steam_0227": {
+  "page": "https://bigsoundbank.com/s227.html",
+  "title": "Hiss of steam train #1",
+  "description": "Hiss of steam train. This sound is part of the \" Museum of Lost Sounds \".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "steam_0805": {
+  "page": "https://bigsoundbank.com/s805.html",
+  "title": "Pressure cooker",
+  "description": "Steam from a pressure cooker.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "steam_1486": {
+  "page": "https://bigsoundbank.com/s1486.html",
+  "title": "Air leak",
+  "description": "Air leak as in a tire puncture.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "steam_3011": {
+  "page": "https://bigsoundbank.com/s3011.html",
+  "title": "Hiss of steam train #3",
+  "description": "Whistle of a steam train. Recording in the town of Martel, France.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_concrete_0514": {
+  "page": "https://bigsoundbank.com/s514.html",
+  "title": "Footsteps, Shoe on Concrete",
+  "description": "A man runs in sneakers on a concrete floor.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_concrete_1318": {
+  "page": "https://bigsoundbank.com/s1318.html",
+  "title": "Fast Steps on Concrete",
+  "description": "Many quick steps of shoes on concrete.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_concrete_1319": {
+  "page": "https://bigsoundbank.com/s1319.html",
+  "title": "Fast Steps on Concrete",
+  "description": "Running on concrete.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_grass_0854": {
+  "page": "https://bigsoundbank.com/s854.html",
+  "title": "Steps in the short grass",
+  "description": "Several steps in the short grass.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_grass_1253": {
+  "page": "https://bigsoundbank.com/s1253.html",
+  "title": "Steps in the Grass, Slow",
+  "description": "Many slow steps in the grass. Easy to loop.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_gravel_0510": {
+  "page": "https://bigsoundbank.com/s510.html",
+  "title": "Footsteps on gravels #1",
+  "description": "Several steps on gravel ground.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_gravel_3202": {
+  "page": "https://bigsoundbank.com/s3202.html",
+  "title": "Footsteps on Gravels #3",
+  "description": "A lot of steps on fine gravel.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_stairs_3212": {
+  "page": "https://bigsoundbank.com/s3212.html",
+  "title": "Step, Wooden Staircase #1",
+  "description": "A human climbs an indoor wooden staircase wearing light shoes, or slippers.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_wood_0165": {
+  "page": "https://bigsoundbank.com/s165.html",
+  "title": "Man Footsteps on the Wooden Floor",
+  "description": "Man footsteps on the wooden floor (x13).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_wood_0373": {
+  "page": "https://bigsoundbank.com/s373.html",
+  "title": "feet (slipper on floor)",
+  "description": "13 man feet in slipper on old wooden floors.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "step_wood_1515": {
+  "page": "https://bigsoundbank.com/s1515.html",
+  "title": "Steps on a Wooden Floor #1",
+  "description": "Many steps, in shoes, on a wooden floor. A few rustling clothes.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "switch_0026": {
+  "page": "https://bigsoundbank.com/s26.html",
+  "title": "Electric switch",
+  "description": "Home switch: ON and OFF (x2).",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "switch_0540": {
+  "page": "https://bigsoundbank.com/s540.html",
+  "title": "Old switch",
+  "description": "Handling an old light switch.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "switch_1092": {
+  "page": "https://bigsoundbank.com/s1092.html",
+  "title": "Electric circuit breaker",
+  "description": "4 tripping and reclosing of an EDF or Enedis subscriber electrical connection circuit-breaker.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "switch_3062": {
+  "page": "https://bigsoundbank.com/s3062.html",
+  "title": "Industrial switch #2",
+  "description": "Sound of a very large industrial switch. Like that of a shed or a very large room. Like you hear in the movies. This sound was created on a computer, with a switch noise, iron bar and reverb.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "trainhorn_2847": {
+  "page": "https://bigsoundbank.com/s2847.html",
+  "title": "Train Horn #3",
+  "description": "Very big modern train horn. It is a construction train, stationary (no Doppler-Fizeau effect). Sound recording at about 150 meters.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "transformer_0064": {
+  "page": "https://bigsoundbank.com/s64.html",
+  "title": "Electric transformer #1",
+  "description": "Electric high voltage transformer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "transformer_2437": {
+  "page": "https://bigsoundbank.com/s2437.html",
+  "title": "Electric transformer #4",
+  "description": "Electric high voltage transformer.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "tv_1783": {
+  "page": "https://bigsoundbank.com/s1783.html",
+  "title": "Cathode screen off #1",
+  "description": "Noise you hear when you turn off a CRT screen. Computer generated sound. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, waveform shape, etc.). If you’re looking for som",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "tv_1784": {
+  "page": "https://bigsoundbank.com/s1784.html",
+  "title": "Cathode screen off #2",
+  "description": "Noise you hear when you turn off a CRT screen. Computer generated sound. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, waveform shape, etc.). If you’re looking for som",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "tv_1785": {
+  "page": "https://bigsoundbank.com/s1785.html",
+  "title": "Cathode screen off #3",
+  "description": "Noise you hear when you turn off a CRT screen. Computer generated sound. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, waveform shape, etc.). If you’re looking for som",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "tv_1786": {
+  "page": "https://bigsoundbank.com/s1786.html",
+  "title": "Cathode Screen Off #4",
+  "description": "Noise you hear when you turn off a CRT screen. Computer generated sound. Such a sound can be created using my “ Generator ”: my own custom waveform generator (one or more frequencies, length, waveform shape, etc.). If you’re looking for som",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "typewriter_2841": {
+  "page": "https://bigsoundbank.com/s2841.html",
+  "title": "Typewriter #8",
+  "description": "I write slowly on the typewriter. A \"Hermes Precisa 305\".",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "vent_0032": {
+  "page": "https://bigsoundbank.com/s32.html",
+  "title": "Ventilation #1",
+  "description": "Large ventilation.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "vent_0174": {
+  "page": "https://bigsoundbank.com/s174.html",
+  "title": "Ventilation #2",
+  "description": "Small (a little old) bathroom ventilation.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "vent_1032": {
+  "page": "https://bigsoundbank.com/s1032.html",
+  "title": "Air extractor",
+  "description": "Noise of an air extractor.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "vent_2434": {
+  "page": "https://bigsoundbank.com/s2434.html",
+  "title": "Ventilation #3",
+  "description": "Large ventilation.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "vent_3598": {
+  "page": "https://bigsoundbank.com/s3598.html",
+  "title": "Ventilation #5",
+  "description": "Big ventilation.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "whisper_3255": {
+  "page": "https://bigsoundbank.com/s3255.html",
+  "title": "Whisper #1",
+  "description": "A man, me, whispering. A sound to be put at a very low volume, otherwise a light breath.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "whisper_3256": {
+  "page": "https://bigsoundbank.com/s3256.html",
+  "title": "Whisper #2",
+  "description": "A man, me, whispering. A sound to be put at a very low volume, otherwise a light breath.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "wind_0147": {
+  "page": "https://bigsoundbank.com/s147.html",
+  "title": "Whistling of the Wind #1",
+  "description": "Slight hiss of the wind. Inside a house through a window is not closed. Wind outside. Learn to imitate the sound of the wind https://www.libertivi.com/lelabodubruiteur_122",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "wind_0155": {
+  "page": "https://bigsoundbank.com/s155.html",
+  "title": "Whistling of the Wind #2",
+  "description": "Whistling of the wind in the chimney off. Learn to imitate the sound of the wind: https://www.libertivi.com/lelabodubruiteur_122",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "wind_0595": {
+  "page": "https://bigsoundbank.com/s595.html",
+  "title": "Wind",
+  "description": "Wind noise, made with a technique Foley: https://www.libertivi.com/lelabodubruiteur_122",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "wind_1714": {
+  "page": "https://bigsoundbank.com/s1714.html",
+  "title": "Wind from inside #1",
+  "description": "Storm Ciara is raging outside. I take the sound from inside a house.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2106": {
+  "page": "https://bigsoundbank.com/s2106.html",
+  "title": "Zombie #1",
+  "description": "Horrible zombie growls. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2107": {
+  "page": "https://bigsoundbank.com/s2107.html",
+  "title": "Zombie #2",
+  "description": "Horrible zombie growls. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2108": {
+  "page": "https://bigsoundbank.com/s2108.html",
+  "title": "Zombie #3",
+  "description": "Horrible zombie growls. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2109": {
+  "page": "https://bigsoundbank.com/s2109.html",
+  "title": "Zombie #4",
+  "description": "Horrible zombie growls. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2110": {
+  "page": "https://bigsoundbank.com/s2110.html",
+  "title": "Zombie #5",
+  "description": "Horrible zombie growls. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2111": {
+  "page": "https://bigsoundbank.com/s2111.html",
+  "title": "Zombie #6",
+  "description": "Horrible zombie growl. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ },
+ "zombie_2112": {
+  "page": "https://bigsoundbank.com/s2112.html",
+  "title": "Zombie #7",
+  "description": "Horrible zombie growl. This sound has no effect.",
+  "licence": "CC0 (public domain): Free and royalty-free"
+ }
+}

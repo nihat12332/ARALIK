@@ -1,0 +1,409 @@
+# doc.l1.arrival
+FIELD TEAM 9 - ASSIGNMENT CARD
+Task: trace Field Team 8 and find a way back.
+Last contact: six weeks ago. Eleven years by their watches.
+
+Reminders:
+- Nobody enters the Gap through a door. You fall into it. Do not look for the spot you fell through, it is not there.
+- Walls move. They do not move while you watch.
+- Stay within sight of each other. The mind of the one who is alone goes first.
+- Every floor has a way out. It leads to the next floor, not home. The way home runs through the bottom.
+
+Where a signature should be, there is a stamp: THRESHOLD INSTITUTE, 1987.
+# doc.l1.clocks.hour.forward
+MAINTENANCE NOTICE 14-A
+The lift code will no longer be given by telephone.
+
+There are four wall clocks on this floor. Put them in order by the number below them: 1, 2, 3, 4.
+The HOUR hand of each clock points at a digit. Enter all four in that order.
+
+The clocks have stopped. Do not set them. The last technician who did is still on shift.
+# doc.l1.clocks.hour.back
+MAINTENANCE NOTICE 14-B
+The lift code will no longer be given by telephone.
+
+There are four wall clocks on this floor. Put them in REVERSE order by the number below them: 4, 3, 2, 1.
+The HOUR hand of each clock points at a digit. Enter all four in that order.
+
+The clocks have stopped. Do not set them. The last technician who did is still on shift.
+# doc.l1.clocks.minute.forward
+MAINTENANCE NOTICE 14-C
+The lift code will no longer be given by telephone.
+
+There are four wall clocks on this floor. Put them in order by the number below them: 1, 2, 3, 4.
+Ignore the hour hand and read the MINUTE hand. The large numeral it rests on is your digit. Enter all four in that order.
+
+The clocks have stopped. Do not set them.
+# doc.l1.clocks.minute.back
+MAINTENANCE NOTICE 14-D
+The lift code will no longer be given by telephone.
+
+There are four wall clocks on this floor. Put them in REVERSE order by the number below them: 4, 3, 2, 1.
+Ignore the hour hand and read the MINUTE hand. The large numeral it rests on is your digit. Enter all four in that order.
+
+The clocks have stopped. Do not set them.
+# doc.l1.listener
+OBSERVATION: "THE LISTENER"
+A former clerk. Where the face was there is an ear; the skin is the wallpaper of this floor.
+
+It does not see. Not at all. You can walk past it.
+But it hears a nail under the carpet. It hears a runner from the far end of the corridor, and someone who walks crouched only when it touches them.
+
+When it tilts its head, it is listening. Hold your breath.
+
+An alarm clock keeps it busy for half a minute. We tried.
+# doc.l1.walls
+i scratched a mark here
+i turned the same corner four times, there was a mark all four times but none of the four was mine
+
+one of the walls is NOT A WALL. hand prints along its edge. reach out, your arm goes through.
+team 8 left something behind it
+# doc.l1.memo
+INTERNAL MEMO - 9 NOVEMBER 1987
+From: Building Services
+To: all floors
+
+Please stop asking about the new corridor on the fourth floor. It is correct that it does not appear in the plans. The carpet has been laid very well.
+
+Keep away from the broken lamps above the wet carpet. The switch in the electrical room cuts that line as well.
+
+The fire stairs have been boarded up. If anybody knows who did it, please tell Building Services.
+# doc.l1.team8
+Team 8 / Nihan's notebook - 1
+There are four of us: me, Selim, Deniz, Aras.
+Aras draws the map. The map is wrong every morning.
+They call these devices "anchors". The Institute left eight of them behind in '87. Selim tuned one, and for a moment everything went quiet. Even the lamps.
+We do not know what happens when all eight are tuned. But for the first time it felt as if something in here had a reason.
+We are going down.
+# doc.l1.tape
+TAPE 1 - PROF. HALIT ESIK
+Tape one. Fourteenth of November, nineteen eighty-seven.
+Think of a place. A place a thousand people remember, with nobody in it right now.
+An office after closing time. A swimming pool after dark.
+We weighed those places. They should have been empty. They were not.
+Behind every remembered place there is a gap. Today we will hold it open.
+For ten seconds only.
+# doc.l2.power
+USING THE GENERATOR
+Add fuel until the tank is full, then start the engine.
+
+The panel carries 9 kilowatts at most:
+  Lighting A ........... 3 kW
+  Lighting B ........... 3 kW
+  Shutter motor ........ 4 kW
+  Freight lift ......... 5 kW
+  Ventilation .......... 4 kW
+Anything above that blows the main fuse, and the whole garage hears it.
+
+Note: once the shutter is up it jams there. Switch its motor off and give the power to the lift.
+# doc.l2.dimmed
+OBSERVATION: "THE DIMMED"
+They say it was an electrician. A garage lamp hangs where the head was.
+
+It eats light. Lamps go out as it passes. It is fast in the dark; in the light it seems to have forgotten how to walk.
+
+A strong torch held on it for three seconds drives it away. The same torch tells it where you are from a long way off.
+
+Is it worth spending power on the lighting? We did not. There are three of us left.
+# doc.l2.gas
+WARNING
+Do not stay longer than five minutes in sections with exhaust build-up.
+With the ventilation running a section clears within a minute.
+Without it, use the mask in storage. Its filter does not last forever.
+
+If you feel dizzy and the garage starts to look familiar, leave. It is not your garage.
+# doc.l2.shift
+SHIFT LOG
+02.10 Car four without plates has moved again.
+02.40 The wipers are running inside the covered one.
+03.05 I did not lift the cover.
+03.06 I did not lift the cover.
+03.07 It was not me who lifted the cover.
+# doc.l2.team8
+Team 8 / Nihan's notebook - 2
+We lost Deniz here.
+The lamps went out one by one, then her torch. She did not scream. She said "one minute", that was all.
+We waited one minute. Then an hour.
+The manhole next to the freight lift goes down as well. Its chain has to be cut; Aras left the cutters in storage.
+# doc.l2.tape
+TAPE 2 - PROF. HALIT ESIK
+Tape two. I said ten seconds. The door stayed open for eleven.
+In that one second a technician looked inside and saw the garage of his own house.
+There was a car in it. His car. But his car was standing in our car park at the time.
+So the gap gives birth to whatever the observer remembers.
+So it grows.
+# doc.l3.pressure
+BOILER ROOM - PRESSURE SETTINGS
+The safety lock of the door only opens when all three lines are set exactly.
+A closed valve is at zero, every quarter turn adds one, after three it starts again.
+
+  RED LINE ....... {v0} quarters
+  BLUE LINE ...... {v1} quarters
+  YELLOW LINE .... {v2} quarters
+
+Opening a line opens its leaks as well. The steam comes in breaths: wait for the pause, then go.
+# doc.l3.soot
+OBSERVATION: "SOOT"
+The stoker of the last shift. There is a pressure gauge on its face, and when the needle turns to you it is too late.
+
+It lives in the ventilation. The grate rattles before it comes down. When you hear that, get out from underneath.
+
+It does not forget prey: it opens the lockers one by one. If it has lost you, move on. Do not stay in the locker.
+# doc.l3.steam
+WORK SAFETY BOARD
+Steam cannot be seen. It can be heard.
+Days since the last accident: 0
+Days since the last accident: 0
+Days since the last accident: 0
+# doc.l3.crew
+Selim's note
+There are two release valves, spring loaded. They shut the moment you let go. Two people have to hold them at the same time.
+I am writing this because we are not two people any more: put the pipe wrench through the wheel, brace it against the body, it holds.
+The wrench is in the tool cabinet. For whoever is left alone.
+# doc.l3.team8
+Team 8 / Nihan's notebook - 3
+Selim heard his mother's voice inside one of the pipes. His mother is alive. In Ankara.
+I told him so. "Then who is this?" he said.
+We found the anchor behind the boiler. While we tuned it the machines stopped breathing for a moment. Selim cried in that silence.
+In the morning he was gone. The pipe wrench was still there.
+# doc.l3.tape
+TAPE 3 - OPERATOR'S LOG
+Tape three. The professor does not want to talk, so I am recording.
+The core is running hot. We have tripled the cooling line.
+The pipes no longer fit into the building. We measured yesterday: forty kilometres of pipe. The building is four hundred metres around.
+Nobody laid any pipes.
+# doc.l4.pumps
+PUMP ROOM
+There are three settings: Low, Middle, High. All pools fill together and drain together.
+
+Four digits are set into the tiles. The Roman numeral beside each one gives its place.
+- Two are deep down. Walk to them when the water is low.
+- One is at the edge.
+- One is close to the ceiling. Swim to it when the water is high.
+
+Together they are the code of the drainage gate. The gate only opens while the water is low.
+# doc.l4.still
+OBSERVATION: "STILL"
+A woman standing below the water. Her hair is the only part that reaches the surface.
+
+She does not move while you look at her. She comes when you stop. Look long enough and she grows bored and sinks.
+
+Splashing calls her. Get out of the water; she cannot stay on dry ground for long.
+# doc.l4.symbols
+CHILDREN'S POOL - WRITING ON THE WALL
+one two three four
+there is a door under the water
+hold your breath and count
+twelve
+open your eyes
+it is bigger here
+# doc.l4.lifeguard
+LIFEGUARD'S CHART
+08.00 No swimmers.
+12.00 No swimmers.
+16.00 No swimmers.
+20.00 Towels: 40 handed out, 41 returned.
+20.10 The forty-first towel is wet and warm.
+# doc.l4.team8
+Team 8 / Nihan's notebook - 4
+Only Aras and I are left.
+There is a passage at the bottom of the deep pool, twelve seconds of breath. That is how we found the anchor.
+Aras opened his eyes under the water. When we came up he asked me whether there were two of us.
+Two, I said. He looked over my shoulder and nodded.
+# doc.l4.tape
+TAPE 4 - PROF. HALIT ESIK
+Tape four. We cannot close the door.
+We built eight anchors to pull it back after ten seconds. The anchors are holding it in place.
+They are wired backwards. I do not know who did it. The signature is mine.
+There are forty-one people inside. They have warmed the water of the pool. They are waving at us.
+# doc.l5.ledger
+GUEST BOOK
+Guests who have not checked out:
+
+  1st to arrive: Mr A. Kemter ........ room {room0}
+  2nd to arrive: Mrs L. Suskun ....... room {room1}
+  3rd to arrive: Dr H. Esik .......... room {room2}
+
+Ring the bells in their rooms in the order of arrival and their bills are settled. The lift will come down to the lobby.
+Do not ring in the wrong order. It disturbs the other guest.
+
+The keys hang on the board behind the reception.
+# doc.l5.bells
+HOUSEKEEPING
+Ring once and wait. You will know that the guest has left by the sound of the lock.
+Some doors in the corridor open onto other floors. Closing and opening them again changes nothing; walking back does.
+One of the bookcases can be pushed. Do not sweep behind it.
+# doc.l5.guest
+OBSERVATION: "THE GUEST"
+A gentleman in a suit. His own portrait hangs where his head was; the face has been wiped away.
+
+He is polite. If you do not look at him he comes closer, touches your shoulder and leaves.
+If you look for too long he notices that you have noticed there is no face. Then run.
+
+Look briefly, turn your head, keep walking.
+# doc.l5.doors
+i went in through 318 and came out of 304
+i went in through 304 and came out of 304 again but it was two hours later
+the portraits turn their heads one after the other
+ask the one who knows the way says the waiter
+there is no waiter
+# doc.l5.team8
+Team 8 / Nihan's notebook - 5
+All four of our names are in the book. Deniz arrived in 1974. She was not born yet.
+Aras asked for his own room. He closed the door. I heard two people talking inside, and both of them were Aras.
+I tuned the anchor behind the bookcase on my own.
+I am alone now. Writing that down makes it a little less true.
+# doc.l5.tape
+TAPE 5 - PROF. HALIT ESIK
+Tape five. I am staying in a hotel. I do not know which one.
+Last night I left the Institute, walked home, opened my door, and there was the lobby.
+My name was in the guest book. In my handwriting.
+They tell me my wife is in the next room. She died ten years ago. I can hear her through the wall.
+I have not knocked. Not yet.
+# doc.l6.list
+SHOPPING LIST
+The till does not open until you bring everything.
+  - {p0}
+  - {p1}
+  - {p2}
+  - {p3}
+Milk is kept in cold storage. The manager has the card for the door.
+The till returns whatever is not on the list. Please do not insist.
+# doc.l6.chime
+STAFF TRAINING - LESSON 3
+A genuine announcement begins with THREE notes.
+An announcement that begins with two notes is not ours. Do not go where it tells you, do not look for the person it mentions.
+Do not go even if it knows the name of your child.
+# doc.l6.announcer
+OBSERVATION: "THE ANNOUNCER"
+The body of a shop dummy, a loudspeaker for a head. The badge says ASSISTANT.
+
+It calls with the voice of your friend. What it says has been said before, a few minutes ago for example. Think about that.
+
+If you want to be sure, ask on the radio. It cannot imitate the radio.
+# doc.l6.cold
+COLD STORAGE
+One minute at most. Do not touch anything without gloves.
+Do not close the door if somebody is inside.
+Do not close it if nobody is inside either.
+# doc.l6.team8
+Team 8 / Nihan's notebook - 6
+I asked the girl at the till for the way. "Which year are you in?" she said. I told her. She wrote it on the receipt.
+I heard Selim's voice from the canned food. "Come, we found Ankara", it said.
+Selim never said Ankara. He called his mother's house "home".
+I did not go. The voice started to cry. I still did not go.
+# doc.l6.tape
+TAPE 6 - ANNOUNCER'S BOOTH
+Tape six. This is the announcer's booth. The booth has no door.
+Somebody hands me the sheets and I read them. I see the hand, only the hand.
+There are names on today's sheet. Four names. Nihan, Selim, Deniz, Aras.
+They are not here yet, it says. But they will come. I should start practising their voices.
+# doc.l7.rails
+OPENING THE LINE
+1. Put one fuse into each of the three substations: platform 1, platform 2 and the maintenance bay in the middle of the tunnel.
+2. Once the line is live the switch lever is released. Set it towards the Institute.
+3. The train enters the station. Its doors stay open for fifty seconds.
+
+The side rail is live. Do not step onto the tracks after the power is on.
+Two lights coming out of the tunnel are a train. If they are at the height of your eyes, they are not.
+# doc.l7.passenger
+OBSERVATION: "THE PASSENGER"
+Waits at the end of the platform. A coat, a hat, headlights for eyes.
+
+It steps back when you walk towards it. It comes closer when you turn around.
+It does not like crowds. It follows whoever leaves the group.
+
+Look at it now and then. It is enough that it knows you know.
+# doc.l7.timetable
+TIMETABLE
+Old Harbour - Institute
+05.40   departed
+05.55   departed
+06.10   departed, did not arrive
+06.10   departed, did not arrive
+06.10   departed, did not arrive
+# doc.l7.driver
+The driver
+There is one more station in the middle of the tunnel now. I do not stop there.
+I am the one waiting on the platform. A little older every time.
+Today he raised his hand.
+# doc.l7.team8
+Team 8 / Nihan's notebook - 7
+This line goes to the Institute. It still does.
+I found a newspaper on the train: 15 November 1987. No explosion. No fire. "Lot found vacant", it says.
+A building with forty-one people in it became an empty lot overnight, and the paper put it on page four.
+The anchor is behind the substation. That makes seven.
+# doc.l7.tape
+TAPE 7 - PROF. HALIT ESIK
+Tape seven. I have found out how to close it.
+The anchors work in reverse. Tune all eight and the gap lets go of what is inside. All of it.
+But somebody has to stop the core, and the core only stops from within.
+You have to choose a side while the door is closing.
+For forty years I have seen myself at the end of the tunnel. I think I have chosen.
+# doc.l8.welcome
+WELCOME TO TRANQUIL STREET
+- Do not run in the evening.
+- Do not shine lights into your neighbours' windows.
+- Smile.
+- Your house is the one with the light on.
+
+The last line has been crossed out by hand. Below it: IT IS NOT
+# doc.l8.neighbours
+OBSERVATION: "THE NEIGHBOURS"
+A couple with porcelain faces. They say hello. Stay calm and they walk on.
+
+Running, crouching behind hedges and torches in the face hurt their feelings. When they are hurt they tell the whole street.
+
+If you hide, they knock first. You have three seconds.
+# doc.l8.wrong
+MUNICIPAL REPORT
+All houses in this street were built from a single plan. The same couch, the same table, the same picture.
+In three houses the plan has broken: something is missing, reversed or too many.
+
+The stabilisers stand in those three houses. Once all of them run, the door at the end of the street opens onto the right place.
+
+The door with the light on does not belong to our municipality.
+# doc.l8.home
+mum i found it
+the house is still here, the door is open, it smells of dinner
+i thought i would write to you before i go in
+
+the carpet is wrong. our carpet was not like this mum
+
+i am going in anyway
+# doc.l8.team8
+Team 8 / Nihan's notebook - 8
+The last anchor is in this street. I tuned it. Eight.
+Something happened: I heard three voices, far away. Deniz said "one minute". Selim laughed. Aras said the map was right.
+They are holding the door from the inside.
+Somebody has to take the professor's tapes to his room and stop the core. I am staying at the door, with them.
+If you are reading this, you are not too late.
+# doc.l8.tape
+TAPE 8 - TEAM 8
+Tape eight. This is my voice, Nihan. You have heard the other seven.
+The door at the end of the street lets you out. I promise it does.
+But it stays open behind you.
+If all eight anchors are tuned, that door opens onto the Institute once, only once.
+You do not have to come. I just wanted you to know.
+# doc.l9.project
+PROJECT ARALIK - SHUTDOWN PROCEDURE
+1. Place the eight tapes in the reader. The core recognises the voices that opened it.
+2. Start the three balance consoles together. If you are alone, be quick: a console waits for half a minute.
+3. Walk through the door in front of the core. Do not look back.
+
+The signature below the procedure cannot be read. The ink is still wet.
+# doc.l9.founder
+PROF. HALIT ESIK - NOTE ON THE DESK
+Remembering opens a place.
+Forgetting does not close it.
+It only leaves the ones inside in the dark.
+# doc.l9.tapes
+THE READER
+The tapes go in one after the other. If one is missing the core does not listen.
+The eighth slot was left empty in 1987. Beside it, in pencil: "Nihan".
+# doc.l9.last
+Hey you,
+This is Deniz. I said one minute, remember? I think that minute is over.
+We are here, all four of us. We are holding the door but our arms are tired.
+We will let go once you are through.
+Thank you for coming.

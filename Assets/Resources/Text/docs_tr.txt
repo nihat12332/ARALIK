@@ -1,0 +1,409 @@
+# doc.l1.arrival
+SAHA EKİBİ 9 - GÖREV KARTI
+Görev: Saha Ekibi 8'in izini sürmek ve dönüş yolu bulmak.
+Son temas: altı hafta önce. Onların saatine göre on bir yıl.
+
+Hatırlatmalar:
+- Aralık'a kapıdan girilmez, düşülür. Düştüğünüz yeri aramayın, orada değildir.
+- Duvarların yeri değişir. Siz bakarken değişmez.
+- Birbirinizi görebileceğiniz mesafede kalın. Yalnız kalanın aklı önce gider.
+- Çıkışlar her katta vardır. Kat sizi bir sonrakine bırakır, eve değil. Eve giden yol en aşağıdan geçer.
+
+İmza yerinde bir damga var: EŞİK ENSTİTÜSÜ, 1987.
+# doc.l1.clocks.hour.forward
+BAKIM TALİMATI 14-A
+Asansör kodu artık telefonla verilmeyecektir.
+
+Bu katta dört duvar saati vardır. Altlarındaki numaraya göre sıralayın: 1, 2, 3, 4.
+Her saatin AKREBİ bir rakam gösterir. Dördünü bu sırayla tuşlayın.
+
+Saatler durmuştur, düzeltmeyin. Düzelten son teknisyenin mesaisi hâlâ bitmedi.
+# doc.l1.clocks.hour.back
+BAKIM TALİMATI 14-B
+Asansör kodu artık telefonla verilmeyecektir.
+
+Bu katta dört duvar saati vardır. Altlarındaki numaraya göre TERSTEN sıralayın: 4, 3, 2, 1.
+Her saatin AKREBİ bir rakam gösterir. Dördünü bu sırayla tuşlayın.
+
+Saatler durmuştur, düzeltmeyin. Düzelten son teknisyenin mesaisi hâlâ bitmedi.
+# doc.l1.clocks.minute.forward
+BAKIM TALİMATI 14-C
+Asansör kodu artık telefonla verilmeyecektir.
+
+Bu katta dört duvar saati vardır. Altlarındaki numaraya göre sıralayın: 1, 2, 3, 4.
+Akrebe değil YELKOVANA bakın. Yelkovanın üzerinde durduğu büyük rakam aradığınız rakamdır. Dördünü bu sırayla tuşlayın.
+
+Saatler durmuştur, düzeltmeyin.
+# doc.l1.clocks.minute.back
+BAKIM TALİMATI 14-D
+Asansör kodu artık telefonla verilmeyecektir.
+
+Bu katta dört duvar saati vardır. Altlarındaki numaraya göre TERSTEN sıralayın: 4, 3, 2, 1.
+Akrebe değil YELKOVANA bakın. Yelkovanın üzerinde durduğu büyük rakam aradığınız rakamdır. Dördünü bu sırayla tuşlayın.
+
+Saatler durmuştur, düzeltmeyin.
+# doc.l1.listener
+GÖZLEM: "DİNLEYEN"
+Eski bir memur. Yüzünün yerinde bir kulak var; derisi bu katın duvar kâğıdından.
+
+Görmez. Hiç görmez. Önünden geçebilirsiniz.
+Ama halının altındaki bir çiviyi bile duyar. Koşan birini bütün koridordan, eğilerek yürüyeni ancak dokununca fark eder.
+
+Başını yana yatırdığında dinliyordur. O zaman nefesinizi tutun.
+
+Bir çalar saat onu yarım dakika oyalar. Denedik.
+# doc.l1.walls
+buraya çizik attım
+aynı köşeyi dört kez döndüm, dördünde de çizik vardı ama dördü de benim çizdiğim değildi
+
+duvarlardan biri DUVAR DEĞİL. el izleri var kenarında. elini uzat, geçiyor.
+arkasında Ekip 8'in bıraktığı bir şey var
+# doc.l1.memo
+İÇ YAZIŞMA - 9 KASIM 1987
+Kimden: Bina İşleri
+Kime: Bütün katlar
+
+Dördüncü kattaki yeni koridorla ilgili soru sormayınız. Mimari projede bulunmadığı doğrudur. Halısı çok iyi döşenmiştir.
+
+Islanan halının üzerindeki kopuk armatürlere yaklaşmayınız. Elektrik odasındaki şalter o hattı da keser.
+
+Yangın merdiveni tahtayla kapatılmıştır. Kimin kapattığını bilen varsa lütfen Bina İşleri'ne bildirsin.
+# doc.l1.team8
+Ekip 8 / Nihan'ın defteri - 1
+Dört kişiyiz: ben, Selim, Deniz, Aras.
+Aras harita çıkarıyor, harita her sabah yanlış.
+Bu cihazlara "çapa" diyorlar. Enstitü 87'de sekiz tane bırakmış. Selim birini ayarladı, bir an her şey sustu. Lambalar bile.
+Sekizini de ayarlarsak ne olur bilmiyoruz. Ama burada ilk defa bir şeyin bir sebebi varmış gibi hissettim.
+Aşağı iniyoruz.
+# doc.l1.tape
+SES BANDI 1 - PROF. HALİT EŞİK
+Bant bir. On dört Kasım bin dokuz yüz seksen yedi.
+Bir yeri düşünün. Bin kişinin hatırladığı ama şu anda kimsenin içinde olmadığı bir yeri.
+Bir ofis, mesai bittikten sonra. Bir havuz, kapandıktan sonra.
+Biz o yerlerin ağırlığını ölçtük. Boş olmaları gerekirdi. Değillerdi.
+Hatırlanan her yerin arkasında bir aralık var. Bugün onu açık tutacağız.
+Yalnızca on saniye.
+# doc.l2.power
+JENERATÖR KULLANIMI
+Depo dolana kadar yakıt ekleyin, sonra marşa basın.
+
+Pano en çok 9 kilovat taşır:
+  Aydınlatma A ......... 3 kW
+  Aydınlatma B ......... 3 kW
+  Kepenk motoru ........ 4 kW
+  Yük asansörü ......... 5 kW
+  Havalandırma ......... 4 kW
+Fazlası ana sigortayı attırır, gürültüsü de bütün otoparkta duyulur.
+
+Not: Kepenk bir kez kalktı mı takılı kalıyor. Kalkınca motorunu kapatın, gücü asansöre verin.
+# doc.l2.dimmed
+GÖZLEM: "SÖNÜK"
+Eskiden bir elektrikçiymiş. Kafasının yerinde bir otopark lambası asılı.
+
+Işığı yer. Yanından geçtiği armatürler söner. Karanlıkta hızlıdır, aydınlıkta yürümeyi unutmuş gibi olur.
+
+Güçlü bir fener üç saniye üzerinde kalırsa kaçar. Ama aynı fener ona uzaktan yerinizi de gösterir.
+
+Aydınlatmayı açık tutmak için güç ayırmaya değer mi? Biz ayırmadık. Üç kişi kaldık.
+# doc.l2.gas
+UYARI
+Eksoz birikmesi olan bölümlerde beş dakikadan fazla kalmayınız.
+Havalandırma çalışıyorsa bölüm bir dakikada temizlenir.
+Çalışmıyorsa depodaki maskeyi kullanınız. Filtresi sonsuz değildir.
+
+Başınız dönüyorsa ve otopark size tanıdık geliyorsa, çıkınız. Orası sizin otoparkınız değil.
+# doc.l2.shift
+VARDİYA DEFTERİ
+02.10 Dört numaralı plakasız araç yine yer değiştirmiş.
+02.40 Üstü örtülü olanın içinde silecek çalışıyor.
+03.05 Örtüyü kaldırmadım.
+03.06 Örtüyü kaldırmadım.
+03.07 Örtüyü ben kaldırmadım.
+# doc.l2.team8
+Ekip 8 / Nihan'ın defteri - 2
+Deniz'i burada kaybettik.
+Lambalar tek tek söndü, sonra onun feneri de söndü. Bağırmadı. "Bir dakika" dedi, o kadar.
+Bir dakika bekledik. Sonra bir saat.
+Yük asansörünün yanındaki rögar kapağı da aşağı iniyor. Zincirini kesmek gerek; Aras makası depoda bıraktı.
+# doc.l2.tape
+SES BANDI 2 - PROF. HALİT EŞİK
+Bant iki. On saniye dedim. Kapı on bir saniye açık kaldı.
+O bir saniyede bir teknisyen içeri baktı ve kendi evinin garajını gördü.
+Garajda bir araba vardı. Onun arabası. Ama araba o sırada bizim otoparkımızdaydı.
+Demek ki aralık bakanın hatırladığını doğuruyor.
+Demek ki büyüyor.
+# doc.l3.pressure
+KAZAN DAİRESİ - BASINÇ AYARI
+Üç hattın da vanası tam konumda olmadan kapı emniyeti açılmaz.
+Vanalar kapalıyken sıfırdadır, her çeyrek turda bir artar, üçten sonra başa döner.
+
+  KIRMIZI HAT .... {v0} çeyrek
+  MAVİ HAT ....... {v1} çeyrek
+  SARI HAT ....... {v2} çeyrek
+
+Bir hattı açtığınızda o hattın kaçakları da açılır. Buhar soluklanarak gelir: arasını bekleyin, geçin.
+# doc.l3.soot
+GÖZLEM: "KURUM"
+Son vardiyanın ateşçisi. Yüzünde bir basınç göstergesi var, ibresi size döndüğünde geç kalmışsınızdır.
+
+Havalandırmanın içinde yaşar. İnmeden önce ızgara titrer. O sesi duyunca altından çekilin.
+
+Kaybettiği avı unutmaz: dolapları tek tek açar. Yakalanmadan önce görülmediyseniz başka bir yer seçin, dolapta kalmayın.
+# doc.l3.steam
+İŞ GÜVENLİĞİ PANOSU
+Buhar görünmez, duyulur.
+Son kazadan bu yana geçen gün sayısı: 0
+Son kazadan bu yana geçen gün sayısı: 0
+Son kazadan bu yana geçen gün sayısı: 0
+# doc.l3.crew
+Selim'in notu
+İki tahliye vanası var, yaylı. Bıraktığın anda kapanıyor. İki kişi aynı anda tutmalı.
+Biz artık iki kişi değiliz diye bunu yazıyorum: boru anahtarını volana geçir, gövdeye daya, tutuyor.
+Anahtarı alet dolabına koydum. Yalnız kalan alsın.
+# doc.l3.team8
+Ekip 8 / Nihan'ın defteri - 3
+Selim borulardan birinin içinden annesinin sesini duydu. Annesi yaşıyor. Ankara'da.
+Ona bunu söyledim, "o zaman bu kim?" dedi.
+Çapayı kazanın arkasında bulduk. Ayarlarken makineler bir an nefes almayı kesti. Selim o sessizlikte ağladı.
+Sabah yoktu. Boru anahtarı duruyordu.
+# doc.l3.tape
+SES BANDI 3 - OPERATÖR KAYDI
+Bant üç. Profesör konuşmak istemediği için ben kaydediyorum.
+Çekirdek ısınıyor. Soğutma hattını üç katına çıkardık.
+Borular binaya sığmıyor artık. Dün ölçtük: kırk kilometre boru döşenmiş. Binanın çevresi dört yüz metre.
+Kimse boru döşemedi.
+# doc.l4.pumps
+POMPA ODASI
+Üç konum vardır: Alçak, Orta, Yüksek. Bütün havuzlar birlikte dolar, birlikte boşalır.
+
+Fayansların arasına dört rakam yerleştirilmiştir. Yanlarındaki Romen sayısı sırasını gösterir.
+- İkisi derindedir. Su alçalınca yürüyerek okunur.
+- Biri kenar boyunda.
+- Biri tavana yakındır. Su yükselince yüzerek ulaşılır.
+
+Dördü tahliye kapısının kodudur. Kapı yalnız su alçakken açılır.
+# doc.l4.still
+GÖZLEM: "DURGUN"
+Suyun altında duran kadın. Saçları yüzeye çıkan tek yeridir.
+
+Ona bakarken kıpırdamaz. Bakmayı bıraktığınızda gelir. Uzun bakarsanız sıkılır, dibe çekilir.
+
+Suda sıçratan onu çağırır. Sudan çıkın; kuruda uzun kalamaz.
+# doc.l4.symbols
+ÇOCUK HAVUZU - DUVAR YAZISI
+bir iki üç dört
+suyun altında kapı var
+nefesini tut say
+on iki
+gözünü aç
+burası daha büyük
+# doc.l4.lifeguard
+CANKURTARAN ÇİZELGESİ
+08.00 Yüzücü yok.
+12.00 Yüzücü yok.
+16.00 Yüzücü yok.
+20.00 Havlu sayısı: 40 verildi, 41 döndü.
+20.10 Kırk birinci havlu ıslak ve sıcak.
+# doc.l4.team8
+Ekip 8 / Nihan'ın defteri - 4
+Aras ile ikimiz kaldık.
+Derin havuzun dibinde bir geçit var, on iki saniyelik nefes. Çapayı oradan bulduk.
+Aras suyun altında gözlerini açmış. Yukarı çıkınca bana iki kişi olup olmadığımızı sordu.
+İki kişiyiz dedim. Omzumun üstünden baktı ve başını salladı.
+# doc.l4.tape
+SES BANDI 4 - PROF. HALİT EŞİK
+Bant dört. Kapıyı kapatamıyoruz.
+Sekiz çapa kurduk ki kapı on saniye sonra geri çekilsin. Çapalar onu yerinde tutuyor.
+Tersine bağlanmışlar. Kim bağladı bilmiyorum. İmza benim.
+İçeride kırk bir kişi var. Havuzun suyunu ısıtmışlar. Bize el sallıyorlar.
+# doc.l5.ledger
+KONUK DEFTERİ
+Çıkışını yapmayan misafirler:
+
+  1. gelen: Bay A. Kemter ........ oda {room0}
+  2. gelen: Bayan L. Suskun ...... oda {room1}
+  3. gelen: Dr. H. Eşik .......... oda {room2}
+
+Odalarındaki zil geliş sırasıyla çalınırsa hesapları kapanır ve asansör lobiye iner.
+Yanlış sırayla çalmayınız. Öbür misafir rahatsız oluyor.
+
+Anahtarlar resepsiyonun arkasındaki askıdadır.
+# doc.l5.bells
+KAT HİZMETLERİ
+Zili bir kez çalın ve bekleyin. Misafirin çıktığını kapının kilidinden anlarsınız.
+Koridordaki kapıların bazıları başka katlara açılıyor. Kapıyı kapatıp yeniden açmak bir şeyi değiştirmez; geri dönmek değiştirir.
+Kitaplıklardan biri itilebilir. Arkasını süpürmeyin.
+# doc.l5.guest
+GÖZLEM: "KONUK"
+Takım elbiseli bir beyefendi. Başının yerinde kendi portresi var; yüzü silinmiş.
+
+Kibardır. Ona bakmazsanız size yaklaşır, omzunuza dokunur ve gider.
+Ona uzun süre bakarsanız yüzünün olmadığını fark ettiğinizi fark eder. O zaman koşun.
+
+Kısacık bakın, başınızı çevirin, yürümeye devam edin.
+# doc.l5.doors
+318 numaralı kapıdan girdim 304'ten çıktım
+304'ten girdim yine 304'ten çıktım ama saat iki saat ilerlemişti
+portreler sırayla başlarını çeviriyor
+hangisi yolu biliyorsa ona sor diyor garson
+garson yok
+# doc.l5.team8
+Ekip 8 / Nihan'ın defteri - 5
+Defterde dördümüzün de adı var. Deniz'in giriş tarihi 1974. Doğmamıştı.
+Aras kendi odasını istedi. Kapıyı kapattı. İçeriden iki kişinin konuştuğunu duydum, ikisi de Aras'tı.
+Kitaplığın arkasındaki çapayı tek başıma ayarladım.
+Artık yalnızım. Bunu yazınca biraz daha az yalnız oluyorum.
+# doc.l5.tape
+SES BANDI 5 - PROF. HALİT EŞİK
+Bant beş. Bir otelde kalıyorum. Hangi otel bilmiyorum.
+Dün gece Enstitü'den çıktım, eve yürüdüm, kapıyı açtım, lobi.
+Resepsiyondaki defterde adım vardı. El yazısı benim.
+Karım yan odada diyorlar. On yıl önce öldü. Duvardan sesini duyuyorum.
+Kapıyı çalmadım. Henüz çalmadım.
+# doc.l6.list
+ALIŞVERİŞ LİSTESİ
+Hepsini getirmeden kasa açılmaz.
+  - {p0}
+  - {p1}
+  - {p2}
+  - {p3}
+Süt soğuk depoda durur. Kapısının kartı müdürde.
+Kasa listede olmayanı geri verir. Israr etmeyiniz.
+# doc.l6.chime
+PERSONEL EĞİTİMİ - DERS 3
+Gerçek anons ÜÇ notayla başlar.
+İki notayla başlayan anons bizim değildir. Söylediği yere gitmeyiniz, söylediği kişiyi aramayınız.
+Çocuğunuzun adını biliyorsa da gitmeyiniz.
+# doc.l6.announcer
+GÖZLEM: "ANONSÇU"
+Vitrin mankeni gövdesi, hoparlör kafa. Yakasında YARDIMCI yazar.
+
+Arkadaşınızın sesiyle çağırır. Söyledikleri daha önce söylenmiş sözlerdir, birkaç dakika önce mesela. Bunu düşünün.
+
+Emin olmak için telsizden sorun. Telsizi taklit edemez.
+# doc.l6.cold
+SOĞUK DEPO
+En çok bir dakika. Eldivensiz dokunmayınız.
+İçeride biri varsa kapıyı kapatmayınız.
+İçeride biri yoksa da kapatmayınız.
+# doc.l6.team8
+Ekip 8 / Nihan'ın defteri - 6
+Kasadaki kıza yolu sordum. "Hangi yıldasınız?" dedi. Söyledim. Fişe yazdı.
+Selim'in sesini duydum, konserve reyonundan. "Gel, Ankara'yı bulduk" diyordu.
+Selim Ankara demezdi. Annesinin evine "ev" derdi.
+Gitmedim. Sesi ağlamaya başladı. Yine gitmedim.
+# doc.l6.tape
+SES BANDI 6 - ANONS KABİNİ
+Bant altı. Burası anons kabini. Kabinin kapısı yok.
+Biri bana kâğıtları veriyor, okuyorum. Elini görüyorum, yalnızca elini.
+Bugünkü kâğıtta isimler var. Dört isim. Nihan, Selim, Deniz, Aras.
+Onlar henüz gelmedi diyor. Ama gelecekler. Seslerini şimdiden prova etmeliymişim.
+# doc.l7.rails
+HAT AÇMA SIRASI
+1. Üç trafo merkezine birer sigorta takın. Trafolar: Peron 1, Peron 2 ve tünelin ortasındaki bakım cebi.
+2. Hat enerjilenince makas kolu serbest kalır. Kolu Enstitü yönüne çevirin.
+3. Tren istasyona girer. Kapıları elli saniye açık kalır.
+
+Kenardaki ray canlıdır. Akım verildikten sonra raylara inmeyin.
+Tünelden iki ışık gelirse trendir. Tam göz hizasındaysa değildir.
+# doc.l7.passenger
+GÖZLEM: "YOLCU"
+Peronun ucunda bekler. Palto, şapka, gözlerinin yerinde far.
+
+Siz ona yürüdükçe geri çekilir. Arkanızı döndükçe yaklaşır.
+Kalabalığı sevmez. Ayrılanı takip eder.
+
+Ona ara sıra bakın. Yalnızca orada olduğunu bildiğinizi bilsin yeter.
+# doc.l7.timetable
+SEFER ÇİZELGESİ
+Eski Liman - Enstitü
+05.40   kalktı
+05.55   kalktı
+06.10   kalktı, varmadı
+06.10   kalktı, varmadı
+06.10   kalktı, varmadı
+# doc.l7.driver
+Makinist
+Tünelin ortasında bir istasyon daha var artık. Durmuyorum.
+Peronda ben bekliyorum. Her seferinde biraz daha yaşlı.
+Bugün el kaldırdı.
+# doc.l7.team8
+Ekip 8 / Nihan'ın defteri - 7
+Bu hat Enstitü'ye gidiyor. Hâlâ gidiyor.
+Trende bir gazete buldum: 15 Kasım 1987. Patlama yok. Yangın yok. "Arsa boş bulundu" yazıyor.
+Kırk bir kişilik bir bina, bir gecede boş arsa olmuş ve gazete bunu dördüncü sayfaya koymuş.
+Çapa trafonun arkasında. Yedi oldu.
+# doc.l7.tape
+SES BANDI 7 - PROF. HALİT EŞİK
+Bant yedi. Nasıl kapatılacağını buldum.
+Çapalar tersine çalışıyor. Sekizi birden doğru ayara getirilirse aralık içindekileri bırakır. Hepsini.
+Ama birinin çekirdeği durdurması gerek, ve çekirdek ancak içeriden durur.
+Kapı kapanırken bir taraf seçmek zorundasınız.
+Ben kırk yıldır tünelin ucunda kendimi görüyorum. Sanırım seçtim.
+# doc.l8.welcome
+HUZUR SOKAĞI'NA HOŞ GELDİNİZ
+- Akşamları koşmayınız.
+- Komşularınızın pencerelerine ışık tutmayınız.
+- Gülümseyiniz.
+- Eviniz, ışığı yanan evdir.
+
+Son madde elle çizilmiş, altına yazılmış: DEĞİL
+# doc.l8.neighbours
+GÖZLEM: "KOMŞULAR"
+Porselen yüzlü bir çift. Selam verirler. Siz de sakin durursanız geçip giderler.
+
+Koşmak, çalıların arkasına çömelmek ve yüzlerine fener tutmak onları kırar. Kırılınca bütün sokağa haber verirler.
+
+Saklanırsanız önce kapıyı çalarlar. Üç saniyeniz var.
+# doc.l8.wrong
+BELEDİYE TUTANAĞI
+Sokaktaki bütün evler tek plandan yapılmıştır. Aynı koltuk, aynı masa, aynı tablo.
+Üç evde plan bozulmuştur: eşyası eksik, ters ya da fazla olan evler.
+
+Dengeleyiciler o üç eve kurulmuştur. Üçü de çalışınca sokağın sonundaki kapı doğru yere açılır.
+
+Işığı yanan kapı belediyemize ait değildir.
+# doc.l8.home
+anne buldum
+ev duruyor, kapı açık, yemek kokuyor
+içeri girmeden sana yazayım dedim
+
+halı yanlış. bizim halımız böyle değildi anne
+
+yine de giriyorum
+# doc.l8.team8
+Ekip 8 / Nihan'ın defteri - 8
+Son çapa bu sokakta. Ayarladım. Sekiz.
+Bir şey oldu: uzaktan üç ses duydum. Deniz "bir dakika" dedi. Selim güldü. Aras harita doğru dedi.
+Kapıyı içeriden tutuyorlar.
+Profesörün bantlarını odasına götürüp çekirdeği durduracak birine ihtiyaç var. Ben kapıda kalıyorum, onların yanında.
+Bunu okuyorsan, geç kalmadın.
+# doc.l8.tape
+SES BANDI 8 - EKİP 8
+Bant sekiz. Bu benim sesim, Nihan. Öbür yedisini siz de duydunuz.
+Sokağın sonundaki kapı sizi dışarı bırakır. Söz veriyorum, bırakır.
+Ama arkanızdan da açık kalır.
+Sekiz çapa da ayarlıysa o kapı bir kez, yalnız bir kez, Enstitü'ye açılır.
+Gelmek zorunda değilsiniz. Yalnızca bilin istedim.
+# doc.l9.project
+PROJE ARALIK - KAPATMA YÖNERGESİ
+1. Sekiz ses bandını okuyucuya yerleştirin. Çekirdek, onu açan sesleri tanır.
+2. Üç denge konsolunu birlikte çalıştırın. Tek kişiyseniz çabuk olun: konsollar yarım dakika bekler.
+3. Çekirdeğin önündeki kapıdan geçin. Arkanıza bakmayın.
+
+Yönergenin altındaki imza okunmuyor. Mürekkep hâlâ ıslak.
+# doc.l9.founder
+PROF. HALİT EŞİK - MASADAKİ NOT
+Hatırlamak bir yer açar.
+Unutmak onu kapatmaz.
+Yalnızca içeridekileri karanlıkta bırakır.
+# doc.l9.tapes
+OKUYUCU
+Bantlar sırasıyla takılır. Eksik bant varsa çekirdek dinlemez.
+Sekizinci yuva 1987'de boş bırakılmıştır. Yanına kurşun kalemle yazılmış: "Nihan".
+# doc.l9.last
+Çocuklar,
+Ben Deniz. Bir dakika demiştim ya, sanırım o dakika bitti.
+Buradayız, dördümüz de. Kapıyı tutuyoruz ama kolumuz yoruldu.
+Siz geçince bırakacağız.
+Teşekkürler geldiğiniz için.
