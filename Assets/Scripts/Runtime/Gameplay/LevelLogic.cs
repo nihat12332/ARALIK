@@ -49,6 +49,42 @@ namespace Aralik
             {
                 creatures.Spawn(spawn);
             }
+            Invite();
+        }
+
+        /// <summary>Strangers that are not at home in this level. Only the host decides, the map itself stays the same.</summary>
+        void Invite()
+        {
+            Vector3 post = Vector3.zero;
+            float far = -1f;
+            foreach (PlanStep step in L.plan)
+            {
+                EntityDef entity = L.Entity(step.entity);
+                bool worth = entity.kind == EntityKind.Generator || entity.kind == EntityKind.FuseBox || entity.kind == EntityKind.Breakers || entity.kind == EntityKind.Console;
+                float distance = Creature.Flat(entity.pos, L.start);
+                if (worth && distance > 24f && distance > far)
+                {
+                    far = distance;
+                    post = entity.pos;
+                }
+            }
+            foreach (string kind in Visitors.For(L.biome, S.run.difficulty, S.run.endless))
+            {
+                Vector3 place;
+                if (kind == "bekci")
+                {
+                    if (far < 0f)
+                    {
+                        continue;
+                    }
+                    place = post;
+                }
+                else if (!R.nav.RandomPoint(random, L.start, 26f, 90f, out place))
+                {
+                    continue;
+                }
+                creatures.Spawn(new SpawnDef { creature = kind, pos = place, yaw = random.Next(360) });
+            }
         }
 
         protected virtual void Setup() { }
@@ -57,8 +93,12 @@ namespace Aralik
         {
             time += delta;
             TickFloor(delta);
+            Perf.Begin(Perf.Part.Ai);
             creatures.Tick(delta);
+            Perf.End(Perf.Part.Ai);
+            Perf.Begin(Perf.Part.Fear);
             director.Tick(delta);
+            Perf.End(Perf.Part.Fear);
             TickExit(delta);
         }
 

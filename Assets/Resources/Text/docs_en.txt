@@ -386,7 +386,7 @@ But it stays open behind you.
 If all eight anchors are tuned, that door opens onto the Institute once, only once.
 You do not have to come. I just wanted you to know.
 # doc.l9.project
-PROJECT ARALIK - SHUTDOWN PROCEDURE
+PROJECT NO RETURN - SHUTDOWN PROCEDURE
 1. Place the eight tapes in the reader. The core recognises the voices that opened it.
 2. Start the three balance consoles together. If you are alone, be quick: a console waits for half a minute.
 3. Walk through the door in front of the core. Do not look back.

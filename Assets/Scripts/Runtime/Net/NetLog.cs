@@ -45,7 +45,7 @@ namespace Aralik
                     Debug.LogWarning("connection log: " + e.Message);
                 }
             }
-            Write("oyun", $"ARALIK {Application.version}, ağ sürümü {Session.Version}, {SystemInfo.operatingSystem}, Relay {(Online.Linked ? "bağlı" : "proje kimliği yok")}");
+            Write("oyun", $"NO RETURN {Application.version}, ağ sürümü {Session.Version}, {SystemInfo.operatingSystem}, Relay {(Online.Linked ? "bağlı" : "proje kimliği yok")}");
         }
 
         public static void Write(string area, string text)

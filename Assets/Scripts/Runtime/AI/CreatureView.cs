@@ -7,7 +7,7 @@ namespace Aralik
     public sealed class CreatureView : MonoBehaviour
     {
         public const int CueAlert = 1, CueLost = 2, CueAttack = 3, CuePain = 4, CueTorch = 5, CueVent = 6, CueCrawl = 7, CueSink = 8,
-            CueStare = 9, CueTouch = 10, CueMimic = 11, CueGreet = 12, CueKnock = 13;
+            CueStare = 9, CueTouch = 10, CueMimic = 11, CueGreet = 12, CueKnock = 13, CueVanish = 14, CueChain = 15;
 
         struct Style
         {
@@ -19,14 +19,18 @@ namespace Aralik
         static readonly Dictionary<string, Style> styles = new Dictionary<string, Style>
         {
             { "dinleyen", new Style { idle = "idle-listening", walk = "zombie-walk-3", run = "zombie-run", attack = "zombie-scratch", alert = "zombie-yell", jitter = 0.35f, stride = 1.15f, dread = 1f } },
-            { "sonuk", new Style { idle = "zombie-idle", walk = "zombie-walk", run = "zombie-run", attack = "zombie-scratch", alert = "zombie-yell", jitter = 0.75f, stride = 1.2f, dread = 1f } },
-            { "kurum", new Style { idle = "crouch-idle", walk = "crouch-walk", run = "crawl", attack = "zombie-scratch", alert = "zombie-rise", jitter = 0.5f, stride = 1.1f, dread = 1.1f } },
+            { "sonuk", new Style { idle = "levitate-idle", walk = "walk-stealth", run = "run-stealth", attack = "zombie-scratch", alert = "", jitter = 0.3f, stride = 1.25f, dread = 1.1f } },
+            { "kurum", new Style { idle = "crouch-idle", walk = "crawl", run = "crawl", attack = "zombie-scratch", alert = "zombie-rise", jitter = 0.5f, stride = 1.1f, dread = 1.1f } },
             { "durgun", new Style { idle = "levitate-idle", walk = "levitate-idle", run = "levitate-idle", attack = "two-hand-blast", alert = "", jitter = 0.05f, stride = 1f, dread = 1f } },
             { "konuk", new Style { idle = "idle-subtle", walk = "walk-formal", run = "jog", attack = "melee-hook", alert = "", jitter = 0.08f, stride = 1.05f, dread = 1.3f } },
             { "anonscu", new Style { idle = "idle-talking", walk = "walk-relaxed", run = "jog", attack = "melee-hook", alert = "insult", jitter = 0.28f, stride = 1.05f, dread = 0.9f } },
             { "yolcu", new Style { idle = "idle-a", walk = "walk-relaxed", run = "sprint", attack = "melee-hook", alert = "", jitter = 0.1f, stride = 1.15f, dread = 0.8f } },
             { "komsu_e", new Style { idle = "idle-subtle", walk = "walk-relaxed", run = "jog", attack = "melee-hook", alert = "", jitter = 0.16f, stride = 1f, dread = 0.9f } },
             { "komsu_k", new Style { idle = "idle-subtle", walk = "walk-formal", run = "run-female", attack = "melee-hook", alert = "", jitter = 0.16f, stride = 1f, dread = 0.9f } },
+            { "gozcu", new Style { idle = "idle-subtle", walk = "walk-stealth", run = "zombie-run", attack = "zombie-scratch", alert = "zombie-yell", jitter = 0.14f, stride = 1.5f, dread = 1.25f } },
+            { "bekci", new Style { idle = "zombie-idle-2", walk = "walk-large", run = "zombie-walk-2", attack = "attack-ground-pound", alert = "zombie-yell", jitter = 0.2f, stride = 1.3f, dread = 1.2f } },
+            { "kuklaci", new Style { idle = "idle-listening", walk = "walk-formal", run = "jog", attack = "melee-hook", alert = "", jitter = 0.4f, stride = 1.1f, dread = 1f } },
+            { "kukla", new Style { idle = "idle-a", walk = "zombie-walk-3", run = "zombie-walk-3", attack = "interact", alert = "", jitter = 0.9f, stride = 1f, dread = 0.7f } },
             { "esik", new Style { idle = "idle-subtle", walk = "walk", run = "jog", attack = "melee-hook", alert = "", jitter = 0.3f, stride = 1f, dread = 1f } },
         };
 
@@ -78,17 +82,9 @@ namespace Aralik
             murmur = Sfx.Loop(kind + "_loop", transform, 0.75f, 22f);
             murmur.transform.localPosition = Vector3.up * 1.5f;
             speakTimer = Random.Range(4f, 10f);
-            if (kind == "sonuk")
-            {
-                glow = Lamp(rig.Bone("head"), new Vector3(0f, 0.12f, 0f), new Color(1f, 0.55f, 0.2f), 4.5f, 1.1f);
-            }
-            else if (kind == "yolcu")
+            if (kind == "yolcu")
             {
                 glow = Lamp(rig.Bone("head"), new Vector3(0f, 0.08f, 0.16f), new Color(1f, 0.9f, 0.7f), 7f, 0.9f);
-            }
-            else if (kind == "kurum")
-            {
-                glow = Lamp(rig.Bone("spine_03"), new Vector3(0f, 0.1f, 0.2f), new Color(1f, 0.35f, 0.08f), 3.4f, 0.7f);
             }
             if (kind == "esik")
             {
@@ -150,7 +146,7 @@ namespace Aralik
             }
             float speed = new Vector2(moved.x, moved.z).magnitude / Mathf.Max(delta, 0.001f);
             smoothSpeed = Mathf.Lerp(smoothSpeed, speed, 1f - Mathf.Exp(-delta * 8f));
-            bool hidden = kind == "kurum" && flags != 0;
+            bool hidden = (kind == "kurum" && flags != 0) || (kind == "gozcu" && flags == 3);
             float distance = Vector3.Distance(Hearing.Position, transform.position);
             visible = !hidden && distance < 75f && runtime.CellVisible(transform.position);
             rig.Show(visible);
@@ -189,7 +185,7 @@ namespace Aralik
         void Animate(float delta, float distance)
         {
             RigAnimator a = rig.animator;
-            bool still = (kind == "durgun" || kind == "konuk") && flags == 1;
+            bool still = (kind == "durgun" || kind == "konuk" || kind == "kukla") && flags == 1;
             a.frozen = still;
             if (kind == "durgun" && runtime.water != null)
             {
@@ -219,6 +215,7 @@ namespace Aralik
             LocalPlayer player = LocalPlayer.I;
             bool interested = player != null && distance < 13f && kind != "dinleyen" && (mood == Mood.Chase || flags > 0 || kind == "konuk" || kind == "yolcu"
                 || kind == "komsu_e" || kind == "komsu_k");
+            interested |= player != null && kind == "gozcu";        // it always looks back
             a.lookAt = interested ? player.Eye : (Vector3?)null;
             debt += delta;
             float interval = !visible ? 0.3f : distance > 32f ? 0.09f : distance > 18f ? 0.035f : 0f;
@@ -233,7 +230,7 @@ namespace Aralik
 
         void Steps(Vector3 moved, float distance, bool hidden)
         {
-            if (hidden || kind == "durgun" || distance > 34f)
+            if (hidden || kind == "durgun" || kind == "sonuk" || (kind == "gozcu" && mood != Mood.Chase) || distance > 34f)
             {
                 return;
             }
@@ -243,7 +240,11 @@ namespace Aralik
             {
                 stepDistance = 0f;
                 Footsteps.Play(transform.position, smoothSpeed > 2.6f ? 1f : 0.62f, false);
-                if (kind == "dinleyen" || kind == "sonuk")
+                if (kind == "bekci")
+                {
+                    Sfx.At("chain", transform.position + Vector3.up * 0.3f, 0.75f, 26f);
+                }
+                if (kind == "dinleyen" || kind == "kukla")
                 {
                     Sfx.At("creak", transform.position + Vector3.up, 0.35f, 14f, Random.Range(0.8f, 1.1f));
                 }
@@ -282,13 +283,7 @@ namespace Aralik
                 return;
             }
             glow.enabled = visible && !hidden;
-            float t = Time.time * (kind == "sonuk" ? 11f : 3f) + id;
-            float level = 0.65f + 0.35f * Mathf.PerlinNoise(t, 0.5f);
-            if (kind == "sonuk")
-            {
-                level *= flags == 2 ? 2.4f : 1f;
-                rig.material.SetColor("_EmissionColor", Color.white * (3f * level));
-            }
+            float level = 0.65f + 0.35f * Mathf.PerlinNoise(Time.time * 3f + id, 0.5f);
             glow.intensity = (kind == "yolcu" ? 0.9f : 1.1f) * level;
         }
 
@@ -358,6 +353,12 @@ namespace Aralik
                 }
                 case CueCrawl:
                     Sfx.At("vent_crawl", head, 0.8f, 24f);
+                    break;
+                case CueVanish:
+                    Game.I.CreatureVanish(transform.position);
+                    break;
+                case CueChain:
+                    Sfx.At("chain", transform.position + Vector3.up * 0.4f, 1f, 34f);
                     break;
                 case CueSink:
                     Sfx.At("drain", transform.position, 0.7f, 26f);

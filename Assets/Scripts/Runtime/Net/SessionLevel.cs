@@ -440,6 +440,9 @@ namespace Aralik
             }
         }
 
+        /// <summary>Takes reason, not blood.</summary>
+        public void DrainMind(PlayerInfo who, float amount) => Hurt(who, amount, HurtKind.Mind, who.pose.pos);
+
         /// <summary>Director events: blackouts, moving furniture, whispers. Meaning of a and b depends on the kind.</summary>
         public void Event(WorldEvent kind, int a, int b, Vector3 position)
         {

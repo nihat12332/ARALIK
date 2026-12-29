@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Aralik
 {
-    /// <summary>Microphone, Opus coding, positional playback, radio and the stolen voices of the announcer.</summary>
+    /// <summary>Microphone, Opus coding, positional playback and radio.</summary>
     public sealed class VoiceChat : MonoBehaviour
     {
         public const int Rate = 16000;
@@ -36,8 +36,6 @@ namespace Aralik
         {
             public IOpusDecoder decoder;
             public VoiceOut near, radio;
-            public readonly List<float[]> stolen = new List<float[]>();
-            public List<float> phrase;
             public float lastHeard;
             public float level;
         }
@@ -72,10 +70,6 @@ namespace Aralik
             {
                 Speaker s = item.Value;
                 s.level = Mathf.MoveTowards(s.level, 0f, Time.unscaledDeltaTime * 2f);
-                if (s.phrase != null && Time.unscaledTime - s.lastHeard > 0.4f)
-                {
-                    Store(s);
-                }
             }
         }
 
@@ -243,7 +237,6 @@ namespace Aralik
                 {
                     s.radio.Write(decoded, samples);
                 }
-                Remember(s, samples);
             }
             s.lastHeard = Time.unscaledTime;
             if (total > 0)
@@ -272,65 +265,10 @@ namespace Aralik
             }
         }
 
-        // ------------------------------------------------------------------ stolen voices
+        // ------------------------------------------------------------------ false calls
 
-        /// <summary>Short phrases stay in memory only, for creatures that call with the voice of a friend.</summary>
-        void Remember(Speaker s, int samples)
-        {
-            if (!Settings.Data.mimicVoices)
-            {
-                return;
-            }
-            s.phrase ??= new List<float>(Rate * 3);
-            if (s.phrase.Count < Rate * 3)
-            {
-                for (int i = 0; i < samples; i++)
-                {
-                    s.phrase.Add(decoded[i]);
-                }
-            }
-        }
-
-        static void Store(Speaker s)
-        {
-            if (s.phrase.Count > Rate * 6 / 10)
-            {
-                s.stolen.Add(s.phrase.ToArray());
-                if (s.stolen.Count > 6)
-                {
-                    s.stolen.RemoveAt(0);
-                }
-            }
-            s.phrase = null;
-        }
-
-        VoiceOut mimic;
-
-        /// <summary>Plays a remembered phrase of a team mate from a creature, or a recorded call for help.</summary>
-        public void Mimic(Vector3 position, int seed)
-        {
-            var options = new List<float[]>();
-            if (Settings.Data.mimicVoices)
-            {
-                foreach (Speaker s in speakers.Values)
-                {
-                    options.AddRange(s.stolen);
-                }
-            }
-            if (options.Count == 0)
-            {
-                Sfx.At("mimic_call_" + Loc.Language, position, 1f, 38f);
-                return;
-            }
-            float[] phrase = options[seed % options.Count];
-            if (mimic == null)
-            {
-                mimic = VoiceOut.Create("Stolen voice", false);
-                mimic.Distort();
-            }
-            mimic.Place(position, true);
-            mimic.Write(phrase, phrase.Length);
-        }
+        /// <summary>A recorded call for help from a creature. The voices of real players are never stored or repeated.</summary>
+        public void Mimic(Vector3 position, int seed) => Sfx.At("mimic_call_" + Loc.Language, position, 1f, 38f);
 
         void OnDestroy() => StopMicrophone();
     }
@@ -372,17 +310,6 @@ namespace Aralik
             }
             source.Play();
             return voice;
-        }
-
-        /// <summary>Something is wrong with this voice.</summary>
-        public void Distort()
-        {
-            source.pitch = 0.93f;
-            var echo = gameObject.AddComponent<AudioEchoFilter>();
-            echo.delay = 90f;
-            echo.decayRatio = 0.22f;
-            echo.wetMix = 0.4f;
-            source.maxDistance = 42f;
         }
 
         public void Place(Vector3 position, bool spatial)

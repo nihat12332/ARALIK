@@ -125,6 +125,8 @@ half Glint(half3 normal, half3 view, half3 light, half roughness)
     return min(half(r2 * r2 / (d * d * max(0.1, lh * lh) * (r2 * 4.0 + 2.0))), 24.0);
 }
 
+float _ReflectionGain;      // graphics setting, 0 = off
+
 // Mirror image of the lamps in the ceiling. Gives wet and polished floors a believable reflection for one texture read.
 half3 CeilingReflection(Surface s, half fresnel)
 {
@@ -132,7 +134,7 @@ half3 CeilingReflection(Surface s, half fresnel)
     return 0;
 #else
     float3 r = reflect(-s.view, s.normal);
-    if (r.y < 0.04 || s.roughness > 0.72)
+    if (r.y < 0.04 || s.roughness > 0.72 || _ReflectionGain <= 0.0)
     {
         return 0;
     }
@@ -153,7 +155,7 @@ half3 CeilingReflection(Surface s, half fresnel)
     half4 glow = SAMPLE_TEXTURE2D_LOD(_CeilGlow, sampler_CeilGlow, uv, lod) * 5.67;
     ZoneSet zones = FetchZones(LOAD_TEXTURE2D_LOD(_CellZone, int2(floor(hit * _LevelParams.y)), 0));
     half fade = saturate(1.0 - t / 22.0);
-    return MixZones(zones, glow) * (fresnel * fade * fade * saturate(1.25 - s.roughness * 1.4));
+    return MixZones(zones, glow) * (fresnel * fade * fade * saturate(1.25 - s.roughness * 1.4) * _ReflectionGain);
 #endif
 }
 

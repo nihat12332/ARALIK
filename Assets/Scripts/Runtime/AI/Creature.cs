@@ -705,6 +705,7 @@ namespace Aralik
         static readonly string[] names =
         {
             "dinleyen", "sonuk", "kurum", "durgun", "konuk", "anonscu", "yolcu", "komsu_e", "komsu_k", "esik",
+            "gozcu", "bekci", "kuklaci", "kukla",
         };
 
         public static int IndexOf(string kind) => Mathf.Max(0, Array.IndexOf(names, kind));
@@ -725,6 +726,10 @@ namespace Aralik
                 case "komsu_e":
                 case "komsu_k": return new Neighbour();
                 case "esik": return new Double();
+                case "gozcu": return new Watcher();
+                case "bekci": return new Gatekeeper();
+                case "kuklaci": return new Puppeteer();
+                case "kukla": return new Puppet();
                 default: return null;
             }
         }

@@ -671,7 +671,7 @@ namespace Aralik
             while (heard.TryDequeue(out (string address, string text) item))
             {
                 string[] parts = item.text.Split('|');
-                if (parts.Length < 9 || parts[0] != "ARALIK" || parts[1] != Session.Version.ToString())
+                if (parts.Length < 9 || parts[0] != "NORETURN" || parts[1] != Session.Version.ToString())
                 {
                     continue;
                 }
@@ -726,7 +726,7 @@ namespace Aralik
         static void Shout(Session session)
         {
             string name = session.LobbyName.Replace('|', ' ');
-            byte[] data = Encoding.UTF8.GetBytes($"ARALIK|{Session.Version}|{Port}|{session.ConnectedCount}|{session.Limit}|"
+            byte[] data = Encoding.UTF8.GetBytes($"NORETURN|{Session.Version}|{Port}|{session.ConnectedCount}|{session.Limit}|"
                 + $"{(session.Password.Length > 0 ? 1 : 0)}|{(session.InLevel ? 1 : 0)}|{name}|{room}");
             foreach ((UdpClient client, IPAddress target) in beacons)
             {
@@ -763,7 +763,7 @@ namespace Aralik
                 string answer = Call("AddPortMapping",
                     $"<NewRemoteHost></NewRemoteHost><NewExternalPort>{port}</NewExternalPort><NewProtocol>UDP</NewProtocol>"
                     + $"<NewInternalPort>{port}</NewInternalPort><NewInternalClient>{Adapters.Primary()}</NewInternalClient>"
-                    + "<NewEnabled>1</NewEnabled><NewPortMappingDescription>ARALIK</NewPortMappingDescription><NewLeaseDuration>14400</NewLeaseDuration>");
+                    + "<NewEnabled>1</NewEnabled><NewPortMappingDescription>NO RETURN</NewPortMappingDescription><NewLeaseDuration>14400</NewLeaseDuration>");
                 return answer.Contains("AddPortMappingResponse");
             }
             catch (Exception)

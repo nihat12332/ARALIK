@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aralik
 {
-    public enum HurtKind : byte { Creature, Electric, Steam, Fall, Gas, Cold, Drown, Train, Void }
+    public enum HurtKind : byte { Creature, Electric, Steam, Fall, Gas, Cold, Drown, Train, Void, Mind }
 
     public enum NoiseKind : byte { Step, Voice, Item, Door, Machine, Decoy, Impact }
 

@@ -411,7 +411,15 @@ namespace Aralik
 
         void Update()
         {
+            Perf.Begin(Perf.Part.Interface);
+            Refresh();
+            Perf.End(Perf.Part.Interface);
+        }
+
+        void Refresh()
+        {
             TickFps();
+            SkipIntro();
             TickSubtitles();
             TickKeys();
             Game game = Game.I;
@@ -451,6 +459,8 @@ namespace Aralik
             talk.text = voice != null && voice.Sending ? Loc.T(voice.RadioKey ? "hud.radio" : "hud.talk") : "";
         }
 
+        readonly System.Text.StringBuilder line = new System.Text.StringBuilder(256);
+
         void TickFps()
         {
             fpsFrames++;
@@ -462,18 +472,28 @@ namespace Aralik
             float rate = fpsFrames / fpsTime;
             fpsTime = 0f;
             fpsFrames = 0;
-            if (!Settings.Data.showFps)
+            SettingsData d = Settings.Data;
+            line.Clear();
+            if (d.showFps || d.showPerformance)
             {
-                fps.text = "";
-                return;
+                line.Append(Mathf.RoundToInt(rate)).Append(" FPS");
             }
-            string text = $"{rate:F0} FPS";
             Session session = Game.I.session;
-            if (session != null && session.Online && !session.Host && session.Me != null)
+            if (d.showPing && session != null && session.Online && !session.Host && session.Me != null)
             {
-                text += $"   {session.Me.ping} ms";
+                int ping = session.Me.ping;
+                line.Append(line.Length > 0 ? "   " : "").Append(ping).Append(" ms ")
+                    .Append(Loc.T(ping < 90 ? "ping.good" : ping < 180 ? "ping.fair" : "ping.poor"));
             }
-            fps.text = text;
+            if (d.showPerformance && !Launch.Has("soak"))
+            {
+                Perf.Reading r = Perf.Read();
+                line.Append("\n%1 ").Append(Mathf.RoundToInt(r.low)).Append("   CPU ").Append(r.cpu.ToString("F1")).Append(" ms   GPU ").Append(r.gpu.ToString("F1")).Append(" ms");
+                line.Append("\n").Append(r.draws).Append(" draw   ").Append(r.passes).Append(" setpass   ").Append(r.triangles / 1000).Append("k tri");
+                line.Append("\nAI ").Append(r.ai.ToString("F2")).Append("   PHYS ").Append(r.physics.ToString("F2")).Append("   NET ").Append(r.net.ToString("F2")).Append(" ms");
+                line.Append("\nRAM ").Append(Mathf.RoundToInt(r.systemMb)).Append(" MB");
+            }
+            fps.text = line.ToString();
         }
 
         // ------------------------------------------------------------------ team

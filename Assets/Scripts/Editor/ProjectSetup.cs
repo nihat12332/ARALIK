@@ -240,8 +240,9 @@ namespace Aralik.EditorTools
         static string Player()
         {
             PlayerSettings.companyName = "Esik Enstitusu";
-            PlayerSettings.productName = "ARALIK";
-            PlayerSettings.bundleVersion = "0.10.0";
+            PlayerSettings.productName = "NO RETURN";
+            PlayerSettings.bundleVersion = "0.11.0";
+            PlayerSettings.enableFrameTimingStats = true;
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.runInBackground = true;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;

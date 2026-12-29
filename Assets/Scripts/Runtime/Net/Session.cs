@@ -14,7 +14,7 @@ namespace Aralik
     /// <summary>One game, alone or with others. The host owns the world, every player owns his own body.</summary>
     public sealed partial class Session : IDisposable
     {
-        public const int Version = 11;
+        public const int Version = 12;
         public const int MaxPlayers = 8;
 
         public readonly SortedDictionary<byte, PlayerInfo> players = new SortedDictionary<byte, PlayerInfo>();
@@ -277,7 +277,9 @@ namespace Aralik
                 return;
             }
             localClock += delta;
+            Perf.Begin(Perf.Part.Net);
             link?.Poll();
+            Perf.End(Perf.Part.Net);
             if (disposed)
             {
                 return;
@@ -323,7 +325,9 @@ namespace Aralik
             {
                 TickLevel(delta);
             }
+            Perf.Begin(Perf.Part.Net);
             Flush();
+            Perf.End(Perf.Part.Net);
         }
 
         void OnReceived(int peer, byte[] data, int length)

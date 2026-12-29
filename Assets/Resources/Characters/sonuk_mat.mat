@@ -11,8 +11,7 @@ Material:
   m_Shader: {fileID: 4800000, guid: 8a9aeeef215fbbf41b4a72bde5f7059a, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _EMISSION
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -33,7 +32,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: 27692c69551598542bc3d7a2eaaf9560, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskMap:
@@ -46,7 +45,7 @@ Material:
     - _Cull: 0
     - _Cutoff: 0.5
     - _Dissolve: 0
-    - _Emissive: 1
+    - _Emissive: 0
     - _Rim: 0
     - _Sway: 0
     m_Colors:

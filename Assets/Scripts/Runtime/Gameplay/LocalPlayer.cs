@@ -70,7 +70,7 @@ namespace Aralik
             view.useOcclusionCulling = false;
             UniversalAdditionalCameraData extra = view.GetUniversalAdditionalCameraData();
             extra.renderPostProcessing = true;
-            extra.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
+            Quality.Smooth(view);
             extra.requiresDepthOption = CameraOverrideOption.UsePipelineSettings;
             eye.AddComponent<Hearing>();
             torch = MakeTorch(eye.transform, true);
@@ -742,6 +742,14 @@ namespace Aralik
             {
                 return;
             }
+            if (kind == HurtKind.Mind)
+            {
+                // reason, not blood
+                vitals.sanity = Mathf.Max(0f, vitals.sanity - amount);
+                fear = 1f;
+                Game.I.feelings?.Ripple(0.8f);
+                return;
+            }
             if (hiding != null)
             {
                 LeaveHiding();
@@ -917,7 +925,7 @@ namespace Aralik
             float side = Vector3.Dot(velocity, transform.right);
             lean = Mathf.Lerp(lean, -side * 0.28f * Settings.Data.headBob, 1f - Mathf.Exp(-delta * 6f));
             shake = Mathf.MoveTowards(shake, 0f, delta * 1.9f);
-            float s = shake * shake * 5f * (Settings.Data.reduceFlashes ? 0.35f : 1f);
+            float s = shake * shake * 5f * (Settings.Data.reduceFlashes ? 0.35f : 1f) * Settings.Data.cameraShake;
             var jitter = new Vector3(Mathf.PerlinNoise(Time.time * 23f, 0f) - 0.5f, Mathf.PerlinNoise(0f, Time.time * 21f) - 0.5f, Mathf.PerlinNoise(Time.time * 19f, 9f) - 0.5f) * s;
             float roll = lean + (vitals.status == PlayerStatus.Down ? 14f : 0f) + (Game.I.feelings != null ? Game.I.feelings.Sway : 0f);
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);

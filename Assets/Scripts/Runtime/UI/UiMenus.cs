@@ -49,7 +49,7 @@ namespace Aralik
         VisualElement Side(string title, string note = null)
         {
             var side = Box("side", page);
-            Text("ARALIK", "logo", side);
+            Box("logo", side);
             Text(Loc.T("menu.tagline"), "tagline", side);
             if (title != null)
             {
@@ -67,6 +67,44 @@ namespace Aralik
             Button button = Press(Loc.T(key), "menu-item", action, parent);
             button.SetEnabled(enabled);
             return button;
+        }
+
+        // ------------------------------------------------------------------ start of the game
+
+        VisualElement intro;
+
+        /// <summary>Name and slogan while the picture behind the menu is being built. Any key skips it.</summary>
+        public void ShowIntro()
+        {
+            intro = Box("intro", document.rootVisualElement);
+            var sign = Box("intro-logo", intro);
+            Label words = Text(Loc.T("menu.tagline"), "intro-line", intro);
+            intro.schedule.Execute(() => sign.AddToClassList("intro-logo-on")).StartingIn(120);
+            intro.schedule.Execute(() => words.AddToClassList("intro-line-on")).StartingIn(1300);
+            intro.schedule.Execute(EndIntro).StartingIn(4200);
+        }
+
+        void EndIntro()
+        {
+            if (intro == null)
+            {
+                return;
+            }
+            VisualElement old = intro;
+            intro = null;
+            old.AddToClassList("intro-off");
+            old.pickingMode = PickingMode.Ignore;
+            old.schedule.Execute(() => old.RemoveFromHierarchy()).StartingIn(1000);
+        }
+
+        void SkipIntro()
+        {
+            if (intro != null && (UnityEngine.InputSystem.Keyboard.current?.anyKey.wasPressedThisFrame == true
+                || UnityEngine.InputSystem.Mouse.current?.leftButton.wasPressedThisFrame == true
+                || UnityEngine.InputSystem.Gamepad.current?.buttonSouth.wasPressedThisFrame == true))
+            {
+                EndIntro();
+            }
         }
 
         // ------------------------------------------------------------------ main menu
@@ -601,12 +639,15 @@ namespace Aralik
                 Quality.ApplyWindow(d);
             });
             Switch(form, "video.vsync", d.vsync, v => { d.vsync = v; Settings.Apply(); });
-            int[] limits = { 0, 30, 60, 75, 120, 144, 165, 240 };
+            int[] limits = { 30, 60, 75, 90, 120, 144, 165, 240, 0 };
             Choice(form, "video.limit", Array.ConvertAll(limits, l => l == 0 ? Loc.T("unlimited") : l + " FPS"), Mathf.Max(0, Array.IndexOf(limits, d.fpsLimit)),
                 i => { d.fpsLimit = limits[i]; Settings.Apply(); });
+            Choice(form, "video.menulimit", new[] { "30 FPS", "60 FPS" }, d.menuLimit <= 30 ? 0 : 1, i => { d.menuLimit = i == 0 ? 30 : 60; Settings.Apply(); });
             Slide(form, "video.brightness", d.brightness, -1f, 1f, v => { d.brightness = v; Settings.Apply(); }, "+0.0;-0.0;0");
             Slide(form, "video.fov", d.fov, 55f, 95f, v => d.fov = v, "0");
             Switch(form, "video.fps", d.showFps, v => d.showFps = v);
+            Switch(form, "video.ping", d.showPing, v => d.showPing = v);
+            Switch(form, "video.performance", d.showPerformance, v => d.showPerformance = v);
             Text(Loc.T("video.detail"), "form-title", form);
             void Custom(Action change)
             {
@@ -617,14 +658,21 @@ namespace Aralik
             Slide(form, "video.scale", d.renderScale, 0.5f, 1.25f, v => Custom(() => d.renderScale = v));
             Slide(form, "video.distance", d.viewDistance, 20f, 90f, v => Custom(() => d.viewDistance = v), "0 m");
             Slide(form, "video.lod", d.lodBias, 0.4f, 3f, v => Custom(() => d.lodBias = v), "0.0");
+            Choice(form, "video.models", new[] { Loc.T("models.0"), Loc.T("models.1"), Loc.T("models.2") }, d.models, i => Custom(() => d.models = i));
             Choice(form, "video.textures", new[] { Loc.T("texture.0"), Loc.T("texture.1"), Loc.T("texture.2") }, d.textureDrop, i => Custom(() => d.textureDrop = i));
             Choice(form, "video.shadows", new[] { Loc.T("off"), Loc.T("shadow.1"), Loc.T("shadow.2") }, d.shadows, i => Custom(() => d.shadows = i));
+            Slide(form, "video.shadowdistance", d.shadowDistance, 6f, 40f, v => Custom(() => d.shadowDistance = v), "0 m");
+            Choice(form, "video.lighting", new[] { Loc.T("lighting.0"), Loc.T("lighting.1"), Loc.T("lighting.2") }, d.lighting, i => Custom(() => d.lighting = i));
+            Choice(form, "video.reflections", new[] { Loc.T("off"), Loc.T("reflections.1"), Loc.T("reflections.2") }, d.reflections, i => Custom(() => d.reflections = i));
+            Choice(form, "video.smoothing", new[] { Loc.T("off"), Loc.T("smoothing.1"), Loc.T("smoothing.2") }, d.smoothing, i => Custom(() => d.smoothing = i));
             Choice(form, "video.air", new[] { Loc.T("off"), Loc.T("air.1"), Loc.T("air.2") }, d.air, i => Custom(() => d.air = i));
             Switch(form, "video.occlusion", d.occlusion, v => Custom(() => d.occlusion = v));
             Switch(form, "video.bloom", d.bloom, v => Custom(() => d.bloom = v));
             Switch(form, "video.motion", d.motionBlur, v => Custom(() => d.motionBlur = v));
             Slide(form, "video.grain", d.grain, 0f, 1f, v => Custom(() => d.grain = v));
             Slide(form, "video.effects", d.cameraEffects, 0f, 1f, v => Custom(() => d.cameraEffects = v));
+            Slide(form, "video.particles", d.particles, 0.2f, 1.5f, v => Custom(() => d.particles = v));
+            Text(Loc.T("video.lighting.note"), "form-note", form);
         }
 
         void Audio(VisualElement form)
@@ -648,8 +696,6 @@ namespace Aralik
             Slide(form, "audio.gain", d.micGain, 0.2f, 3f, v => d.micGain = v);
             Switch(form, "audio.open", d.openMic, v => d.openMic = v);
             Switch(form, "audio.creatures", d.creaturesHearMe, v => d.creaturesHearMe = v);
-            Switch(form, "audio.mimic", d.mimicVoices, v => d.mimicVoices = v);
-            Text(Loc.T("audio.mimic.note"), "form-note", form);
         }
 
         void Keys(VisualElement form, Action onBack)
@@ -690,6 +736,8 @@ namespace Aralik
             });
             Switch(form, "game.subtitles", d.subtitles, v => d.subtitles = v);
             Slide(form, "game.bob", d.headBob, 0f, 1f, v => d.headBob = v);
+            Slide(form, "game.shake", d.cameraShake, 0f, 1f, v => d.cameraShake = v);
+            Slide(form, "game.scares", d.scares, 0f, 1f, v => d.scares = v);
             Switch(form, "game.flashes", d.reduceFlashes, v => d.reduceFlashes = v);
             Text(Loc.T("game.flashes.note"), "form-note", form);
         }

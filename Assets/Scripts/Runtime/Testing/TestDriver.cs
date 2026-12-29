@@ -28,6 +28,14 @@ namespace Aralik
             {
                 StartCoroutine(Guard(Benchmark()));
             }
+            else if (Launch.Has("soak") && !Launch.Has("host") && !Launch.Has("join"))
+            {
+                StartCoroutine(Guard(Soak()));
+            }
+            else if (Launch.Has("parade"))
+            {
+                StartCoroutine(Guard(Parade()));
+            }
             else if (Launch.Has("shots"))
             {
                 StartCoroutine(Guard(Shots()));
@@ -639,6 +647,10 @@ namespace Aralik
         IEnumerator Network()
         {
             StartCoroutine(Sync());
+            if (Launch.Has("soaklog"))
+            {
+                StartCoroutine(Sampler());
+            }
             bool host = Launch.Has("host");
             int expected = Launch.Int("players", 2);
             int levels = Launch.Int("levels", 1);
@@ -1025,6 +1037,10 @@ namespace Aralik
             Settings.Data.vsync = false;
             Settings.Data.showFps = true;
             float seconds = Launch.Float("seconds", 40f);
+            if (Launch.Has("soaklog"))
+            {
+                StartCoroutine(Sampler());
+            }
             foreach (string p in presets.Split('+'))
             {
                 int preset = int.Parse(p, CultureInfo.InvariantCulture);

@@ -16,7 +16,7 @@ namespace Aralik.EditorTools
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Scenes/Boot.unity", "Assets/Scenes/Level.unity" },
-                locationPathName = Path.Combine(folder, "ARALIK.exe"),
+                locationPathName = Path.Combine(folder, PlayerSettings.productName + ".exe"),
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,
                 options = final > 0 ? BuildOptions.CompressWithLz4HC : final < 0 ? BuildOptions.BuildScriptsOnly | BuildOptions.CompressWithLz4 : BuildOptions.CompressWithLz4,

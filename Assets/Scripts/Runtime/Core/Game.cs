@@ -30,7 +30,22 @@ namespace Aralik
         public enum Phase { Boot, Menu, Loading, Playing, Ended }
 
         public static Game I;
-        public Phase phase = Phase.Boot;
+        Phase now = Phase.Boot;
+
+        public Phase phase
+        {
+            get => now;
+            set
+            {
+                if (now != value)
+                {
+                    now = value;
+                    Quality.LimitFrames();
+                }
+            }
+        }
+
+        public Camera MenuCamera => menuCamera;
         public Session session;
         public LocalPlayer player;
         public Ui ui;
@@ -60,10 +75,12 @@ namespace Aralik
             I = this;
             DontDestroyOnLoad(gameObject);
             Application.runInBackground = true;
+            OldName.MoveFiles();
             Settings.Load();
             Loc.Set(Settings.Data.language);
             Save.Load();
             Launch.Parse();
+            Perf.Start();
             NetLog.Open();
             Controls.Init();
             PropTable.EnsureLoaded();
@@ -80,6 +97,7 @@ namespace Aralik
             {
                 Settings.Save(); // retain the random local identity between launches
                 ShowMenu();
+                ui.ShowIntro();
             }
             StartCoroutine(Sfx.Preload());
         }
@@ -94,6 +112,8 @@ namespace Aralik
             }
         }
 
+        void OnApplicationFocus(bool focus) => Quality.Focus(focus);
+
         void OnApplicationQuit()
         {
             Save.Data.playTime += Time.realtimeSinceStartup;
@@ -107,6 +127,7 @@ namespace Aralik
 
         void Update()
         {
+            Perf.Frame();
             float delta = Time.deltaTime;
             Lobby.Tick();
             session?.Tick(Paused && !session.Online ? 0f : Time.unscaledDeltaTime);
@@ -145,7 +166,9 @@ namespace Aralik
             }
             Vector3 position = eye.transform.position;
             float time = session != null ? session.Now : Time.time;
+            Perf.Begin(Perf.Part.Visibility);
             runtime.Tick(position, time, Time.deltaTime, Settings.Data.viewDistance);
+            Perf.End(Perf.Part.Visibility);
             runtime.look?.Tick(runtime, position, Time.deltaTime);
             Torches();
         }
@@ -388,7 +411,7 @@ namespace Aralik
                 SceneManager.MoveGameObjectToScene(runtime.gameObject, levelScene);
             }
             // a new camera angle every frame keeps the loading screen alive, so the work is cut into small pieces
-            int rays = Settings.Data.preset == 0 ? 40 : 72;
+            int rays = Quality.LightRays;
             IEnumerator steps = runtime.BuildSteps(run.biome, run.seed, run.difficulty, run.players, run.endless, rays, 3f);
             while (steps.MoveNext())
             {
@@ -724,6 +747,19 @@ namespace Aralik
             }
         }
 
+        /// <summary>The Watcher has gone: the lamps shudder and the place where it stood is empty.</summary>
+        public void CreatureVanish(Vector3 where)
+        {
+            float distance = Vector3.Distance(Hearing.Position, where);
+            if (distance > 45f)
+            {
+                return;
+            }
+            surgeLeft = Mathf.Max(surgeLeft, 0.7f);
+            Sfx.At("gozcu_vanish", where + Vector3.up * 1.8f, 0.9f, 44f);
+            feelings?.Ripple(Mathf.InverseLerp(40f, 8f, distance) * 0.35f);
+        }
+
         float blackoutLeft;
         float surgeLeft;
 
@@ -931,7 +967,7 @@ namespace Aralik
                 menuCamera.allowMSAA = false;
                 var extra = UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(menuCamera);
                 extra.renderPostProcessing = true;
-                extra.antialiasing = UnityEngine.Rendering.Universal.AntialiasingMode.FastApproximateAntialiasing;
+                Quality.Smooth(menuCamera);
                 go.AddComponent<Hearing>();
             }
             menuCamera.gameObject.SetActive(true);

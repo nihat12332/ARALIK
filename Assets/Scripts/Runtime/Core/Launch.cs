@@ -34,12 +34,22 @@ namespace Aralik
                 Settings.Data.language = Text("lang", "tr");
                 Loc.Set(Settings.Data.language);
             }
+            if (Testing)
+            {
+                Save.ReadOnly = true;
+            }
             if (Has("name"))
             {
                 Settings.Data.playerName = Text("name", "Test");
                 Settings.Data.playerId = Settings.Data.playerName;
             }
         }
+
+        static bool? testing;
+
+        /// <summary>Started by an automatic test. Known before anything has been loaded.</summary>
+        public static bool Testing => testing ??= Application.isBatchMode || Array.Exists(Environment.GetCommandLineArgs(),
+            a => a == "-autotest" || a == "-benchmark" || a == "-soak" || a == "-parade" || a == "-shots" || a == "-uitour" || a == "-floors" || a == "-testrun");
 
         public static bool Has(string key) => options.ContainsKey(key);
         public static string Text(string key, string fallback) => options.TryGetValue(key, out string value) ? value : fallback;
@@ -51,7 +61,7 @@ namespace Aralik
         /// <summary>Starts what the command line asks for. False means the normal menu.</summary>
         public static bool Run(Game game)
         {
-            if (Has("autotest") || Has("floors") || Has("benchmark") || Has("host") || Has("join") || Has("joinfail") || Has("shots") || Has("uitour"))
+            if (Has("autotest") || Has("soak") || Has("parade") || Has("floors") || Has("benchmark") || Has("host") || Has("join") || Has("joinfail") || Has("shots") || Has("uitour"))
             {
                 Save.ReadOnly = true;
                 game.gameObject.AddComponent<TestDriver>();

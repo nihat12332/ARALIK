@@ -386,7 +386,7 @@ Ama arkanızdan da açık kalır.
 Sekiz çapa da ayarlıysa o kapı bir kez, yalnız bir kez, Enstitü'ye açılır.
 Gelmek zorunda değilsiniz. Yalnızca bilin istedim.
 # doc.l9.project
-PROJE ARALIK - KAPATMA YÖNERGESİ
+NO RETURN PROJESİ - KAPATMA YÖNERGESİ
 1. Sekiz ses bandını okuyucuya yerleştirin. Çekirdek, onu açan sesleri tanır.
 2. Üç denge konsolunu birlikte çalıştırın. Tek kişiyseniz çabuk olun: konsollar yarım dakika bekler.
 3. Çekirdeğin önündeki kapıdan geçin. Arkanıza bakmayın.

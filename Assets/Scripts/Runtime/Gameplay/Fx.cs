@@ -6,6 +6,45 @@ namespace Aralik
     /// <summary>Particle effects assembled in code from three materials: smoke, spark and dust.</summary>
     public static class Fx
     {
+        struct Known
+        {
+            public ParticleSystem system;
+            public int max;
+            public float rate;
+        }
+
+        static readonly List<Known> known = new List<Known>();
+        static float density = 1f;
+
+        /// <summary>Graphics setting. Changes the effects that already exist as well.</summary>
+        public static void Density(float value)
+        {
+            density = Mathf.Clamp(value, 0.1f, 2f);
+            for (int i = known.Count - 1; i >= 0; i--)
+            {
+                Known item = known[i];
+                if (item.system == null)
+                {
+                    known.RemoveAt(i);
+                    continue;
+                }
+                ParticleSystem.MainModule main = item.system.main;
+                main.maxParticles = Mathf.Max(8, Mathf.RoundToInt(item.max * density));
+                ParticleSystem.EmissionModule emission = item.system.emission;
+                emission.rateOverTimeMultiplier = item.rate * density;
+            }
+        }
+
+        /// <summary>Remembers the full rate of an effect and applies the setting to it.</summary>
+        static ParticleSystem Scale(ParticleSystem system, int max)
+        {
+            known.RemoveAll(k => k.system == null);
+            ParticleSystem.EmissionModule emission = system.emission;
+            known.Add(new Known { system = system, max = max, rate = emission.rateOverTimeMultiplier });
+            emission.rateOverTimeMultiplier *= density;
+            return system;
+        }
+
         static ParticleSystem Make(string name, Transform parent, Material material, int max)
         {
             var go = new GameObject(name);
@@ -14,7 +53,7 @@ namespace Aralik
             var system = go.AddComponent<ParticleSystem>();
             ParticleSystem.MainModule main = system.main;
             main.playOnAwake = false;
-            main.maxParticles = max;
+            main.maxParticles = Mathf.Max(8, Mathf.RoundToInt(max * density));
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var renderer = go.GetComponent<ParticleSystemRenderer>();
             renderer.sharedMaterial = material;
@@ -72,7 +111,7 @@ namespace Aralik
             limit.limit = speed * 0.25f;
             limit.dampen = 0.09f;
             Sheet(system);
-            return system;
+            return Scale(system, 160);
         }
 
         /// <summary>Heavy fog that hangs over a place, used for gas and cold air.</summary>
@@ -99,6 +138,7 @@ namespace Aralik
             turn.enabled = true;
             turn.z = new ParticleSystem.MinMaxCurve(-0.12f, 0.12f);
             Sheet(system);
+            Scale(system, 90);
             system.Play();
             return system;
         }
@@ -155,6 +195,7 @@ namespace Aralik
             ParticleSystem.ColorOverLifetimeModule colour = system.colorOverLifetime;
             colour.enabled = true;
             colour.color = Fade(0.25f, 0.75f, 1f);
+            Scale(system, 170);
             system.Play();
             return system;
         }

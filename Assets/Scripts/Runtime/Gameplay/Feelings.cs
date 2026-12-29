@@ -40,7 +40,7 @@ namespace Aralik
             alarm = Mathf.Max(alarm, Mathf.InverseLerp(38f, 6f, distance));
             if (distance < 24f)
             {
-                Sfx.Flat("sting", Mathf.InverseLerp(26f, 4f, distance) * 0.8f);
+                Sfx.Flat("sting", Mathf.InverseLerp(26f, 4f, distance) * 0.8f * Settings.Data.scares);
             }
         }
 
