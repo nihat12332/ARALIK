@@ -1,3 +1,11 @@
+# NO RETURN · 0.11.2 · Windows x64
+
+- Dekor taşınırken host konumunu yayın biçimiyle aynı hassasiyete getirdik. Geç katılan oyuncuya gönderilen snapshot da aynı koordinatı taşır. Tüm katılımcılar 0.11.2 kullanmalı; ağ protokolü 13.
+- Kararlı ortak oyun saati örneklerinde host/istemci karşılaştırma aracı; yuvarlama sınırı regresyonu, sekiz süreç ve Türkçe/İngilizce arayüz kontrolleri eklendi.
+- Özel Unity Cloud projesi olmadan internet sürümü üretmeyi engelleyen editör komutu, gerçek kapı/panel görünürlük ve seed denetimleri korunuyor. Hesaba bağlı olmayan bu Windows paketine Relay çalışıyor etiketi verilmedi.
+
+## Temel sürümün değişiklikleri
+
 # NO RETURN · 0.11.1 · Windows x64
 
 ## Bağlantı

@@ -42,6 +42,7 @@ namespace Aralik
             int serial = -1;
             int transitions = 0;
             int intervals = 0;
+            bool driftChecked = false;
             float start = Time.realtimeSinceStartup;
             float length = Mathf.Max(30f, Launch.Float("netsoak", 60f) * 60f);
             float leg = Mathf.Max(30f, Launch.Float("leg", 480f));
@@ -59,6 +60,24 @@ namespace Aralik
                         Take(Player, true);
                         Write($"SOAK serial {serial} biome {Net.run.biome} map {WorldHash()}");
                         transitions++;
+                    }
+                    // Test-only: deliberately straddle a position-check rounding boundary.
+                    // Real event, real reliable serialization, no local imitation on the client.
+                    if (host && Launch.Has("checkdrift") && !driftChecked && Time.realtimeSinceStartup > start + 7f)
+                    {
+                        var world = LevelRuntime.Current;
+                        int index = world.level.props.FindIndex(prop => (prop.flags & PropDef.Drift) != 0);
+                        if (index < 0) index = world.level.props.Count - 1;
+                        if (index < 0) { failed = true; Write("DRIFT missing test prop"); yield break; }
+                        Vector3 from = world.props.PositionOf(index);
+                        Vector3 wanted = new Vector3(Mathf.Floor(from.x) + 0.067f, from.y, Mathf.Floor(from.z) + 0.187f);
+                        Net.Event(WorldEvent.Drift, index, 716, wanted);
+                        Vector3 actual = world.props.PositionOf(index);
+                        Vector3 wire = NetWriter.WirePosition(wanted);
+                        bool exact = actual.x.Equals(wire.x) && actual.z.Equals(wire.z);
+                        Write($"DRIFT wire_match={exact} index={index}");
+                        failed |= !exact;
+                        driftChecked = true;
                     }
                     Player.yaw += Time.deltaTime * 16f;
                     Player.botMove = new Vector2(0f, Mathf.Sin(Net.Now * 0.23f));
@@ -78,6 +97,7 @@ namespace Aralik
                 yield return null;
             }
             Write($"SOAK end seconds {Time.realtimeSinceStartup-start:F0} levels {transitions} intervals {intervals} voices {Game.I.voice.received}");
+            if (host && Launch.Has("checkdrift")) failed |= !driftChecked;
             failed |= intervals < length / 15f || transitions < Mathf.Max(1, Mathf.FloorToInt(length / leg) - 1);
         }
 

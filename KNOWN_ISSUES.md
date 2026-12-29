@@ -1,4 +1,4 @@
-# NO RETURN 0.11.1 — Bilinen sınırlar
+# NO RETURN 0.11.2 — Bilinen sınırlar
 
 **Öncelik 1: İki ayrı evden davet.** Paket Unity Cloud projesine bağlı değildir. Relay ve Authentication SDK'ları derlenmiştir; canlı allocation, DTLS/WSS üzerinden iki ayrı internet bağlantısı ve ticari kullanım kotası doğrulanmamıştır. Bu ZIP ile internet kodu verilemez. Yerel davet kodu NAT geçişi sağlamaz. Hesaptaki proje ve Relay erişimini doğrulamadan genel bir Cloud projesi veya Relay kodu uydurmayın.
 
@@ -12,3 +12,6 @@ Proje sahibi: Unity Edit → Project Settings → Services altında **kendi** or
 
 ## İnternet sürümünü güvenli biçimde alma
 Unity'de projeyi bağladıktan sonra **NO RETURN → Yayın → İnternet için Windows paketi** komutu ile boş bir çıktı klasörü seçin. Komut, Cloud proje bağlantısı ve Project ID geçerliliğini kontrol eder. Hizmet yetkisini veya kota durumunu tahmin etmez. Çıktıda gerçek internet davetinin oluşmasını ve ikinci internet hattından katılımı doğrulamadan sürümü Relay onaylı olarak dağıtmayın.
+
+## 0.11.2 uzun koşu
+Her iki bir saatlik test 0.11.1 üzerinde gerçekleştirildi. Dekor düzeltmesinin son ikili dosyasında hedefli/çok süreçli testleri geçti; aynı iki saatin 0.11.2 üzerinde tekrarı henüz yapılmadı. 12 yeni bölüm, ek ekipmanların tümü ve dördüncü son bu pakette yoktur.

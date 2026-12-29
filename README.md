@@ -6,6 +6,10 @@ Backrooms esintili, birinci şahıs, tek kişilik ya da 2–8 kişilik co-op psi
 
 > **Özel depo.** Bazı 3B modeller BlenderKit "Royalty Free" lisanslıdır: oyunun içinde kullanılabilir, ama model olarak yeniden dağıtılamaz. Bu depoyu herkese açık yapmayın. Ayrıntılar: [LISANSLAR.md](LISANSLAR.md)
 
+## Güncel teslim: NO RETURN 0.11.2
+
+Windows x64 · ağ protokolü 13. Arkadaşların yalnız Windows oyun ZIP’ini kullanmalı. Kaynak paketi özeldir. Geçici kesintiden dönüş ve 8 süreçli oda son build üzerinde doğrulandı. Unity Cloud proje bağlantısı olmadığı için bu build farklı evler arasında Relay kodu üretmez. Services üzerinden kendi projeni bağladıktan sonra **NO RETURN → Yayın → İnternet için Windows paketi** ile yeni build oluştur; iki ayrı internet hattında test et. [Test kapsamı](TEST_REPORT.md) · [Performans](PERFORMANCE_REPORT.md) · [Eksikler](KNOWN_ISSUES.md).
+
 ## Açma
 
 - Unity **6000.7.0f1** ile `Unity Hub > Add project from disk` üzerinden bu klasörü açın. `Library` klasörü ilk açılışta yeniden oluşturulur; bu birkaç dakika sürer.

@@ -1,4 +1,4 @@
-# NO RETURN 0.11.1 — Varlık kaynakları
+# NO RETURN 0.11.2 — Varlık kaynakları
 
 Mevcut çevre modelleri, yüzeyler, sesler, yazı tipleri ve yazılımın ayrıntılı kaynak/yazar/lisans dökümü: [LISANSLAR.md](LISANSLAR.md). Aşağıdaki ek liste bu sürümün karakter dönüştürme tarifleri ve yerel indirme kayıtlarıyla eşleştirilmiştir. Kaynak olarak indirilmiş ama kullanılmamış modeller listeye dahil değildir.
 

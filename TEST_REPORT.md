@@ -1,3 +1,24 @@
+# NO RETURN 0.11.2 — Windows kabul testi
+
+**Teslim paketi:** 0.11.2, ağ protokolü 13. Önemli ayrım: aşağıdaki kısa kabul testleri son ikili dosyada, iki ayrı bir saatlik test ise önceki 0.11.1 ikili dosyasında yapıldı. Son derleme Unity 6000.7.0f1 / URP 17.7.0, Windows x64, D3D11, Mono, LZ4HC; 305 saniye, 0 hata, 23 uyarı.
+
+| Son Windows paketinde sınanan | Gözlenen |
+|---|---|
+| Gerçek UDP kesintisi | Farklı host ve istemci süreçleri arasındaki loopback UDP trafiği iki yönde 38 s kesildi. Kesinti başlangıcından 38,8 s sonra gerçek yeni oturum, ilk otomatik deneme, aynı oyuncu 1, aynı konum (0,0 m fark), çantada iki hap. Yer Altı ve Boru Tünelleri tamamlandı. Host ve istemci `RESULT PASSED errors 0`. |
+| Yeni sürümde harita eşitliği | Kabul çiftinde Yer Altı `9D513BA9A5CB3783`, Boru Tünelleri `5A2C939B2905A0B7`; her iki süreç aynı değerleri yazdı. |
+| Dekor düzeltme regresyonu | Host dekoru özellikle yuvarlama sınırına taşıdı; gerçek otorite ve istemci verileri karşılaştırıldı. İki süreç, iki bölüm, 14 kararlı ortak örnek: entity, dekor, su seviyesi, yerdeki eşya, kendi çantası ve tren/durum uyuşmazlığı 0. |
+| Dolu oda | 1 grafik host + 7 başsız istemci. Otel → Market → Metro, üç harita aynı; yedi istemcinin her biri 16 kararlı ortak örnek verdi (112 istemci-örnek). İncelenen durum alanlarında 0 uyuşmazlık. Host ve 7 istemcinin süreç testleri geçti. Bu 8 farklı bilgisayar değildir. |
+| UI | Son Windows paketinde TR/EN turu geçti. 118 kare alındı; ana menü, yerel lobi ve İngilizce ayarlar örneklem üzerinden görsel olarak incelendi. |
+| Ses | 38 s kesintili kabul sonunda host 2.325.120, istemci 2.369.280 sentetik Opus örneği çözdü. Fiziksel mikrofon ve insan sesli radyo/mesafe deneyimi sınanmadı. |
+| Görünürlük | Editörün gerçek grid ve keypad bileşeninde kapalı kapı 3, açık kapı 8 hücre gösterdi. Aynı kamera konumunda kapı durumu görünürlüğü yeniledi. Gizli panelin renderer'ı çizilmedi; collider/etkileşim kaldı, panel kapalıyken değişen durum geri görünür olduğunda korundu. Ofis 1987 örneğinde 1296 açık hücrenin 29'u bu bakış noktasında görünürdü; bu değer FPS kazancı değildir. |
+| İçerik | Dokuz bölüm türü, sekiz tohum ve iki oyuncu/zorluk kombinasyonu: 144 üretim, 0 nihai başarısızlık. Denetim görev sırası ve geçilebilirlik içindir. 14 karakter dosyasında dört LOD, kemik/indeks sınırları ve normalize ağırlıklar incelendi. |
+| Paket | 214 oyun dosyası + 3 belge. ZIP CRC ve teslim kopyası SHA-256 doğrulandı. `c70733973255114afe5a0522453b05a71679fff1f8b1bcecd4c5039be70f52c9` |
+
+**Sınır:** ayrı internet ağları, Unity Relay sunucusu, Radmin'in gerçek adaptörü ve UHD 730 bu testlerde yok. Önceki 5 negatif bağlantı testi aşağıda; son paketteki referans ağ sürümü 13'tür. Eklerdeki önceki ZIP parmak izi ve ağ sürümleri tarihsel verilerdir.
+
+---
+## Önceki 0.11.1 sürümü — tarihsel karşılaştırma ve ham test yöntemleri
+
 # NO RETURN 0.11.1 — Windows kabul testi
 
 ## Ne test edildi?
@@ -27,3 +48,38 @@ Kullanıcının iki bilgisayarından kopma günlükleri yok. Bildirilen hatanın
 Unity 6000.7.0f1 batch editöründe `Aralik.EditorTools.Builder.CheckRelease` sonucu PASSED. Kimlik boşken internet yayımlama komutu derlemeye başlamadan beklenen hatayla durdu (cloud_bound=False, unlinked_release_blocked=True). Pozitif bulut dalı için sahibinin UGS projesi gerekiyor.
 
 Sekiz ana bölüm ve gizli Eşik için 1987–1994 tohumları, 1 oyuncu / zorluk 1 ve 8 oyuncu / zorluk 3 kombinasyonlarında sınandı: 144 üretim, 0 nihai ret. Her kabulde görev sırası, gerekli eşyalar, kapılar ve mobilyalarla navigasyon denetimi açık. En zor örnekte geçerli yerleşim 12. denemede bulundu. Bu sonuç 144 insan oynanışı, çevrimiçi oturum ya da yaratık dengesi testi değildir. Ham çıktı teslimde Harita-Denetimi.txt dosyasında.
+
+## Olumsuz bağlantı senaryoları — son Windows paketi
+
+Ayrı Windows süreçleri, loopback, sentetik parola; kurucu yalnız sınama boyunca açık. Hata testi yalnız bir metin görünmesini değil, beklenen neden anahtarı ve başarılı test çıkışını denetledi.
+
+| Senaryo | Gözlenen sebep |
+|---|---|
+| Yanlış parola | Parola yanlış. |
+| Protokol farkı | Oyun sürümleri farklı (kurucunun ağ sürümü 12, seninki 14). İkinizin de aynı ZIP'i kullanması gerekiyor. |
+| Relay kodu, proje bağlı değil | Bu sürüm bir Unity projesine bağlı değil, internet kodu kullanılamaz. Aynı ağ, Radmin VPN veya adresle bağlanabilirsiniz. |
+| Geçersiz port | Kod ya da adres anlaşılamadı. Kurucunun lobide gördüğü kodu ya da adresini yaz, örnek: 26.10.20.30 veya 192.168.1.5:27870. |
+| Yanıtsız adres | Kurucuya ulaşılamadı: 127.0.0.1:30829 yanıt vermedi. |
+
+Beş senaryonun beşi geçti. Bağlantının neden koptuğu protokol tarafından bildirilmiyorsa oyun ağ/servis ihtimallerini ayrı tutar; kayıt olmadan asıl sebebi varsaymaz.
+
+## Karakter verisi / LOD
+
+Yayın kaynaklarının 14 karakter dosyası ikili biçimden okunarak doğrulandı: hiyerarşi, 66 kemik, sonlu koordinatlar, normalize ağırlıklar, indeks sınırları ve monoton azalan dört LOD. Eşik kopyası oyuncu meshini kullanır. Bu sayısal kontrol ekranda geçiş kalitesini veya animasyonun korkutuculuğunu ölçmez.
+
+| Anahtar | LOD0 | LOD1 | LOD2 | LOD3 (üçgen) |
+|---|---:|---:|---:|---:|
+| anonscu | 15999 | 7499 | 3199 | 1300 |
+| bekci | 16999 | 7999 | 3399 | 1300 |
+| dinleyen | 15000 | 7000 | 3000 | 1200 |
+| durgun | 15999 | 7999 | 3400 | 1400 |
+| gozcu | 12000 | 5999 | 2599 | 1099 |
+| komsu_e | 15000 | 7499 | 3200 | 1299 |
+| komsu_k | 15000 | 7500 | 3199 | 1300 |
+| konuk | 14998 | 7499 | 3199 | 1300 |
+| kukla | 6999 | 3598 | 1599 | 700 |
+| kuklaci | 15999 | 7499 | 3200 | 1502 |
+| kurum | 15000 | 7000 | 3000 | 1200 |
+| oyuncu | 16000 | 7599 | 3200 | 1299 |
+| sonuk | 14999 | 7000 | 3000 | 1199 |
+| yolcu | 14999 | 7499 | 3199 | 1300 |

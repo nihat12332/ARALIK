@@ -1,5 +1,9 @@
 # NO RETURN — İlerleme kaydı
 
+## 0.11.2 · teslim
+Son oynanabilir Windows sürümü: 0.11.2 / protokol 13. 0.11.1 birer saatlik iki koşuyu bitirdi; uzun eşitleme incelemesi dekor pozisyon farkını ortaya çıkardı. Düzeltme, 0.11.2 yayın dosyasında gerçek iki ve sekiz süreçte doğrulandı. Kesinti sonrası dönüş, çanta, bölüm geçişi, sentetik ses, 118 karelik TR/EN UI turu geçti. 0.11.2 üzerinde tam birer saatlik koşular, canlı Relay ve fiziksel düşük donanım testi hâlâ açık. GitHub’a bu sürüm yüklenmedi.
+
+
 ## 29 Aralık 2026 · 0.11.1 (ağ 12)
 - Aynı proje düzenlendi. İki yerel geri dönüş noktası: `v0.10.0-aralik` ve `nr-local-checkpoint-20261229`. Önceden var olan çalışma ağacındaki modeller/haritalar silinmedi. Yeni sürüm özel GitHub deposuna gönderilmedi.
 - **Hazır:** yeni ürün kimliği ve sekiz ana bölüm + gizli bölüm ile Windows build; ağ ve kayıt yaşam döngüsü düzeltmeleri; eski ve ek karakterlerin kaynak kayıtları; çalıştırılabilir testler. Paket dışına Unity debug/backup klasörleri çıkarıldı, ZIP CRC ve SHA-256 kontrolü yapıldı.

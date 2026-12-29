@@ -241,7 +241,7 @@ namespace Aralik.EditorTools
         {
             PlayerSettings.companyName = "Esik Enstitusu";
             PlayerSettings.productName = "NO RETURN";
-            PlayerSettings.bundleVersion = "0.11.1";
+            PlayerSettings.bundleVersion = "0.11.2";
             PlayerSettings.enableFrameTimingStats = true;
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.runInBackground = true;

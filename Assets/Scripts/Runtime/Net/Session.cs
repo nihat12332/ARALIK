@@ -14,7 +14,7 @@ namespace Aralik
     /// <summary>One game, alone or with others. The host owns the world, every player owns his own body.</summary>
     public sealed partial class Session : IDisposable
     {
-        public const int Version = 12;
+        public const int Version = 13;
         public const int MaxPlayers = 8;
 
         public readonly SortedDictionary<byte, PlayerInfo> players = new SortedDictionary<byte, PlayerInfo>();

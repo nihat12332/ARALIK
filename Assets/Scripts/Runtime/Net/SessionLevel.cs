@@ -448,6 +448,7 @@ namespace Aralik
         {
             if (kind == WorldEvent.Drift)
             {
+                position = NetWriter.WirePosition(position);
                 moved[a] = (b, position);
             }
             Broadcast(Begin(Msg.Event).Byte((int)kind).Int(a).Int(b).Pos(position));

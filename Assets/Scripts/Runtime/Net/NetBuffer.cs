@@ -72,6 +72,12 @@ namespace Aralik
 
         static int Pack(float v) => (ushort)(short)Mathf.Clamp(Mathf.RoundToInt(v * 64f), short.MinValue, short.MaxValue);
 
+        // The authority must apply the very same values a receiver decodes from Pos().
+        public static Vector3 WirePosition(Vector3 value) => new Vector3(
+            unchecked((short)Pack(value.x)) / 64f,
+            unchecked((short)Pack(value.y)) / 64f,
+            unchecked((short)Pack(value.z)) / 64f);
+
         public NetWriter Angle(float degrees) => UShort(Mathf.RoundToInt(Mathf.Repeat(degrees, 360f) * (65535f / 360f)));
 
         /// <summary>Value between -1 and 1 in one byte.</summary>

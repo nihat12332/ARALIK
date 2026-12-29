@@ -75,6 +75,85 @@ namespace Aralik.EditorTools
             if (failed) throw new System.Exception("See blueprints.txt for the rejected seed");
         }
 
+        // Uses the game's actual sight grid, nav grid, entity renderer and collider. No scene asset is saved.
+        public static void CheckVisibility()
+        {
+            string output = System.Environment.GetEnvironmentVariable("NO_RETURN_QA_DIR");
+            var record = new StringBuilder();
+            void Expect(string name, bool ok)
+            {
+                record.AppendLine(name + "=" + ok);
+                if (!ok) throw new System.Exception("Visibility check failed: " + name);
+            }
+            LevelRuntime runtime = null;
+            try
+            {
+                var grid = new LevelBlueprint(10, 5, 3f);
+                for (int x = 1; x <= 8; x++)
+                {
+                    grid.C(x, 2).open = true;
+                    grid.C(x, 2).floor = 0f;
+                    grid.C(x, 2).ceil = 3f;
+                }
+                grid.E(3, 2, 0) = new Edge(EdgeKind.Door);
+                var visibility = new GridOcclusion(grid);
+                Vector3 eye = grid.Center(2, 2) + Vector3.up * 1.5f;
+                Vector3 target = grid.Center(7, 2) + Vector3.up * 1.5f;
+                int far = grid.IndexOf(target);
+                visibility.SetBlocked(3, 2, 0, true);
+                visibility.Update(eye, 40f);
+                int closed = visibility.VisibleCells;
+                Expect("closed_hides_far_cell", !visibility.visible[far]);
+                Expect("closed_blocks_line_of_sight", !visibility.Clear(eye, target));
+                visibility.SetBlocked(3, 2, 0, false);
+                visibility.Update(eye, 40f);
+                Expect("opening_from_same_camera_reveals_target", visibility.visible[far] && visibility.Clear(eye, target));
+                record.AppendLine($"visible_cells_closed={closed}; open={visibility.VisibleCells}");
+                Expect("unchanged_camera_reuses_visibility", !visibility.Update(eye, 40f));
+                visibility.SetBlocked(3, 2, 0, true);
+                visibility.Update(eye, 40f);
+                Expect("closing_again_invalidates_visibility", !visibility.visible[far]);
+                visibility.Update(target, 40f);
+                Expect("crossed_door_view_reverses", visibility.visible[far] && !visibility.visible[grid.IndexOf(eye)]);
+
+                runtime = LevelRuntime.Create();
+                runtime.level = grid;
+                var padObject = new GameObject("QA keypad");
+                padObject.transform.SetParent(runtime.transform, false);
+                var pad = padObject.AddComponent<KeypadView>();
+                pad.Init(new EntityDef{ id=1, kind=EntityKind.Keypad, prop="tus_takimi", pos=target-Vector3.up*0.4f },runtime);
+                var renders = pad.GetComponentsInChildren<MeshRenderer>(true);
+                var triggers = pad.GetComponentsInChildren<Collider>(true);
+                int state = pad.state;
+                pad.SetVisible(false);
+                Expect("offscreen_renderer_disabled_only", renders.Length > 0 && renders.All(x => x.forceRenderingOff));
+                Expect("offscreen_colliders_remain_active", triggers.Any(x=>x.enabled && x.gameObject.activeInHierarchy));
+                Expect("offscreen_interaction_retains_state", pad.Usable && pad.state == state && pad.gameObject.activeInHierarchy);
+                pad.Change(2, true);
+                pad.SetVisible(true);
+                Expect("updated_state_survives_reveal", pad.state == 2 && renders.All(x=>!x.forceRenderingOff));
+                Expect("prefab_has_lod_group", pad.GetComponentsInChildren<LODGroup>(true).Length>0);
+
+                PropTable.EnsureLoaded();
+                var generated = Generator.Create(Biome.Office, 1987UL, 1, 2, false);
+                var vis = new GridOcclusion(generated);
+                Vector3 at = generated.start + Vector3.up*1.6f;
+                vis.Update(at, 48f);
+                int total = generated.cells.Count(x=>x.open);
+                int visible = vis.VisibleCells;
+                record.AppendLine($"office_seed1987_open_cells={total}; currently_visible={visible}");
+                Expect("generated_office_culls_cells_not_world", visible>0 && visible<total && generated.entities.Count>0);
+                record.AppendLine("RESULT PASSED");
+                Debug.Log("NO_RETURN_VISIBILITY: PASSED");
+            }
+            finally
+            {
+                if (runtime!=null) Object.DestroyImmediate(runtime.gameObject);
+                if (!string.IsNullOrEmpty(output))
+                    File.WriteAllText(Path.Combine(output, "visibility.txt"), record.ToString(), new UTF8Encoding(false));
+            }
+        }
+
         public static void ReleaseWindows()
         {
             string folder = System.Environment.GetEnvironmentVariable("NO_RETURN_BUILD_DIR");
