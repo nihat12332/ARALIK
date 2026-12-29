@@ -269,6 +269,8 @@ namespace Aralik
         // ------------------------------------------------------------------ frame
 
         float poseTimer, vitalsTimer, pingTimer;
+        double lastPollRealtime = -1;
+
 
         public void Tick(float delta)
         {
@@ -276,6 +278,14 @@ namespace Aralik
             {
                 return;
             }
+            double realNow = Time.realtimeSinceStartupAsDouble;
+            if (!Host && Ready && lastPollRealtime >= 0 && realNow - lastPollRealtime > UtpLink.SilenceLimit * 0.001 + 2)
+            {
+                NetLog.Write("oturum", $"istemci {realNow-lastPollRealtime:F1} sn askıda kaldı; güncel dünya yeniden isteniyor");
+                Close("net.resume");
+                return;
+            }
+            lastPollRealtime = realNow;
             localClock += delta;
             Perf.Begin(Perf.Part.Net);
             link?.Poll();
@@ -806,9 +816,13 @@ namespace Aralik
             {
                 return;
             }
+            disposed = true;  // disconnect callbacks must not re-enter teardown
             if (link != null)
             {
-                if (!Host && Ready)
+                link.Connected -= OnConnected;
+                link.Received -= OnReceived;
+                link.Disconnected -= OnDisconnected;
+                if (!Host && Ready && Error == null)
                 {
                     ToHost(Begin(Msg.Leave));
                     Flush();
@@ -818,7 +832,6 @@ namespace Aralik
             }
             logic?.Dispose();
             logic = null;
-            disposed = true;
             InLevel = false;
         }
     }

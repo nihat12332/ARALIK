@@ -52,6 +52,8 @@ namespace Aralik
         static MultiLink multi;
         static UtpLink relay;
         static bool relayWeb, relayBusy;
+        static int relayGeneration;
+        static string pendingCode = "";
         static float relaySince, relayAgain = -1f;
         static int relayTries, guests;
 
@@ -108,6 +110,7 @@ namespace Aralik
             }
             relayBusy = true;
             MultiLink mine = multi;
+            int generation = relayGeneration;
             relayTries++;
             try
             {
@@ -117,18 +120,11 @@ namespace Aralik
                     link.Dispose();
                     return;
                 }
-                bool again = relay != null || relayTries > 1;
                 mine.Add(link);
                 relay = link;
                 relaySince = Time.unscaledTime;
-                NetCode = code;
-                NetStatus = "net.relay.ready";
-                NetLog.Write("kurucu", "internet davet kodu hazır");
-                Game.I.session?.ShareCodes();
-                if (again)
-                {
-                    Game.I.ui?.Toast("toast.relay.new", code);
-                }
+                pendingCode = code;
+                NetStatus = "net.relay.binding";
             }
             catch (Exception e)
             {
@@ -143,8 +139,11 @@ namespace Aralik
             }
             finally
             {
-                relayBusy = false;
-                Game.I?.ui?.LobbyChanged();
+                if (generation == relayGeneration)
+                {
+                    relayBusy = false;
+                    Game.I?.ui?.LobbyChanged();
+                }
             }
         }
 
@@ -160,7 +159,8 @@ namespace Aralik
                 NetLog.Write("kurucu", never ? "Relay sunucusu yanıt vermiyor" : "Relay yeri kapandı, yenisi alınıyor");
                 UtpLink old = relay;
                 relay = null;
-                NetCode = "";
+                NetCode = pendingCode = "";
+                Game.I.session?.ShareCodes();
                 NetStatus = "net.relay.starting";
                 multi.Remove(old, "net.relay.lost");
                 relayWeb = never ? !relayWeb : relayWeb;        // networks that block UDP usually let secure web traffic pass
@@ -170,6 +170,16 @@ namespace Aralik
             else if (relay != null && relay.RelayUp)
             {
                 relaySince = 0f;
+                if (pendingCode.Length > 0)
+                {
+                    NetCode = pendingCode;
+                    pendingCode = "";
+                    NetStatus = "net.relay.ready";
+                    NetLog.Write("kurucu", "Relay bağı doğrulandı; kod kullanılabilir");
+                    Game.I.session?.ShareCodes();
+                    Game.I.ui?.LobbyChanged();
+                    if (relayTries > 1) Game.I.ui?.Toast("toast.relay.new", NetCode);
+                }
             }
             if (relayAgain > 0f && Time.unscaledTime > relayAgain && relay == null && !relayBusy)
             {
@@ -225,13 +235,18 @@ namespace Aralik
             }
             var list = new List<IPAddress>();
             var shown = new List<string>();
-            foreach (Adapters.Entry entry in Adapters.All())
+            List<Adapters.Entry> interfaces = Adapters.All();
+            void AddAddress(Adapters.Entry entry)
             {
-                if (list.Count < 3 && !list.Contains(entry.address))
-                {
-                    list.Add(entry.address);
-                    shown.Add($"{entry.name}: {entry.address}:{Port}");
-                }
+                if (entry != null && list.Count < 3 && !list.Contains(entry.address)) list.Add(entry.address);
+            }
+            // Keep a route for the physical LAN even with several VPNs installed.
+            AddAddress(interfaces.Find(e => e.kind == Adapters.Kind.Lan));
+            AddAddress(interfaces.Find(e => e.kind == Adapters.Kind.Vpn));
+            foreach (Adapters.Entry entry in interfaces)
+            {
+                AddAddress(entry);
+                shown.Add($"{entry.name}: {entry.address}:{Port}");
             }
             if (publicAddress != null)
             {
@@ -243,15 +258,12 @@ namespace Aralik
                 }
             }
             string code = Encode(list, Port);
-            if (code == LocalCode)
-            {
-                return;
-            }
+            if (code == LocalCode && shown.Count == Addresses.Count && shown.TrueForAll(Addresses.Contains)) return;
             LocalCode = code;
             Addresses.Clear();
             Addresses.AddRange(shown);
             NetLog.Write("kurucu", "ulaşılabilir adresler: " + string.Join(" | ", shown));
-            Beacons();
+            Beacons(interfaces);
             Game.I?.session?.ShareCodes();
             Game.I?.ui?.LobbyChanged();
         }
@@ -486,6 +498,9 @@ namespace Aralik
                 mapper = null;
                 Task.Run(() => old.Close());
             }
+            relayGeneration++;
+            relayBusy = false;
+            pendingCode = "";
             multi = null;
             relay = null;
             relayAgain = -1f;
@@ -699,7 +714,7 @@ namespace Aralik
         }
 
         /// <summary>One socket per adapter. A single one would only be heard in the network with the default route, never in a VPN.</summary>
-        static void Beacons()
+        static void Beacons(List<Adapters.Entry> interfaces)
         {
             foreach ((UdpClient client, _) in beacons)
             {
@@ -710,7 +725,7 @@ namespace Aralik
             {
                 return;
             }
-            foreach (Adapters.Entry entry in Adapters.All())
+            foreach (Adapters.Entry entry in interfaces)
             {
                 try
                 {

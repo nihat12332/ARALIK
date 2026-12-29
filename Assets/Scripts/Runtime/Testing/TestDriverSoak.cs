@@ -34,12 +34,59 @@ namespace Aralik
                 Resources.FindObjectsOfTypeAll<Texture>().Length, Resources.FindObjectsOfTypeAll<RenderTexture>().Length);
         }
 
+        // Wall-clock co-op endurance test: both real players run their usual networking, AI and voice.
+        IEnumerator NetSoak(bool host, int expected)
+        {
+            yield return WaitFor(() => Game.I.phase == Game.Phase.Playing && Net.Started, 150f, "soak join");
+            if (failed) yield break;
+            int serial = -1;
+            int transitions = 0;
+            int intervals = 0;
+            float start = Time.realtimeSinceStartup;
+            float length = Mathf.Max(30f, Launch.Float("netsoak", 60f) * 60f);
+            float leg = Mathf.Max(30f, Launch.Float("leg", 480f));
+            float next = start + leg;
+            // Clients finish first, so a graceful host close does not falsify their last sample.
+            float stop = start + length + (host ? 12f : 0f);
+            while (Time.realtimeSinceStartup < stop)
+            {
+                if (Net == null || !Net.Ready) { failed = true; Write("SOAK lost session"); yield break; }
+                if (Game.I.phase == Game.Phase.Playing && Net.Started && Player != null)
+                {
+                    if (serial != Net.levelSerial)
+                    {
+                        serial = Net.levelSerial;
+                        Take(Player, true);
+                        Write($"SOAK serial {serial} biome {Net.run.biome} map {WorldHash()}");
+                        transitions++;
+                    }
+                    Player.yaw += Time.deltaTime * 16f;
+                    Player.botMove = new Vector2(0f, Mathf.Sin(Net.Now * 0.23f));
+                    if (host && Time.realtimeSinceStartup >= next && Time.realtimeSinceStartup < stop - 25f)
+                    {
+                        next += leg;
+                        Net.run.biome = (Biome)(((int)Net.run.biome + 1) % 8);
+                        Net.run.seed = (ulong)(1987 + transitions);
+                        Net.LoadLevel();
+                    }
+                    if (Time.realtimeSinceStartup > start + 10f * intervals)
+                    {
+                        if (Time.realtimeSinceStartup < start + length - 2f && Net.ConnectedCount < expected) failed = true;
+                        intervals++;
+                    }
+                }
+                yield return null;
+            }
+            Write($"SOAK end seconds {Time.realtimeSinceStartup-start:F0} levels {transitions} intervals {intervals} voices {Game.I.voice.received}");
+            failed |= intervals < length / 15f || transitions < Mathf.Max(1, Mathf.FloorToInt(length / leg) - 1);
+        }
+
         IEnumerator Sampler()
         {
             string name = Launch.Text("name", "solo");
             soakFile = new StreamWriter(Path.Combine(folder, $"soak_{name}.csv"), false, new UTF8Encoding(false)) { AutoFlush = true };
             soakFile.WriteLine("s,phase,level,serial,fps,low1,worst_ms,cpu_ms,gpu_ms,draws,setpass,tris,used_mb,system_mb,managed_mb,gfx_mb,gc,ai_ms,fear_ms,net_ms,vis_ms,phys_ms,ui_ms,creatures,players,kb_in,kb_out,"
-                + "objects,sources,playing,systems,particles,lights,materials,meshes,textures,rendertextures");
+                + "objects,sources,playing,systems,particles,lights,materials,meshes,textures,rendertextures,gc_alloc_last_frame_bytes");
             Perf.Read();
             int minute = 0;
             float next = Time.realtimeSinceStartup + 10f;
@@ -66,7 +113,7 @@ namespace Aralik
                     minute = 5;
                 }
                 text.Append(full ? Objects() : ",,,,,,,,,");
-                soakFile.WriteLine(text.ToString());
+                soakFile.WriteLine(text.Append(',').Append(Perf.AllocBytes).ToString());
                 if (full)
                 {
                     yield return null;

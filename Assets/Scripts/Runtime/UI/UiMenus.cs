@@ -441,6 +441,10 @@ namespace Aralik
                     copyNet = Press(Loc.T("lobby.copy"), "button button-small", () => CopyCode(Lobby.NetCode), codeRow);
                     netLabel = Text("", "form-note", panel);
                 }
+                else
+                {
+                    Text(Loc.T("net.relay.unlinked"), "form-note", panel);
+                }
                 Text(Loc.T("lobby.code.local"), Online.Linked ? "panel-title panel-gap-small" : "panel-title", panel);
                 var localRow = Box("code-row", panel);
                 localLabel = Text(Lobby.LocalCode, "code code-small", localRow);

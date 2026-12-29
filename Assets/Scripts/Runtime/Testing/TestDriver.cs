@@ -74,6 +74,13 @@ namespace Aralik
             }
         }
 
+        void OnDestroy()
+        {
+            Application.logMessageReceived -= OnLog;
+            soakFile?.Dispose();
+            log?.Dispose();
+        }
+
         void Write(string text) => log.WriteLine($"{Time.realtimeSinceStartup:F1} {text}");
 
         IEnumerator Guard(IEnumerator inner)
@@ -699,7 +706,7 @@ namespace Aralik
                 Write("hosting on port " + Lobby.Port + " code " + Lobby.LocalCode);
                 if (Launch.Has("wantrelay"))
                 {
-                    yield return WaitFor(() => Lobby.NetCode.Length > 0 || (Lobby.NetStatus != "net.relay.starting" && Lobby.NetStatus != "net.relay.ready"), 60f, "relay");
+                    yield return WaitFor(() => Lobby.NetCode.Length > 0 || (Lobby.NetStatus != "net.relay.starting" && Lobby.NetStatus != "net.relay.binding" && Lobby.NetStatus != "net.relay.ready"), 60f, "relay");
                     Write($"RELAY code {Lobby.NetCode} status {Lobby.NetStatus} :: {Loc.Reason(Lobby.NetStatus)}");
                     File.WriteAllText(Path.Combine(folder, "relay_code.txt"), Lobby.NetCode);
                 }
@@ -726,6 +733,11 @@ namespace Aralik
                     yield break;
                 }
                 Write("joined as " + Net.LocalId);
+            }
+            if (Launch.Has("netsoak"))
+            {
+                yield return NetSoak(host, expected);
+                yield break;
             }
             for (int level = 0; level < levels; level++)
             {
@@ -836,6 +848,7 @@ namespace Aralik
             if (!Lobby.Join(Launch.Text("joinfail", ""), Launch.Text("password", ""), out string error))
             {
                 Write($"REASON at once {error} :: {Loc.Reason(error)}");
+                if (Launch.Has("expect")) failed |= (error ?? "").Split('|')[0] != Launch.Text("expect", "");
                 yield break;
             }
             string reason = "";
@@ -848,6 +861,7 @@ namespace Aralik
                 yield return null;
             }
             Write(mine.Ready ? "JOINED" : $"REASON after {Time.realtimeSinceStartup - began:F1} s {reason} :: {Loc.Reason(reason)}");
+            if (Launch.Has("expect")) failed |= reason.Split('|')[0] != Launch.Text("expect", "") || mine.Ready;
             yield return new WaitForSecondsRealtime(1f);
         }
 
@@ -855,7 +869,9 @@ namespace Aralik
         IEnumerator Outage(float after, float length)
         {
             yield return new WaitForSecondsRealtime(after);
+            Session before = Net;
             byte old = Net.LocalId;
+            int originalSerial = Net.levelSerial;
             Player.bag.Add(Item.Pills, 2);
             yield return new WaitForSecondsRealtime(1.5f);
             Vector3 place = Player.Feet;
@@ -877,12 +893,16 @@ namespace Aralik
                 File.Delete(file);
             }
             Write($"cable back, silence {Net?.Silence:F1}, recovering {Lobby.Recovering}, reason {Lobby.RecoveryReason}");
-            yield return WaitFor(() => Net != null && Net.Ready && Net.Started && Game.I.phase == Game.Phase.Playing && !Lobby.Recovering && Net.Silence < 2f, 120f, "coming back alone");
+            bool requireNewSession = length > UtpLink.SilenceLimit * 0.001f + 1f;
+            yield return WaitFor(() => Net != null && (!requireNewSession || !ReferenceEquals(Net, before)) && Net.Ready && Net.Started
+                && Net.levelSerial == originalSerial && Game.I.phase == Game.Phase.Playing && Player != null && !Lobby.Recovering && Net.Silence < 2f,
+                120f, "restored session and snapshot");
             if (!failed)
             {
                 Take(Player, true);
                 Write($"BACK after {Time.realtimeSinceStartup - began:F1} s as player {Net.LocalId}, moved {Creature.Flat(place, Player.Feet):F1} m, pills {Player.bag.Count(Item.Pills)}, tries {Lobby.RecoveryTry}");
-                failed |= Net.LocalId != old || Player.bag.Count(Item.Pills) < 2;
+                failed |= Net.LocalId != old || Player.bag.Count(Item.Pills) < 2 || (requireNewSession && Lobby.RecoveryTry < 1);
+                Write($"RESTORE fresh={!ReferenceEquals(Net, before)} serial={Net.levelSerial} player={Net.LocalId} pills={Player.bag.Count(Item.Pills)} world={WorldHash()} state={StateHash()}");
             }
             outage = false;
         }

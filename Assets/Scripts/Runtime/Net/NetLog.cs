@@ -33,7 +33,8 @@ namespace Aralik
                     Array.Sort(old, StringComparer.Ordinal);
                     for (int i = 0; i < old.Length - Keep + 1; i++)
                     {
-                        File.Delete(old[i]);
+                        try { File.Delete(old[i]); }
+                        catch (IOException) { /* another game process is still using this file */ }
                     }
                     int process = System.Diagnostics.Process.GetCurrentProcess().Id;
                     FilePath = Path.Combine(Folder, $"baglanti_{DateTime.Now:yyyyMMdd_HHmmss}_{process}.log");

@@ -23,9 +23,35 @@ namespace Aralik
         static double cpuSum, gpuSum;
         static int cpuCount, gpuCount;
         static readonly List<float> frames = new List<float>(4096);
-        static bool ready;
+        static bool ready, wrapped, sampleForTest;
+        static ProfilerRecorder gcAlloc;
+        public static long AllocBytes => ready && gcAlloc.Valid ? gcAlloc.LastValue : -1;
+
+        public static void Configure()
+        {
+            bool want = sampleForTest || Settings.Data.showPerformance;
+            if (want == ready) return;
+            if (want) Enable();
+            else Stop();
+        }
+
+        public static void Stop()
+        {
+            if (!ready) return;
+            ready = false;
+            draws.Dispose(); passes.Dispose(); triangles.Dispose(); used.Dispose(); reserved.Dispose();
+            managed.Dispose(); graphics.Dispose(); gcAlloc.Dispose();
+            frames.Clear(); cpuCount = gpuCount = 0; cpuSum = gpuSum = 0;
+            System.Array.Clear(spent, 0, spent.Length);
+        }
 
         public static void Start()
+        {
+            sampleForTest = Launch.Has("soak") || Launch.Has("soaklog");
+            Configure();
+        }
+
+        static void Enable()
         {
             if (ready)
             {
@@ -39,11 +65,16 @@ namespace Aralik
             reserved = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "System Used Memory");
             managed = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Used Memory");
             graphics = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Gfx Used Memory");
-            WrapPhysics();
+            gcAlloc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
+            if (!wrapped)
+            {
+                WrapPhysics();
+                wrapped = true;
+            }
         }
 
-        public static void Begin(Part part) => started[(int)part] = Stopwatch.GetTimestamp();
-        public static void End(Part part) => spent[(int)part] += Stopwatch.GetTimestamp() - started[(int)part];
+        public static void Begin(Part part) { if (ready) started[(int)part] = Stopwatch.GetTimestamp(); }
+        public static void End(Part part) { if (ready) spent[(int)part] += Stopwatch.GetTimestamp() - started[(int)part]; }
 
         /// <summary>Physics has no callback of its own in a released game, so two tiny steps are put around it.</summary>
         static void WrapPhysics()
@@ -77,10 +108,8 @@ namespace Aralik
         /// <summary>Called once per frame.</summary>
         public static void Frame()
         {
-            if (!ready)
-            {
-                return;
-            }
+            Configure();
+            if (!ready) return;
             if (frames.Count >= 60000)
             {
                 frames.Clear();     // nobody is reading

@@ -1,4 +1,6 @@
-# ARALIK
+# NO RETURN
+
+*There is no way back. / Geri dönüş yok.*
 
 Backrooms esintili, birinci şahıs, tek kişilik ya da 2–8 kişilik co-op psikolojik korku ve hayatta kalma oyunu (Unity 6 + URP).
 
@@ -9,7 +11,7 @@ Backrooms esintili, birinci şahıs, tek kişilik ya da 2–8 kişilik co-op psi
 - Unity **6000.7.0f1** ile `Unity Hub > Add project from disk` üzerinden bu klasörü açın. `Library` klasörü ilk açılışta yeniden oluşturulur; bu birkaç dakika sürer.
 - Başlangıç sahnesi `Assets/Scenes/Boot.unity`. Bölümler çalışma anında prosedürel olarak üretilir.
 - Windows sürümü: `File > Build Profiles > Windows`, ya da editör betiğinden çağrılan `Aralik.EditorTools.Builder.Windows(string folder, int final)` metodu.
-- Hazır derlenmiş Windows sürümü bu deponun [**Releases**](https://github.com/nihat12332/ARALIK/releases) bölümünde.
+- Bu sürüm yerel Windows ZIP paketi olarak teslim edildi. Önceki ARALIK GitHub sürümleri bu build değildir. Bu pakette internet Relay kodu için Cloud bağlantısı eksik; [bilinen sorunları](KNOWN_ISSUES.md) okuyun.
 
 ## Klasörler
 
@@ -27,10 +29,10 @@ Oyun için gereken işlenmiş varlıklar projeye dahildir. `Tools` isteğe bağl
 ## Otomatik testler (derlenmiş oyunda)
 
 ```
-ARALIK.exe -autotest 1 -from 1 -to 9 -seed 100 -difficulty 2 -optional 1
-ARALIK.exe -host 1 -players 4 -level 7 -loopback -netlag 80 -netloss 3      (+ istemciler: -join 127.0.0.1)
-ARALIK.exe -benchmark 0+2 -levels 1+6+7 -seconds 40
-ARALIK.exe -uitour tr+en
+"NO RETURN.exe" -autotest 1 -from 1 -to 9 -seed 100 -difficulty 2 -optional 1
+"NO RETURN.exe" -host 1 -players 4 -level 7 -loopback -netlag 80 -netloss 3      (+ istemciler: -join 127.0.0.1)
+"NO RETURN.exe" -benchmark 0+2 -levels 1+6+7 -seconds 40
+"NO RETURN.exe" -uitour tr+en
 ```
 
 Bilinen sınırlar ve doğrulanmamış hedefler `PROGRESS.md` içinde listelenmiştir (ör. Intel UHD 730 ölçümü yapılmadı).

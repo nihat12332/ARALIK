@@ -121,6 +121,7 @@ namespace Aralik
             session?.Dispose();
             session = null;
             NetLog.Close();
+            Perf.Stop();
         }
 
         // ------------------------------------------------------------------ frame

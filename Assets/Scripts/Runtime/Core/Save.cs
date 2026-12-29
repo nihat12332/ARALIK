@@ -81,12 +81,8 @@ namespace Aralik
             {
                 string temporary = FilePath + ".tmp";
                 File.WriteAllText(temporary, JsonUtility.ToJson(Data, true));
-                if (File.Exists(FilePath))
-                {
-                    File.Copy(FilePath, FilePath + ".bak", true);
-                    File.Delete(FilePath);
-                }
-                File.Move(temporary, FilePath);
+                if (File.Exists(FilePath)) File.Replace(temporary, FilePath, FilePath + ".bak");
+                else File.Move(temporary, FilePath);
             }
             catch (Exception e)
             {

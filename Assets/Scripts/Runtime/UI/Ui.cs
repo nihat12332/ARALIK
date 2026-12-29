@@ -485,7 +485,7 @@ namespace Aralik
                 line.Append(line.Length > 0 ? "   " : "").Append(ping).Append(" ms ")
                     .Append(Loc.T(ping < 90 ? "ping.good" : ping < 180 ? "ping.fair" : "ping.poor"));
             }
-            if (d.showPerformance && !Launch.Has("soak"))
+            if (d.showPerformance && !Launch.Has("soak") && !Launch.Has("soaklog"))
             {
                 Perf.Reading r = Perf.Read();
                 line.Append("\n%1 ").Append(Mathf.RoundToInt(r.low)).Append("   CPU ").Append(r.cpu.ToString("F1")).Append(" ms   GPU ").Append(r.gpu.ToString("F1")).Append(" ms");
@@ -506,8 +506,11 @@ namespace Aralik
             Session session = Game.I.session;
             if (session == null || !session.Online)
             {
-                team.Clear();
-                teamRows.Clear();
+                if (teamRows.Count > 0)
+                {
+                    team.Clear();
+                    teamRows.Clear();
+                }
                 return;
             }
             foreach (PlayerInfo info in session.players.Values)

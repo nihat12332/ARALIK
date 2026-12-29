@@ -29,11 +29,11 @@ namespace Aralik
             {
                 NetLog.Write("relay", "Unity hizmetleri başlatılıyor");
                 var options = new InitializationOptions();
-                if (Launch.Has("name"))
+                if (Launch.Testing && Launch.Has("name"))
                 {
                     // several copies on one machine need an account each
                     string profile = Regex.Replace(Launch.Text("name", "test"), "[^A-Za-z0-9_-]", "");
-                    options.SetProfile(profile.Substring(0, Mathf.Min(30, profile.Length)));
+                    if (profile.Length > 0) options.SetProfile(profile.Substring(0, Mathf.Min(30, profile.Length)));
                 }
                 await UnityServices.InitializeAsync(options);
             }
@@ -71,7 +71,7 @@ namespace Aralik
                 catch (Exception e)
                 {
                     NetFault fault = Explain(e, joining);
-                    NetLog.Write("relay", $"{what} başarısız ({attempt}): {fault.Reason} <- {e.GetType().Name} {(e is RequestFailedException r ? r.ErrorCode.ToString() : "")} {e.Message}");
+                    NetLog.Write("relay", $"{what} başarısız ({attempt}): {fault.Reason} <- {e.GetType().Name} {(e is RequestFailedException r ? r.ErrorCode.ToString() : "")} ");
                     if (fault.Final || attempt >= 3)
                     {
                         throw fault;

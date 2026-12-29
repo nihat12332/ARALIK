@@ -1,12 +1,14 @@
-# ARALIK - İlerleme Kaydı
+# NO RETURN — İlerleme kaydı
 
-> ## SONRAKİ OTURUMDA İLK İŞ: KULLANICIYA HATIRLAT
-> Kullanıcı istedi (28 Aralık 2026): *"bir dahaki açışımda bana bunu tekrar hatırlat"*. İnternet davet kodu (Unity Relay) için **Unity Proje Kimliği** gerekiyor.
-> 1. cloud.unity.com > New project (ARALIK) > Multiplayer > Relay'i etkinleştir. Player Authentication'da adsız giriş açık olmalı.
-> 2. Project settings'teki **Project ID** (8-4-4-4-12) alınır. Parola ya da gizli anahtar istenmez.
-> 3. Unity kapalıyken `ProjectSettings/ProjectSettings.asset`: `cloudProjectId`, `projectName`, `organizationId`, `cloudEnabled: 1`. Sonra yeniden derle.
-> 4. Sına: sunucu `-host 1 -wantrelay 1` kodu `relay_code.txt` dosyasına yazar, istemci `-join KOD`. Mümkünse iki ayrı internet ağında da dene.
-> Kimlik boşken menü internet kodunu göstermez, metinlerin `@local` sürümleri kullanılır (`Loc.WithoutRelay`).
+## 29 Aralık 2026 · 0.11.1 (ağ 12)
+- Aynı proje düzenlendi. İki yerel geri dönüş noktası: `v0.10.0-aralik` ve `nr-local-checkpoint-20261229`. Önceden var olan çalışma ağacındaki modeller/haritalar silinmedi. Yeni sürüm özel GitHub deposuna gönderilmedi.
+- **Hazır:** yeni ürün kimliği ve sekiz ana bölüm + gizli bölüm ile Windows build; ağ ve kayıt yaşam döngüsü düzeltmeleri; eski ve ek karakterlerin kaynak kayıtları; çalıştırılabilir testler. Paket dışına Unity debug/backup klasörleri çıkarıldı, ZIP CRC ve SHA-256 kontrolü yapıldı.
+- **Doğrulandı:** aynı PC'de gerçek host ve istemci, tam UDP kesintisi ardından yeni oturum, aynı oyuncu ve çanta, bölüm geçişi ve sentetik ses trafiği. İlk testin eskimiş paketi “geri döndü” sanacağı görüldü; kabul koşulu sıkılaştırılıp yeni build üzerinde tekrarlandı.
+- **Açık:** Unity Cloud proje bağlantısı ve iki internet hattı, fiziksel Radmin/mikrofonlar ve UHD 730. Uzun test durumu ile ham örnekler performans raporunda; koşu tamamlanmadan onay verilmez. Yeni genişleme bölümleri, araştırma ekipmanları, altı zorluk ve gerçek son teslim edilmedi.
+- Bkz. [değişiklikler](CHANGELOG.md), [testler](TEST_REPORT.md), [performans](PERFORMANCE_REPORT.md), [sınırlar](KNOWN_ISSUES.md), [lisanslar](ASSET_LICENSES.md), [devam planı](ROADMAP.md).
+
+---
+## ARALIK: önceki sürümler (tarihsel kayıt; güncel sürüm beyanı değildir)
 
 ## Çok oyunculu yenileme, sürüm 0.10.0 (28 Aralık 2026, ağ sürümü 11)
 - [x] Davet kodu bütün uygun adaptörleri taşır (varsayılan rota, VPN, LAN); istemci hepsini aynı anda dener. Oda duyurusu her adaptörden yapılır.

@@ -40,6 +40,9 @@ namespace Aralik
         readonly bool server;
         readonly Dictionary<int, NetworkConnection> peers = new Dictionary<int, NetworkConnection>();
         readonly Dictionary<int, Queue<byte[]>> waiting = new Dictionary<int, Queue<byte[]>>();
+        const int ReliableBacklogLimit = 512 * 1024;
+        readonly Dictionary<int, int> queuedBytes = new Dictionary<int, int>();
+        readonly HashSet<int> congested = new HashSet<int>();
         readonly List<int> dead = new List<int>();
         readonly Dictionary<int, string> why = new Dictionary<int, string>();
         readonly List<int> polled = new List<int>();
@@ -120,8 +123,18 @@ namespace Aralik
         public static UtpLink JoinRelay(RelayServerData data, bool web)
         {
             var link = new UtpLink(false, data, web) { Address = web ? "relay-wss" : "relay-dtls" };
-            link.driver.Bind(NetworkEndpoint.AnyIpv4);
-            link.peers[0] = link.driver.Connect();
+            if (link.driver.Bind(NetworkEndpoint.AnyIpv4) != 0)
+            {
+                link.Dispose();
+                throw new NetFault("net.bind.client", false);
+            }
+            NetworkConnection peer = link.driver.Connect();
+            if (!peer.IsCreated)
+            {
+                link.Dispose();
+                throw new NetFault("net.relay.unreachable", false);
+            }
+            link.peers[0] = peer;
             return link;
         }
 
@@ -179,6 +192,13 @@ namespace Aralik
             foreach (int id in polled)
             {
                 if (!peers.TryGetValue(id, out NetworkConnection connection)) continue;
+                if (congested.Remove(id))
+                {
+                    driver.Disconnect(connection);
+                    why[id] = "net.backlog";
+                    dead.Add(id);
+                    continue;
+                }
                 NetworkEvent.Type type;
                 while ((type = driver.PopEventForConnection(connection, out DataStreamReader reader)) != NetworkEvent.Type.Empty)
                 {
@@ -218,8 +238,11 @@ namespace Aralik
                 if (peers.Remove(id))
                 {
                     waiting.Remove(id);
+                    queuedBytes.Remove(id);
                     Failed |= !server;
-                    Disconnected?.Invoke(id, why.TryGetValue(id, out string reason) ? reason : "net.lost");
+                    string reason = why.TryGetValue(id, out string cause) ? cause : "net.lost";
+                    why.Remove(id);
+                    Disconnected?.Invoke(id, reason);
                     if (!driver.IsCreated) return;
                 }
             }
@@ -233,7 +256,7 @@ namespace Aralik
             }
             while (queue.Count > 0 && Push(peer, queue.Peek(), queue.Peek().Length, true))
             {
-                queue.Dequeue();
+                queuedBytes[peer] -= queue.Dequeue().Length;
             }
         }
 
@@ -284,8 +307,15 @@ namespace Aralik
             {
                 return;
             }
+            queuedBytes.TryGetValue(peer, out int pending);
+            if (pending + length > ReliableBacklogLimit)
+            {
+                if (congested.Add(peer)) NetLog.Write("taşıma", $"#{peer}: güvenilir gönderme kuyruğu sınırda ({pending} bayt)");
+                return;  // fail explicitly on the next poll instead of silently losing ordered game state
+            }
             var copy = new byte[length];
             Buffer.BlockCopy(data, 0, copy, 0, length);
+            queuedBytes[peer] = pending + length;
             queue.Enqueue(copy);
         }
 
@@ -298,6 +328,8 @@ namespace Aralik
                 driver.Disconnect(connection);
                 peers.Remove(peer);
                 waiting.Remove(peer);
+                queuedBytes.Remove(peer);
+                congested.Remove(peer);
             }
         }
 
@@ -520,6 +552,7 @@ namespace Aralik
 
         readonly Queue<Way> ways;
         Task<ILink> opening;
+        float deadline;
         ILink inner;
         bool up, disposed, over;
         string first;           // the first reason is the most useful one
@@ -552,6 +585,12 @@ namespace Aralik
             {
                 if (!opening.IsCompleted)
                 {
+                    if (Time.realtimeSinceStartup > deadline)
+                    {
+                        Forget(opening);
+                        opening = null;
+                        Next("net.setup.timeout", false);
+                    }
                     return;
                 }
                 Task<ILink> done = opening;
@@ -614,7 +653,9 @@ namespace Aralik
             }
             Way way = ways.Dequeue();
             Status = way.status;
-            opening = way.open();
+            deadline = Time.realtimeSinceStartup + 25f;
+            try { opening = way.open(); }
+            catch (Exception error) { opening = Task.FromException<ILink>(error); }
         }
 
         public void Send(int peer, byte[] data, int length, bool reliable) => inner?.Send(0, data, length, reliable);

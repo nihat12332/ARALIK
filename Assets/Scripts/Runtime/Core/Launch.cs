@@ -49,7 +49,7 @@ namespace Aralik
 
         /// <summary>Started by an automatic test. Known before anything has been loaded.</summary>
         public static bool Testing => testing ??= Application.isBatchMode || Array.Exists(Environment.GetCommandLineArgs(),
-            a => a == "-autotest" || a == "-benchmark" || a == "-soak" || a == "-parade" || a == "-shots" || a == "-uitour" || a == "-floors" || a == "-testrun");
+            a => a == "-autotest" || a == "-benchmark" || a == "-soak" || a == "-parade" || a == "-shots" || a == "-uitour" || a == "-floors" || a == "-testrun" || a == "-host" || a == "-join" || a == "-joinfail");
 
         public static bool Has(string key) => options.ContainsKey(key);
         public static string Text(string key, string fallback) => options.TryGetValue(key, out string value) ? value : fallback;
